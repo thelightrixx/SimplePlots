@@ -9,7 +9,7 @@ commands:
   simpleplots:
     description: Betritt die Plotwelt oder verwalte deine Plots.
     usage: /simpleplots help
-    aliases: [plot, p]
+    aliases: [plot, p, sp]
 permissions:
   simpleplots.help: { description: Erlaubte Befehle und ihre Verwendung anzeigen., default: true }
   simpleplots.version: { description: Installierte Plugin-Version anzeigen., default: true }

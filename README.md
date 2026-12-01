@@ -1,4 +1,4 @@
-# SimplePlots v0.11.0
+# SimplePlots v0.11.1
 
 SimplePlots ergänzt Paper um Plotwelten mit öffentlichen Wegen, Claims und Baurechten. Spieler bauen im Survival-Modus mit ihrem eigenen Inventar. Sie können Freunde einladen, Nachbarplots verbinden, Besuchspunkte setzen und an Bauwettbewerben teilnehmen.
 
@@ -18,6 +18,8 @@ Lege das Raster fest, bevor die Plotwelt erzeugt wird. Standardmäßig sind Plot
 <!-- COMMAND-QUICKSTART -->
 Mit `/simpleplots` oder `/simpleplots help [Seite]` siehst du die für deine Rechte verfügbaren Befehle. Die Verwaltung folgt `/simpleplots version`, `reload`, `diagnostics` und `update`. Ein Aufruf ohne Unterbefehl zeigt die Hilfe.
 <!-- /COMMAND-QUICKSTART -->
+
+Alle Unterbefehle von `/simpleplots` sind auch über `/sp` erreichbar, zum Beispiel `/sp claim` oder `/sp menu`. Die bisherigen Kurzformen `/plot` und `/p` bleiben verfügbar.
 
 ### Im Spiel
 
@@ -59,7 +61,7 @@ Direkt zu [Installation](docs/index.html#/installation), [Schnellstart](docs/ind
 
 ## Download und eigener Build
 
-Im [Release v0.11.0](https://github.com/thelightrixx/SimplePlots/releases/tag/v0.11.0) findest du die JARs und `SHA256SUMS.txt`. Prüfe den Hash der gewählten Datei vor der Installation.
+Im [Release v0.11.1](https://github.com/thelightrixx/SimplePlots/releases/tag/v0.11.1) findest du die JARs und `SHA256SUMS.txt`. Prüfe den Hash der gewählten Datei vor der Installation.
 
 <!-- SHARED:readme-build -->
 Zum Bauen brauchst du JDK 25 oder neuer und Python ab 3.10. Unter Windows führt `build_all_jars.bat nobump ci` alle Prüfungen aus und stellt die Ergebnisse in `dist/` bereit. Maven wird gefunden oder als Version 3.9.11 heruntergeladen. Die [Entwicklungsanleitung](docs/index.html#/projektstandard) beschreibt auch den Build unter Linux und macOS. Ein Build erhöht keine Versionsnummer.

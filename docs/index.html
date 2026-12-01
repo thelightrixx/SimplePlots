@@ -562,7 +562,7 @@ details>div{padding:14px 18px 2px}
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
   </button>
   <button class="brand" id="brand" aria-label="Zur Startseite des Handbuchs"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#187850"/><g fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h2v18h-2zM5 13h18v2H5z" fill="white" stroke="none"/><path d="M6 6h5v5H6zm11 0h5v5h-5zM6 17h5v5H6zm11 0h5v5h-5z" fill="white" stroke="none" opacity=".65"/></g></svg>SimplePlots <small>Handbuch</small></button>
-  <span class="ver">v0.11.0</span>
+  <span class="ver">v0.11.1</span>
   <div class="grow"></div>
   <button class="search-btn" id="searchBtn" aria-label="Handbuch durchsuchen">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -656,7 +656,7 @@ details>div{padding:14px 18px 2px}
 <section class="page" data-id="installation" data-group="Start" data-title="Installation">
   <h1>Installation</h1><div class="callout note"><p>Wähle die JAR für Paper/Purpur 1.21.8 mit Java 21 oder für Paper/Purpur 26.1 mit Java 25. Installiere nur eine Variante. Wenn du von PlotSystem wechselst, lies auch die Wechselanleitung auf dieser Seite.</p></div>
   <p class="lead">Für eine neue Installation brauchst du die zu Paper/Purpur 1.21.8 (Java 21) oder 26.1 (Java 25) passende JAR. Wenn du von PlotSystem wechselst, folge der eigenen <a href="#/installation/wechsel">Wechselanleitung</a>.</p>
-    <p>Im <a href="https://github.com/thelightrixx/SimplePlots/releases/tag/v0.11.0">Release v0.10.1</a> findest du die <a href="https://github.com/thelightrixx/SimplePlots/releases/download/v0.10.1/SimplePlots-v0.11.0-paper.jar">Plugin-JAR</a> und die <a href="https://github.com/thelightrixx/SimplePlots/releases/download/v0.10.1/SHA256SUMS.txt">SHA-256-Prüfsumme</a>.</p>
+    <p>Im <a href="https://github.com/thelightrixx/SimplePlots/releases/tag/v0.11.1">Release v0.11.1</a> findest du die <a href="https://github.com/thelightrixx/SimplePlots/releases/download/v0.11.1/SimplePlots-v0.11.1-paper.jar">Plugin-JAR</a> und die <a href="https://github.com/thelightrixx/SimplePlots/releases/download/v0.11.1/SHA256SUMS.txt">SHA-256-Prüfsumme</a>.</p>
   <h2 data-anchor="voraussetzungen">Voraussetzungen</h2>
 <div class="tbl"><table>
   <thead><tr><th scope="col">Einsatz</th><th scope="col">Voraussetzung</th></tr></thead>
@@ -668,16 +668,16 @@ details>div{padding:14px 18px 2px}
   </tbody>
 </table></div>
   <h2 data-anchor="download-pruefen">Downloads mit SHA-256 prüfen</h2>
-<p>Lade die gewählte JAR und <a href="https://github.com/thelightrixx/SimplePlots/releases/download/v0.10.1/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> aus demselben Release in einen eigenen Downloadordner. Die Liste enthält alle Plattform-JARs und das Quellarchiv. Prüfe den Eintrag des genauen Dateinamens, den du installieren willst.</p>
-<p>Führe im Downloadordner den Befehl für dein Betriebssystem aus. Die Beispiele verwenden <code>SimplePlots-v0.11.0-paper.jar</code>; ersetze den Dateinamen durch die gewählte Plattformvariante. Vergleiche den vollständigen ausgegebenen Hash mit dem zugehörigen Eintrag in <code>SHA256SUMS.txt</code>.</p>
+<p>Lade die gewählte JAR und <a href="https://github.com/thelightrixx/SimplePlots/releases/download/v0.11.1/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> aus demselben Release in einen eigenen Downloadordner. Die Liste enthält alle Plattform-JARs und das Quellarchiv. Prüfe den Eintrag des genauen Dateinamens, den du installieren willst.</p>
+<p>Führe im Downloadordner den Befehl für dein Betriebssystem aus. Die Beispiele verwenden <code>SimplePlots-v0.11.1-paper.jar</code>; ersetze den Dateinamen durch die gewählte Plattformvariante. Vergleiche den vollständigen ausgegebenen Hash mit dem zugehörigen Eintrag in <code>SHA256SUMS.txt</code>.</p>
 <h3 data-anchor="windows-powershell">Windows PowerShell</h3>
-<pre data-lang="powershell">Get-FileHash -Algorithm SHA256 -LiteralPath .\SimplePlots-v0.11.0-paper.jar
+<pre data-lang="powershell">Get-FileHash -Algorithm SHA256 -LiteralPath .\SimplePlots-v0.11.1-paper.jar
 Get-Content -LiteralPath .\SHA256SUMS.txt</pre>
 <h3 data-anchor="linux">Linux</h3>
-<pre data-lang="shell">sha256sum SimplePlots-v0.11.0-paper.jar
+<pre data-lang="shell">sha256sum SimplePlots-v0.11.1-paper.jar
 cat SHA256SUMS.txt</pre>
 <h3 data-anchor="macos">macOS</h3>
-<pre data-lang="shell">shasum -a 256 SimplePlots-v0.11.0-paper.jar
+<pre data-lang="shell">shasum -a 256 SimplePlots-v0.11.1-paper.jar
 cat SHA256SUMS.txt</pre>
 <p>Installiere die Datei erst, wenn ihr Hash genau übereinstimmt. Prüfsummen erkennen abweichende Dateien; die Liste muss aus derselben vertrauenswürdigen Release-Quelle stammen.</p>
 <h2 data-anchor="neu">Neuen Server einrichten</h2>
@@ -1058,6 +1058,7 @@ cat SHA256SUMS.txt</pre>
 
 <section class="page" data-id="befehle" data-group="Befehlsreferenz" data-title="Befehlsreferenz">
   <h1>Befehlsreferenz</h1>
+<p>Alle folgenden Unterbefehle kannst du sowohl mit <code>/simpleplots</code> als auch mit <code>/sp</code> aufrufen, etwa <code>/sp claim</code> oder <code>/sp menu</code>. Die bisherigen Aliase <code>/plot</code> und <code>/p</code>, die Rechte und TAB-Vorschläge bleiben erhalten.</p>
 <!-- SHARED:command-syntax -->
 <h2 data-anchor="lesehilfe-zur-syntax">Lesehilfe zur Syntax</h2>
 <div class="tbl"><table>
@@ -1870,6 +1871,12 @@ symbole:
 
 <section class="page" id="changelogVersions" data-id="changelog" data-group="Betrieb" data-title="Changelog">
   <h1>Changelog</h1>
+<h2 data-anchor="v0-11-1">v0.11.1</h2>
+<p><time datetime="2026-12-01">01.12.2026</time> · Stabile Version</p>
+<ul><li><code>/sp</code> ist ein zusätzlicher Alias des Hauptbefehls <code>/simpleplots</code>. Alle Unterbefehle, Rechte und TAB-Vorschläge sind darüber erreichbar. <code>/plot</code> und <code>/p</code> bleiben verfügbar.</li></ul>
+<h3>Update-Hinweise</h3>
+<p>Die zur Serverversion passende JAR bei gestopptem Server durch v0.11.1 ersetzen und normal starten. Konfiguration und gespeicherte Plots müssen für den Alias nicht geändert werden.</p>
+
 <h2>v0.11.0</h2>
 <p><time datetime="2026-11-28">28.11.2026</time></p>
 <ul>
