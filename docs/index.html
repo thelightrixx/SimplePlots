@@ -140,10 +140,9 @@ kbd{font:500 11.5px/1 var(--mono);border:1px solid var(--line-2);border-bottom-w
 .brand small{font:400 14px/1 var(--font);letter-spacing:0;color:var(--chrome-dim);margin-left:1px}
 .ver{font:500 12px/1 var(--mono);color:var(--chrome-dim);border:1px solid var(--chrome-line);border-radius:var(--r-pill);padding:5px 8px}
 .header .grow{flex:1}
-.search-btn{display:flex;align-items:center;gap:10px;width:100%;max-width:440px;height:38px;padding:0 10px 0 15px;border:1px solid var(--search-line);border-radius:var(--r-pill);background:var(--search-bg);color:var(--chrome-dim);font-size:14.5px}
-.search-btn:hover,.search-btn:focus-visible{border-color:var(--focus);color:var(--chrome-hi)}
-.search-btn:focus-visible{outline-offset:3px}
-.search-btn .k{margin-left:auto;font:500 11.5px/1 var(--mono);color:var(--chrome-dim);border:1px solid var(--chrome-line);border-radius:var(--r-pill);padding:4px 7px;background:var(--chrome)}
+.search-btn{display:flex;align-items:center;gap:8px;height:38px;padding:0 10px;border:0;border-radius:var(--r-m);background:transparent;color:var(--chrome-dim);font-size:14px}
+.search-btn:hover,.search-btn:focus-visible{background:var(--chrome-hover);color:var(--chrome-hi)}
+.search-btn .k{font:500 11px/1 var(--mono);border:1px solid var(--chrome-line);border-radius:5px;padding:4px 6px}
 .icon-btn{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:var(--r-pill);border:0;background:transparent;color:var(--chrome-text)}
 .icon-btn:hover{background:var(--chrome-hover);color:var(--chrome-hi)}
 .icon-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -151,6 +150,10 @@ kbd{font:500 11.5px/1 var(--mono);border:1px solid var(--line-2);border-bottom-w
 #progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:99;pointer-events:none}
 
 /* ---------- Layout ---------- */
+.sidebar-grip{user-select:none;position:fixed;inset:var(--header-h) auto 0 var(--sidebar-w);transform:translateX(-50%);z-index:12;width:12px;cursor:col-resize;touch-action:none;display:grid;place-items:center}
+.sidebar-grip::before{content:"";width:4px;height:40px;border-radius:4px;background:var(--line-2)}
+.sidebar-grip:is(:focus-visible,:hover,.dragging)::before{background:var(--accent);height:64px}
+body:has(.sidebar-grip.dragging){cursor:col-resize;user-select:none}
 .shell{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr) var(--toc-w);padding-top:var(--header-h);min-height:100vh}
 main{min-width:0;padding:56px 56px 96px}
 main:focus-visible{outline:none}
@@ -160,12 +163,12 @@ main:focus-visible{outline:none}
 
 /* Seitenleiste */
 .sidebar{position:sticky;top:var(--header-h);height:calc(100vh - var(--header-h));overflow-y:auto;padding:24px 14px 48px 14px;background:var(--chrome);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-right:1px solid var(--chrome-line);scrollbar-width:thin;scrollbar-color:var(--chrome-line-hover) transparent}
-.sidebar .nav-group{margin:0 0 12px;background:none;border:0;border-radius:0;overflow:visible}
+.sidebar .nav-group{margin:0 0 6px;background:none;border:0;border-radius:0;overflow:visible}
 .sidebar .nav-group summary{padding:10px 12px;font:500 14px/1.4 var(--display);color:var(--chrome-hi);border:0}
 .sidebar .nav-group summary:hover{background:var(--chrome-hover);border-radius:var(--r-m)}
 .sidebar .nav-group summary::after{width:6px;height:6px}
 .sidebar .nav-group>div{padding:0 0 4px}
-.nav-group a{display:block;padding:6px 12px;margin:1px 0;border-radius:var(--r-pill);color:var(--chrome-text);font-size:14.5px;line-height:1.4}
+.nav-group a{display:block;padding:8px 12px 8px 22px;overflow-wrap:anywhere;margin:1px 0;border-radius:var(--r-pill);color:var(--chrome-text);font-size:14.5px;line-height:1.4}
 .nav-group a:hover{background:var(--chrome-hover);color:var(--chrome-hi)}
 .nav-group a[aria-current="page"]{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent-ink);font-weight:500}
 .nav-group a[aria-current="page"]:hover{background:color-mix(in srgb,var(--accent) 16%,transparent)}
@@ -210,7 +213,7 @@ main:focus-visible{outline:none}
 #changelogCount{grid-area:1/2;text-align:right;font-variant-numeric:tabular-nums}
 #changelogFilterHint{grid-column:1/-1}
 #changelogVersions .callout.note{font-size:14px;line-height:1.55}
-.page h2.cl-entry{display:flex;align-items:baseline;gap:12px;margin:36px 0 6px;padding-top:30px;border-top:1px solid var(--line-2);break-after:avoid}
+.page h2.cl-entry{display:flex;align-items:center;gap:12px;margin:36px 0 6px;padding-top:30px;border-top:1px solid var(--line-2);break-after:avoid}
 .page h2.cl-entry:first-of-type{margin-top:28px;padding-top:0;border-top:0}
 .cl-ver{flex:none;padding:4px 11px;border-radius:var(--r-pill);background:var(--accent-soft);color:var(--accent-ink);font:600 13px/1.45 var(--mono);letter-spacing:0}
 .cl-title{font:650 22px/1.32 var(--display);letter-spacing:-.025em}
@@ -230,7 +233,7 @@ main:focus-visible{outline:none}
 .page .cl-details.cl-archiv:not([open]){background:transparent}
 #changelogVersions h3{margin-top:20px;font-size:16px}
 @container (max-width:540px){
-  .page h2.cl-entry{flex-direction:column;gap:9px}
+  .page h2.cl-entry{flex-direction:column;align-items:flex-start;gap:8px}
   .cl-title{font-size:20px}
   .command-filter-row{flex-direction:column}
   .command-filter-row input{flex:auto;width:100%}
@@ -258,22 +261,23 @@ main:focus-visible{outline:none}
 .page li{margin:6px 0}
 .page li::marker{color:var(--text-3)}
 .page strong{font-weight:600}
-.page :is(p,li,td,dd,.wk-note,.wk-hint) a{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--link) 40%,transparent);text-underline-offset:3px;text-decoration-thickness:1px}
-.page :is(p,li,td,dd,.wk-note) a:hover{text-decoration-color:currentColor}
-.page :is(p,li,td,dd,.wk-note) a:has(>code){text-decoration:none}
+.page :is(p,li,td,dd,.wk-note,.wk-hint) a{font-weight:550;overflow-wrap:anywhere}
+.page :is(p,li,td,dd,.wk-note,.wk-hint) a:hover{background:var(--accent-soft);border-radius:4px}
+.page :is(p,li,dd,summary,.wk,.cmd-card,.card,.hero),.page-toc,.toc,.foot,.results{overflow-wrap:anywhere}
 .page a>code{color:var(--link)}
 .anchor{position:relative}
 .anchor .hash{position:absolute;left:-1.15em;top:0;opacity:0;color:var(--text-3);font-weight:400;text-decoration:none!important;padding-right:6px}
 .anchor:hover .hash,.anchor .hash:focus{opacity:1}
 code{font:450 .86em var(--mono);background:var(--ic-bg);border-radius:5px;padding:.14em .42em;color:var(--ic-text);white-space:nowrap}
 pre code{background:none;padding:0;white-space:pre;font-size:inherit;color:inherit}
-.page :is(p,li,dd,.callout,.wk-note) code{white-space:normal;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.page :is(p,li,dd,.callout,.wk-note) code{white-space:normal;overflow-wrap:anywhere;-webkit-box-decoration-break:slice;box-decoration-break:slice}
 
 /* ---------- Code ---------- */
 .code,.wk-out{background:var(--code-bg);border:1px solid var(--code-line);border-radius:var(--r-m);margin:18px 0 22px;overflow:hidden}
 .code-head{background:var(--code-head);display:flex;align-items:center;justify-content:space-between;min-height:38px;padding:4px 6px 4px 16px;border-bottom:1px solid var(--code-line);font-size:12.5px;color:var(--code-dim)}
 .copy{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;border-radius:var(--r-pill);padding:5px 9px;color:var(--code-dim);font-size:12.5px}
-.copy:hover,.copy:focus-visible{background:var(--hover);color:var(--code-text)}
+.copy:enabled:is(:hover,:focus-visible){background:var(--hover);color:var(--code-text)}
+.copy:disabled{opacity:.55;cursor:not-allowed}
 .copy.done{color:var(--tok-str)}
 .copy svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .code pre,.wk-out pre{margin:0;padding:16px 18px;overflow-x:auto;font:400 13.5px/1.75 var(--mono);color:var(--code-text);tab-size:2}
@@ -283,11 +287,23 @@ pre code{background:none;padding:0;white-space:pre;font-size:inherit;color:inher
 /* ---------- Tabellen ---------- */
 .tbl{overflow-x:auto;margin:20px 0 26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m)}
 .tbl table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
-.tbl th{text-align:left;font-weight:600;font-size:13.5px;color:var(--text-2);background:var(--surface-2);padding:10px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th{text-align:left;font-weight:600;font-size:13.5px;color:var(--text-2);background:var(--surface-2);padding:10px 16px;border-bottom:1px solid var(--line)}
 .tbl td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.55}
 .tbl tr:last-child td{border-bottom:0}
 .tbl tbody tr:hover td{background:color-mix(in srgb,var(--surface-2) 55%,transparent)}
-.tbl td code{white-space:nowrap}
+.tbl td code{white-space:normal;overflow-wrap:anywhere}
+.tbl td:first-child{min-width:10em}
+@media screen{
+  @container (max-width:560px){
+    .tbl .stack-table,.stack-table :is(tbody,tr,td){display:block;min-width:0}
+    .stack-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    .tbl .stack-table td{padding:4px 14px;border:0;min-width:0}
+    .tbl .stack-table td:first-child{padding-block:10px;margin-bottom:5px;background:var(--surface-2);font-weight:600}
+    .tbl .stack-table td:last-child{padding-bottom:14px}
+    .stack-table tr+tr{border-top:1px solid var(--line-2)}
+    .stack-table td[data-label]::before{content:attr(data-label);font-size:13px;font-weight:550;color:var(--text-3);margin-right:8px}
+  }
+}
 .tbl td:first-child{font-weight:500}
 .tbl td:first-child code{font-weight:450}
 .command-tools{margin:20px 0}
@@ -372,7 +388,7 @@ details>div{padding:14px 18px 2px}
 .pager a.next{text-align:right;grid-column:2}
 .pager a.prev{grid-column:1}
 
-/* Start: Bann-Screen */
+/* Einstieg */
 .hero{display:grid;gap:28px;margin-bottom:34px}
 .hero .lead{margin-bottom:0}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
@@ -381,17 +397,14 @@ details>div{padding:14px 18px 2px}
 .hero-action.primary{background:var(--accent);color:var(--on-accent)}
 .hero-action.primary:is(:hover,:focus-visible){background:var(--accent-hover)}
 .hero-action svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.hero-art{align-self:start;justify-self:center;width:100%;max-width:340px;border-radius:var(--r-l);background:var(--mc-bg);border:1px solid var(--code-line);padding:22px 20px 16px;font:400 13px/1.7 var(--mono);color:#aaa;text-align:center;box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
-.hero-art .bs-title{color:#ff5555;font-weight:700;margin-bottom:12px}
-.hero-art .bs-row{white-space:nowrap}
-.hero-art .bs-row b{color:#fff;font-weight:400}
-.hero-art .bs-chat{margin-top:18px;padding-top:12px;border-top:1px solid #1d2530;text-align:left;font-size:12px;line-height:1.6}
-.hero-art .bs-chat i{font-style:normal;color:#7a7a7a}
-.hero-art .bs-chat em{font-style:normal;color:#ff5555}
-.hero-art .bs-chat b{font-weight:400;color:#fff}
-.hero-art .project-emblem{display:block;width:112px;height:112px;margin:16px auto}
+.hero-art{align-self:center;justify-self:center;width:100%;max-width:340px;margin:0;padding:16px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface);color:var(--text);text-align:center}
+.hero-art svg{display:block;width:100%;height:auto;font:550 14px var(--font);fill:currentColor}
+.hero-art .diagram-key{fill:var(--accent-ink);font-weight:700}
+.hero-art figcaption{font-size:13px;line-height:1.45;color:var(--text-2);margin-top:10px}
+.hero-copy{align-self:center;min-width:0}
+.page .doc-meta+h2{margin-top:32px}
 @container (min-width:560px){
-  .hero:has(>.hero-art){grid-template-columns:minmax(0,1fr) 244px}
+  .hero:has(>.hero-art){grid-template-columns:minmax(0,1fr) min(46%,310px)}
 }
 
 /* ---------- Suche ---------- */
@@ -474,12 +487,11 @@ details>div{padding:14px 18px 2px}
   @keyframes enterUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   .page.active>:is(.crumb,h1){animation:enterUp .35s cubic-bezier(.16,1,.3,1)}
   .page.active .hero-copy h1,.page.active .hero .lead,.page.active .hero-actions,
-  .page.active .hero-art,.page.active .hero-art .bs-chat,.page.active .cards .card{
+  .page.active .hero-art,.page.active .cards .card{
     animation:enterUp .55s cubic-bezier(.16,1,.3,1) backwards;
   }
   .page.active .hero .lead{animation-delay:.07s}
   .page.active .hero-actions,.page.active .hero-art{animation-delay:.14s}
-  .page.active .hero-art .bs-chat{animation-delay:.28s}
   .page.active .cards .card{animation-delay:.20s}
   .page.active .cards .card:nth-child(2){animation-delay:.26s}
   .page.active .cards .card:nth-child(3){animation-delay:.32s}
@@ -550,20 +562,27 @@ details>div{padding:14px 18px 2px}
 @media (max-width:860px){
   :root{--header-h:56px}
   .menu-btn{display:inline-grid}
+  .sidebar-grip{display:none}
+  body:not(.nav-open) .sidebar{visibility:hidden}
+  .nav-group a{padding-block:11px}
+  .nav-group summary{min-height:44px}
   .shell{grid-template-columns:minmax(0,1fr)}
-  .sidebar{position:fixed;left:0;top:var(--header-h);bottom:0;width:min(86vw,320px);height:auto;z-index:60;transform:translateX(-102%);border-right:1px solid var(--chrome-line)}
+  .sidebar{position:fixed;left:0;top:var(--header-h);bottom:0;width:min(calc(100vw - 32px),320px);height:auto;z-index:60;transform:translateX(-102%);border-right:1px solid var(--chrome-line)}
   body.nav-open .sidebar{transform:none}
   .scrim{display:block;position:fixed;inset:var(--header-h) 0 0 0;background:rgba(6,9,13,.55);z-index:55;opacity:0;pointer-events:none}
   body.nav-open .scrim{opacity:1;pointer-events:auto}
   main{padding:32px 20px 72px}
   .page h1{font-size:31px}
-  .page :is(p,li,dd,.callout,.wk-note) code{-webkit-box-decoration-break:slice;box-decoration-break:slice}
   .page h2{font-size:22px;margin-top:48px}
   .lead{font-size:17.5px}
   .header{padding:0 12px;gap:8px}
-  .header .grow,.brand small,.ver{display:none}
-  .search-btn{max-width:none;flex:1;width:auto}
-  .search-btn .k{display:none}
+  .brand small,.search-btn .k{display:none}
+  .brand{gap:7px;padding-right:0}
+  .ver{font-size:11px;padding:4px 6px}
+  .search-btn{justify-content:center;gap:0;padding:0;width:38px;font-size:0}
+  .search-btn svg{width:18px;height:18px}
+  .hero-actions{margin-top:16px}
+  .page[data-id="ueberblick"] h1{font-size:clamp(24px,6.6vw,31px)}
   .cards,.pager{grid-template-columns:1fr}
   .pager a.next,.pager a.prev{grid-column:auto}
   .cmd-card>header{padding:18px 18px 2px 22px}
@@ -573,13 +592,21 @@ details>div{padding:14px 18px 2px}
 }
 
 @media (max-width:410px){
-  .header{gap:4px;padding-inline:8px}
-  .search-btn{flex:0 0 38px;margin-left:auto;justify-content:center;gap:0;padding:0;font-size:0}
+  .header{gap:4px;padding-inline:6px}
+  .brand{font-size:15px}
+  .brand .mark{width:23px;height:23px}
+  .hero-action{flex:1 0 auto;padding-inline:14px}
+}
+@media (max-width:359px){
+  .brand .mark{display:none}
+  .header{gap:2px}
+  .header :is(.icon-btn,.search-btn){width:34px}
+  .ver{border:0;padding-inline:2px}
 }
 
 /* ---------- Druck ---------- */
 @media print{
-  .header,.sidebar,.toc,.page-toc,.pager,.copy,.wk,.scrim,#progress,.hero-actions,.command-tools,#commandEmpty,#changelogEmpty,.hash{display:none!important}
+  .header,.sidebar,.sidebar-grip,.overlay,.toc,.page-toc,.pager,.copy,.wk,.scrim,#progress,.hero-actions,.command-tools,#commandEmpty,#changelogEmpty,.hash{display:none!important}
   .card,.cmd-card{box-shadow:none}
   .shell{display:block;padding:0}
   main{padding:0}
@@ -595,7 +622,9 @@ details>div{padding:14px 18px 2px}
   .code pre span,.mc span{color:#000!important}
   .code pre{white-space:pre-wrap;overflow:visible;overflow-wrap:anywhere}
   .tbl{overflow:visible}
-  .tbl table{min-width:0}
+  .tbl table,.tbl td:first-child{min-width:0}
+  .tbl :is(th,td){padding:6px;font-size:10pt}
+  .hero-art,.card,.hero-art figcaption,.card span,.diagram-key{background:white;color:black;--accent-ink:#111;--accent-soft:#eee;--surface-2:#eee}
   .tbl :is(th,td) code{white-space:normal;overflow-wrap:anywhere}
   .tbl,.tbl th,.tbl td,details,details summary,.cmd-card,.callout{background:#fff!important;color:#000!important;border-color:#999!important}
   .cl-highlights li,.cl-details{background:#fff!important;color:#000!important;border-color:#999!important}
@@ -662,138 +691,51 @@ details>div{padding:14px 18px 2px}
 
   <main id="main" tabindex="-1">
 
-<!-- =============================== START =============================== -->
-
-<section class="page" data-id="ueberblick" data-anchor-aliases="aufgaben:was-moechtest-du-tun lesereihenfolge:" data-group="Start" data-title="Überblick und Wegweiser">
+<section class="page" data-id="ueberblick" data-anchor-aliases="aufgaben:was-moechtest-du-tun lesereihenfolge: einstieg-nach-aufgabe:was-moechtest-du-tun" data-group="Einstieg" data-title="Überblick">
 <h1>SimplePlots Handbuch</h1>
-<p class="lead">SimplePlots gibt deinem Server Plotwelten mit Claims und öffentlichen Wegen. Hier erfährst du, wie du die Welten einrichtest, Plots verwaltest und die gespeicherten Bauten sicherst.</p>
+<p class="lead">In der Plotwelt hat jedes Grundstück eine Nummer. Mit dieser Nummer findest du es wieder und kannst andere zum Bauen einladen.</p>
 <div class="hero">
-    <div class="hero-copy">
-      <p>In der Voreinstellung ist jede Plotfläche 32 × 32 Blöcke groß. Dazwischen liegen sieben Blöcke breite Wege; jeder Spieler kann drei Rasterzellen beanspruchen.</p>
-      <p>Gebaut wird im Survival-Modus mit den eigenen Materialien. Das Beanspruchen eines Plots kostet standardmäßig nichts; optional zieht SimplePlots einen Preis je Rasterzelle direkt über EconomySystem ein.</p>
-      <div class="hero-actions">
-        <a class="hero-action primary" href="#/installation">Installation starten</a>
-        <a class="hero-action" href="#/schnellstart">Erste Schritte</a>
-      </div>
-    </div>
-    <div class="hero-art" role="img" aria-label="Schema einer Plotwelt: vier Plotflächen, getrennt durch öffentliche Wege. Plot 0;0 gehört Alex.">
-      <svg class="plot-plan" viewBox="0 0 224 152" aria-hidden="true">
-        <rect x="1" y="1" width="222" height="150" rx="9" fill="#1e2a26" stroke="#53635d"/>
-        <path d="M112 1v150M1 76h222" stroke="#83928a" stroke-width="12"/>
-        <rect x="9" y="9" width="89" height="53" rx="4" fill="#25513b" stroke="#83e2a8"/>
-        <g fill="#e3f6e8" font-family="system-ui,sans-serif" font-size="14" text-anchor="middle"><text x="54" y="33">0;0</text><text x="54" y="52">Alex</text><text x="170" y="41">1;0</text><text x="54" y="121">0;1</text><text x="170" y="121">1;1</text></g>
-      </svg>
-      <div class="bs-chat"><em>/simpleplots auto</em><br><b>Plot 0;0 gehört jetzt dir.</b></div>
+  <div class="hero-copy">
+    <p>Mit <code>/sp auto</code> bekommst du einen freien Plot und landest direkt dort. Du möchtest dir den Platz selbst aussuchen? Geh mit <code>/sp world</code> in die Plotwelt und nutze auf einer freien Fläche <code>/sp claim</code>.</p>
+    <div class="hero-actions">
+      <a class="hero-action primary" href="#/schnellstart">Erster Plot</a>
+      <a class="hero-action" href="#/rollen">Freunde einladen</a>
     </div>
   </div>
-<p class="doc-meta">Handbuchstand · <time datetime="2026-12-01">01.12.2026</time> · <a href="#/changelog/v0-11-1">v0.11.1</a> · Paper/Purpur</p>
-<!-- SHARED:overview-cards -->
-<h2 data-anchor="was-moechtest-du-tun">Was möchtest du tun?</h2>
-<div class="cards">
-  <a class="card" href="#/installation"><b>Zum ersten Mal einrichten</b><span>Voraussetzungen, passende JARs und den ersten Start prüfen.</span></a>
-  <a class="card" href="#/schnellstart"><b>Die ersten Schritte machen</b><span>Ein Beispiel durchspielen und das Ergebnis im Spiel prüfen.</span></a>
-  <a class="card" href="#/befehle"><b>Einen Befehl nachschlagen</b><span>Syntax, Rechte, Aliase und Beispiele finden.</span></a>
-  <a class="card" href="#/config-uebersicht"><b>Eine Einstellung ändern</b><span>Die zuständige Datei und die richtige Übernahme der Änderung finden.</span></a>
-  <a class="card" href="#/betrieb"><b>Aktualisieren oder sichern</b><span>Updates vorbereiten, Daten sichern und einen Stand wiederherstellen.</span></a>
-  <a class="card" href="#/fehlerbehebung"><b>Ein Problem lösen</b><span>Symptome eingrenzen und die passende Prüfung durchführen.</span></a>
+  <figure class="hero-art">
+    <svg viewBox="0 0 260 170" role="img" aria-label="Öffentlicher Weg · 0;0 · Dein Plot · 1;0 · Frei · 0;1 · Frei · 1;1 · Frei"><rect x="2" y="2" width="256" height="166" rx="7" fill="var(--surface-2)" stroke="var(--line-2)"/><text x="130" y="90" text-anchor="middle" font-size="12">Öffentlicher Weg</text><rect x="7" y="7" width="111" height="62" rx="7" fill="var(--accent-soft)" stroke="var(--accent-ink)"/><text x="62" y="32" text-anchor="middle" font-size="17" class="diagram-key">0;0</text><text x="62" y="53" text-anchor="middle" font-size="13">Dein Plot</text><rect x="142" y="7" width="111" height="62" rx="7" fill="var(--surface-2)" stroke="var(--line-2)"/><text x="197" y="32" text-anchor="middle" font-size="17" class="diagram-key">1;0</text><text x="197" y="53" text-anchor="middle" font-size="13">Frei</text><rect x="7" y="101" width="111" height="62" rx="7" fill="var(--surface-2)" stroke="var(--line-2)"/><text x="62" y="126" text-anchor="middle" font-size="17" class="diagram-key">0;1</text><text x="62" y="147" text-anchor="middle" font-size="13">Frei</text><rect x="142" y="101" width="111" height="62" rx="7" fill="var(--surface-2)" stroke="var(--line-2)"/><text x="197" y="126" text-anchor="middle" font-size="17" class="diagram-key">1;1</text><text x="197" y="147" text-anchor="middle" font-size="13">Frei</text></svg>
+    <figcaption>Beispiel mit vier Plots. Auf den öffentlichen Wegen kannst du keinen Plot beanspruchen.</figcaption>
+  </figure>
 </div>
-<!-- /SHARED:overview-cards -->
+<p class="doc-meta">Handbuchstand · <time datetime="2026-12-13">13.12.2026</time> · <a href="#/changelog/v0-11-1">v0.11.1</a> · Paper/Purpur</p>
+<h2 data-anchor="was-moechtest-du-tun">Im Spiel</h2>
+<div class="cards">
+  <a class="card" href="#/navigation"><b>Wo endet mein Plot?</b><span>Blende die Grenze ein und merke dir Besuchsziele.</span></a>
+  <a class="card" href="#/grundstuecke"><b>Mehr Platz schaffen</b><span>Verbinde Nachbarplots oder teile sie wieder auf.</span></a>
+  <a class="card" href="#/galerie"><b>Bauwerk zeigen</b><span>Richte einen Besuchspunkt ein und veröffentliche deinen Plot.</span></a>
+  <a class="card" href="#/wettbewerbe"><b>Am Wettbewerb teilnehmen</b><span>Melde deinen Plot an oder gib deine Stimme ab.</span></a>
+</div>
+<h2 data-anchor="funktionen">Server einrichten</h2>
+<p>Die <a href="#/installation">Installation</a> zeigt, welche Dateien du brauchst. Danach kannst du <a href="#/rechte">Rechte vergeben</a> und die <a href="#/config-uebersicht">Einstellungen anpassen</a>.</p>
+<h2 data-anchor="wo-finde-ich-was">Schnellzugriff</h2>
+<p><a href="#/befehle">Befehle</a> · <a href="#/speicher">Daten und Backups</a> · <a href="#/changelog">Changelog</a> · <a href="#/fehlerbehebung">Fehler beheben</a></p>
 <!-- SHARED:navigation-help -->
 <h2 data-anchor="navigation-und-suche">Navigation und Suche</h2>
-<p>Links stehen die Themen nach Aufgaben. Öffne eine Gruppe, um ihre Kapitel zu sehen. Rechts findest du die Abschnitte der aktuellen Seite; auf schmalen Bildschirmen stehen sie unter der Einleitung. Die Menütaste öffnet dort die Navigation.</p>
-<p>Mit <kbd>Strg</kbd> + <kbd>K</kbd>, auf macOS <kbd>⌘</kbd> + <kbd>K</kbd>, oder <kbd>/</kbd> öffnest du die Suche. Sie findet auch Befehle, Berechtigungen und Konfigurationsschlüssel. <kbd>Esc</kbd> schließt sie. Das <code>#</code> an einer Überschrift verlinkt direkt auf den Abschnitt.</p>
-<p>Die <a href="#/befehle">Befehlsreferenz</a> und der <a href="#/changelog">Changelog</a> haben eigene Filter. Der Farbschalter in der Kopfzeile wechselt zwischen System, Hell und Dunkel.</p>
+<p>Mit der Lupe, <kbd>/</kbd> oder <kbd>Strg</kbd> + <kbd>K</kbd> (Mac <kbd>⌘</kbd> + <kbd>K</kbd>) suchst du auch nach Befehlen und Rechten. <kbd>Esc</kbd> schließt die Suche. Der Farbschalter wechselt zwischen Hell und Dunkel.</p>
+<p>Am Handy öffnet die Menütaste die Kapitel. Am Rechner kannst du den rechten Rand der Seitenleiste ziehen oder mit den Pfeiltasten verschieben. Ein Doppelklick oder <kbd>Enter</kbd> stellt die ursprüngliche Breite wieder her.</p>
 <!-- /SHARED:navigation-help -->
-<h2 data-anchor="funktionen">Was SimplePlots kann</h2>
-<ul>
-  <li><strong>Plotwelten:</strong> <a href="#/plotwelt">Claims mit öffentlichen Wegen und dem normalen Survival-Inventar nutzen.</a></li>
-  <li><strong>Zusammen bauen:</strong> <a href="#/rollen">Freunde einladen, Nachbarplots verbinden und Flächen übertragen.</a></li>
-  <li><strong>Entdecken:</strong> <a href="#/galerie">Profile, Galerie, Besuchspunkte, Lesezeichen und Bauwettbewerbe verwenden.</a></li>
-</ul>
-<!-- SHARED:wayfinder -->
-<h2 data-anchor="wo-finde-ich-was">Wo finde ich was?</h2>
-<div class="tbl"><table>
-  <thead><tr><th scope="col">Aufgabe</th><th scope="col">Einstieg</th></tr></thead>
-  <tbody>
-    <tr><td>Einrichten</td><td><a href="#/installation">Installation</a> und <a href="#/schnellstart">Schnellstart</a>.</td></tr>
-    <tr><td>Nachschlagen</td><td><a href="#/befehle">Befehlsreferenz</a>, <a href="#/rechte">Berechtigungen</a> und <a href="#/config-uebersicht">Dateien und Zuständigkeiten</a>.</td></tr>
-    <tr><td>Betreiben</td><td><a href="#/speicher">Speicherung und Sicherungen</a>, <a href="#/betrieb">Betrieb und Updates</a> und <a href="#/changelog">Changelog</a>.</td></tr>
-    <tr><td>Hilfe finden</td><td><a href="#/fehlerbehebung">Fehlerbehebung</a> und <a href="#/faq">häufige Fragen</a>.</td></tr>
-    <tr><td>Am Projekt arbeiten</td><td><a href="#/projektstandard">Entwicklung</a> und <a href="#/lizenz">Lizenzen</a>.</td></tr>
-  </tbody>
-</table></div>
-<h2 data-anchor="einstieg-nach-aufgabe">Einstieg nach Aufgabe</h2>
-<ul>
-  <li><strong>Administration:</strong> <a href="#/installation">installieren und prüfen</a> → <a href="#/rechte">Rechte vergeben</a> → <a href="#/config-uebersicht">Einstellungen pflegen</a> → <a href="#/betrieb">Updates und Sicherungen vorbereiten</a>.</li>
-  <li><strong>Benutzung:</strong> <a href="#/schnellstart">ein Beispiel durchspielen</a> → <a href="#/befehle">Befehle nachschlagen</a> → <a href="#/faq">offene Fragen klären</a>.</li>
-</ul>
-<!-- /SHARED:wayfinder -->
 <!-- SHARED:offline-help -->
 <h2 data-anchor="offline">Offline lesen und drucken</h2>
-<p>Öffne <code>docs/index.html</code> direkt im Browser. Inhalte, Suche, Schriften und interaktive Beispiele sind in der Datei enthalten und funktionieren ohne Server oder Internet. Beispiele führen keine Befehle auf deinem Server aus. Downloads, GitHub und externe Referenzen benötigen eine Verbindung.</p>
-<p>Die Druckfunktion des Browsers gibt das ganze Handbuch aus, öffnet Detailabschnitte und hebt aktive Befehls- und Changelogfilter für den Druck auf. Über den Druckdialog kannst du das Handbuch als PDF speichern. Die Filtereinstellungen werden nach dem Druck wiederhergestellt.</p>
+<p>Öffne <code>docs/index.html</code> im Browser. Suche und Beispiele funktionieren offline. Externe Links und Downloads brauchen Internet. Beim Drucken erhältst du alle Kapitel mit aufgeklappten Details und ungefilterten Tabellen.</p>
 <!-- /SHARED:offline-help -->
 </section>
 
-<section class="page" data-id="installation" data-group="Start" data-title="Installation">
-  <h1>Installation</h1><div class="callout note"><p>Wähle die JAR für Paper/Purpur 1.21.8 mit Java 21 oder für Paper/Purpur 26.1 mit Java 25. Installiere nur eine Variante. Wenn du von PlotSystem wechselst, lies auch die Wechselanleitung auf dieser Seite.</p></div>
-  <p class="lead">Für eine neue Installation brauchst du die zu Paper/Purpur 1.21.8 (Java 21) oder 26.1 (Java 25) passende JAR. Wenn du von PlotSystem wechselst, folge der eigenen <a href="#/installation/wechsel">Wechselanleitung</a>.</p>
-    <p>Im <a href="https://github.com/thelightrixx/SimplePlots/releases/tag/v0.11.1">Release v0.11.1</a> findest du die <a href="https://github.com/thelightrixx/SimplePlots/releases/download/v0.11.1/SimplePlots-v0.11.1-paper.jar">Plugin-JAR</a> und die <a href="https://github.com/thelightrixx/SimplePlots/releases/download/v0.11.1/SHA256SUMS.txt">SHA-256-Prüfsumme</a>.</p>
-  <h2 data-anchor="voraussetzungen">Voraussetzungen</h2>
-<div class="tbl"><table>
-  <thead><tr><th scope="col">Einsatz</th><th scope="col">Voraussetzung</th></tr></thead>
-  <tbody>
-    <tr><td>Server</td><td>Paper/Purpur <strong>1.21.8</strong> mit Java <strong>21</strong> oder <strong>26.1</strong> mit Java <strong>25</strong>.</td></tr>
-    <tr><td>Zusatzsoftware</td><td>Keine Datenbank und keine weiteren Plugins nötig. LuckPerms ist optional. EconomySystem ist optional und wird für Claim-Preise ohne Vault direkt angebunden.</td></tr>
-    <tr><td>Nicht unterstützt</td><td>Folia. Das Plugin ist für eine einzelne schreibende Paper-Instanz ausgelegt.</td></tr>
-    <tr><td>Eigener Build</td><td>JDK 25 oder neuer, Maven 3.9.11 und Python 3.10 oder neuer; unter Windows PowerShell 5.1 oder 7.</td></tr>
-  </tbody>
-</table></div>
-  <h2 data-anchor="download-pruefen">Downloads mit SHA-256 prüfen</h2>
-<p>Lade die gewählte JAR und <a href="https://github.com/thelightrixx/SimplePlots/releases/download/v0.11.1/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> aus demselben Release in einen eigenen Downloadordner. Die Liste enthält alle Plattform-JARs und das Quellarchiv. Prüfe den Eintrag des genauen Dateinamens, den du installieren willst.</p>
-<p>Führe im Downloadordner den Befehl für dein Betriebssystem aus. Die Beispiele verwenden <code>SimplePlots-v0.11.1-paper.jar</code>; ersetze den Dateinamen durch die gewählte Plattformvariante. Vergleiche den vollständigen ausgegebenen Hash mit dem zugehörigen Eintrag in <code>SHA256SUMS.txt</code>.</p>
-<h3 data-anchor="windows-powershell">Windows PowerShell</h3>
-<pre data-lang="powershell">Get-FileHash -Algorithm SHA256 -LiteralPath .\SimplePlots-v0.11.1-paper.jar
-Get-Content -LiteralPath .\SHA256SUMS.txt</pre>
-<h3 data-anchor="linux">Linux</h3>
-<pre data-lang="shell">sha256sum SimplePlots-v0.11.1-paper.jar
-cat SHA256SUMS.txt</pre>
-<h3 data-anchor="macos">macOS</h3>
-<pre data-lang="shell">shasum -a 256 SimplePlots-v0.11.1-paper.jar
-cat SHA256SUMS.txt</pre>
-<p>Installiere die Datei erst, wenn ihr Hash genau übereinstimmt. Prüfsummen erkennen abweichende Dateien; die Liste muss aus derselben vertrauenswürdigen Release-Quelle stammen.</p>
-<h2 data-anchor="neu">Neuen Server einrichten</h2>
-    <ol>
-      <li>Lade die JAR aus dem Release herunter oder <a href="#/entwicklung/bauen">baue sie selbst</a>. Prüfe beim Download die SHA-256 und kopiere die zu deinem Server passende JAR bei gestopptem Server nach <code>plugins/</code>.</li>
-      <li>Starte Paper und kontrolliere das Log auf Startfehler. Das grüne SP-Banner nennt Pluginname, Version, Autor und Serverplattform; anschließend bestätigt die Bereitschaftsmeldung den erfolgreichen Plugin-Start.</li>
-      <li>Lege ein eigenes Raster fest, bevor ein Spieler die Plotwelt öffnet. Sende etwa <code>plot admin grid 48 7</code> an die Konsole. Standardmäßig sind Plots 32 × 32 Blöcke groß, Wege sieben Blöcke breit und drei Claims pro Spieler erlaubt.</li>
-      <li>Erstelle die Plotwelt mit <code>plot admin create</code> in der Konsole oder betrete sie im Spiel mit <code>/simpleplots world</code>. <code>/simpleplots admin info</code> zeigt Raster und Claim-Limit.</li>
-    </ol>
-    <div class="callout"><div><span class="ttl">Das Raster bleibt bestehen</span><p>Die erste Erstellung speichert das aktive Raster in <code>welt.yml</code>. Lege die gewünschte Größe vorher fest: Neue Chunks müssen zu den bestehenden Plots und Wegen passen.</p></div></div>
-    <h2 data-anchor="wechsel">Von PlotSystem wechseln</h2>
-    <ol>
-      <li>Stoppe Paper. Sichere <code>plugins/PlotSystem/</code> und den Ordner der bestehenden Plotwelt gemeinsam.</li>
-      <li>Entferne die alte PlotSystem-JAR aus <code>plugins/</code> und kopiere die SimplePlots-JAR hinein.</li>
-      <li>Starte Paper. Prüfe im Log die Übernahme nach <code>plugins/SimplePlots/</code> und teste anschließend einen vorhandenen Claim mit <code>/simpleplots info</code>.</li>
-    </ol>
-    <p>Neue Plotwelten verwenden <code>simpleplots:plots</code>. Bestehende PlotSystem-Welten behalten <code>plotsystem:plots</code>, damit gespeicherte Spielerpositionen gültig bleiben.</p>
-  <h2 data-anchor="start-pruefen">Einrichtung prüfen</h2>
-  <ol>
-    <li>In der Konsole <code>plot admin diagnostics</code> ausführen: Version und Java prüfen, keine fehlgeschlagenen Speicheraufträge im Log übergehen.</li>
-    <li>Mit einem normalen Survival-Spieler <code>/simpleplots auto</code> ausführen. Nach der Erfolgsmeldung muss <code>/simpleplots info</code> diesen Spieler als Besitzer zeigen.</li>
-    <li>Einen Block setzen und abbauen. Mit einem zweiten Spieler ohne Rolle prüfen, dass derselbe Versuch abgewiesen wird. Operatoren haben standardmäßig einen Bypass.</li>
-    <li>Mit <code>/simpleplots back</code> zum letzten gespeicherten Hauptwelt-Standort und mit <code>/simpleplots home</code> zurückreisen. Das normale Inventar bleibt erhalten.</li>
-    <li>Den Server regulär stoppen und erneut starten. Mit <code>/simpleplots list</code> und <code>/simpleplots info</code> den erhaltenen Claim prüfen.</li>
-  </ol>
-  <p>Für bestehende SimplePlots-Installationen gilt die <a href="#/betrieb/update">Update-Anleitung</a>. Alte Konfigurationsdateien werden unter <a href="#/config-uebersicht/altbestand">Konfigurationsübernahme</a> erläutert. Bei einem Fehler zuerst <a href="#/fehlerbehebung">Fehlerbehebung</a> lesen.</p>
-</section>
-
-<section class="page" data-id="schnellstart" data-group="Start" data-title="Schnellstart">
-  <h1>Schnellstart</h1>
-  <p class="lead">Mit den normalen Spielerrechten kannst du einen Plot beanspruchen, darauf bauen und Freunde einladen. Führe diese Schritte im Spiel aus.</p>
+<section class="page" data-id="schnellstart" data-group="Einstieg" data-title="Erste Schritte">
+  <h1>Erste Schritte</h1>
+  <p class="lead">Mit <code>/sp auto</code> findest du einen freien Plot. Standardmäßig ist er kostenlos. Hat das Serverteam einen Preis festgelegt, kostet auch die automatische Auswahl Geld.</p>
 <h2 data-anchor="claim">Beanspruchen und bauen</h2>
   <ol>
-    <li>Führe <code>/simpleplots auto</code> aus. Der Befehl sucht einen freien Plot, beansprucht ihn und teleportiert dich nach erfolgreicher Speicherung dorthin. Ein zusätzliches <code>/simpleplots claim</code> ist nicht nötig.</li>
+    <li>Gib <code>/sp auto</code> einmal ein. Sobald der Server den Plot gespeichert hat, landest du dort. Er gehört dir bereits.</li>
     <li>Prüfe mit <code>/simpleplots info</code> den Besitzer. Mit <code>/simpleplots list</code> findest du deine Plotnummern. Normalerweise darfst du drei Rasterzellen besitzen.</li>
     <li>Baue mit deinen eigenen Materialien. Du kannst den Boden auf deinem Claim bearbeiten und unterirdisch bis <code>Y=-63</code> abbauen.</li>
     <li>Reise mit <code>/simpleplots back</code> zum gespeicherten Hauptwelt-Standort und mit <code>/simpleplots home</code> zurück. Dein Inventar bleibt erhalten.</li>
@@ -811,7 +753,7 @@ cat SHA256SUMS.txt</pre>
 /simpleplots sethome
 /simpleplots discover farm popular</pre>
   <p>Führe die Profilbefehle und <code>sethome</code> auf deinem eigenen Plot aus. Wähle für den Besuchspunkt einen sicheren Standplatz mit tragendem Boden und freiem Platz. Andere Spieler besuchen deinen Plot mit <code>/simpleplots visit #Gewächshaus</code> und vergeben dort mit <code>/simpleplots like</code> ein Like.</p>
-  <h2 data-anchor="weiter">Wie geht es weiter?</h2>
+  <h2 data-anchor="weiter">Mehr mit deinem Plot machen</h2>
   <ul>
     <li><a href="#/menues">Menüs und Rasterkarte</a> statt Befehle verwenden.</li>
     <li><a href="#/galerie">Kategorien, Besuchspunkte und Likes</a> genauer einrichten.</li>
@@ -819,14 +761,12 @@ cat SHA256SUMS.txt</pre>
     <li><a href="#/flug">Auf Wegen oder dem eigenen Plot fliegen</a>.</li>
     <li><a href="#/wettbewerbe">An einem Bauwettbewerb teilnehmen</a>.</li>
   </ul>
-<h2 data-anchor="lesezeichen-und-grenzen">Besuchsziele merken und Grenzen sehen</h2><pre data-lang="cmd">/simpleplots bookmark add Schönes Haus
-/simpleplots bookmark list
-/simpleplots bookmark go Schönes Haus
-/simpleplots border</pre><p>Ein Lesezeichen merkt den Claim und seinen Besitzer. Nach Merge oder Split wird die gespeicherte Rasterzelle neu aufgelöst. Ein Eigentümerwechsel, eine andere Weltkennung, ein entfernter Plot oder fehlender Zutritt macht den Besuch ungültig. Lege das Lesezeichen nach einer bewussten Prüfung neu an.</p><p>Die Grenzpartikel siehst nur du. Sie liegen auf deiner aktuellen Höhe und erscheinen innerhalb der eingestellten Reichweite. Bei großen Flächen gehe am Rand entlang. <code>/simpleplots border off</code> beendet die Anzeige. Öffentliche Wegekreuzungen zählen auch bei L-förmigen Claims nicht zum Baugebiet.</p>
+<h2 data-anchor="lesezeichen-und-grenzen">Grenzen und Lesezeichen</h2>
+<p>Mit <code>/sp border</code> siehst du die Grenze deines Plots. Wie du Besuchsziele speicherst und wiederfindest, steht unter <a href="#/navigation">Ziele und Grenzen</a>.</p>
 </section>
 
-<section class="page" data-id="plotwelt" data-group="Start" data-title="Plotwelt und Raster">
-  <h1>Plotwelt und Raster</h1>
+<section class="page" data-id="plotwelt" data-group="Im Spiel" data-title="Plotwelt und Wege">
+  <h1>Plotwelt und Wege</h1>
   <p class="lead">Die Plotwelt folgt einem festen Raster aus Bauflächen und öffentlichen Wegen. Die Größe legst du vor der ersten Welterstellung fest.</p>
 <h2 data-anchor="begriffe">Welt, Zelle und Claim</h2>
 <div class="tbl"><table>
@@ -862,7 +802,59 @@ cat SHA256SUMS.txt</pre>
   <p>Für normale Spieler gilt Survival. Mit <code>simpleplots.admin</code> sind auch Creative, Adventure und Spectator erlaubt. Ein mit <code>/simpleplots admin gamemode</code> geänderter Modus wird beim Verlassen der Plotwelt auf Survival zurückgesetzt. Das Inventar wird dabei nicht getrennt.</p>
 </section>
 
-<section class="page" data-id="rollen" data-group="Spielen" data-title="Rollen und Zutritt">
+<section class="page" data-id="menues" data-group="Im Spiel" data-title="Menüs und Karte">
+  <h1>Menüs und Karte</h1>
+  <p class="lead">Mit <code>/simpleplots menu</code> öffnest du das Inventarmenü. Ein normaler Linksklick führt die gewählte Aktion aus.</p>
+<h2 data-anchor="hauptmenue">Im Hauptmenü</h2>
+<div class="tbl"><table>
+  <thead><tr><th scope="col">Eintrag</th><th scope="col">Aktion</th></tr></thead>
+  <tbody>
+    <tr><td>Meine Plots</td><td>Eigene Claims auflisten; ein Klick besucht den gewählten Plot.</td></tr>
+    <tr><td>Plot-Galerie</td><td>Veröffentlichte Bauten sehen, Kategorie und Sortierung wechseln und Plots besuchen.</td></tr>
+    <tr><td>Rasterkarte</td><td>Die Umgebung als Rasterzellen anzeigen. Außerhalb der Plotwelt liegt die Mitte bei <code>0;0</code>.</td></tr>
+    <tr><td>Bauwettbewerb</td><td>Beiträge des aktuellen oder zuletzt beendeten Wettbewerbs und dessen Phase anzeigen.</td></tr>
+    <tr><td>Zur Plotwelt / Zur Hauptwelt</td><td>Zum Plotwelt-Spawn oder zum gespeicherten Hauptwelt-Standort reisen. Zur Hauptwelt entspricht <code>/simpleplots back</code> und setzt einen Aufenthalt in der Plotwelt voraus.</td></tr>
+    <tr><td>Freien Plot beanspruchen</td><td>Führt <code>/simpleplots auto</code> aus: einen freien Plot suchen, beanspruchen und besuchen.</td></tr>
+    <tr><td>Rechte auf diesem Plot</td><td>Erscheint auf einem eigenen, nicht zensierten Plot mit Verwaltungsrecht.</td></tr>
+    <tr><td>Eigenes Plot-Fly umschalten</td><td>Schaltet den eigenen Flugwunsch. Die aktuellen Bereichs- und Höhenregeln gelten weiterhin.</td></tr>
+  </tbody>
+</table></div>
+  <p>Deaktivierte Funktionen und fehlende Berechtigungen können Einträge ausblenden. Ein fehlender Menüpunkt ist deshalb nicht automatisch ein Darstellungsfehler. Rechtsklick, Umschaltklick und Ziehen lösen keine Verwaltungsaktion aus; Items lassen sich aus den Plotmenüs nicht mitnehmen.</p>
+  <h2 data-anchor="karte">Die Rasterkarte lesen</h2>
+  <p>In der Standardkonfiguration markieren ein Kompass die Mitte, graue Felder freie Zellen, grüne eigene, blaue fremde und rote gesperrte Plots. Ein Klick auf einen zugänglichen beanspruchten Plot besucht ihn. Freie Zellen haben keine Claim-Aktion. Zensierte Plots werden ausgeblendet. Die Materialien sind in <a href="#/config-gui">gui.yml</a> änderbar; der Itemtext bleibt die verlässliche Zuordnung.</p>
+  <p>Ein verbundener Plot kann über mehrere Zellen erscheinen. Die Besuchsaktion löst die Zellen auf denselben Claim auf. Raster-IDs sind keine Blockkoordinaten; siehe <a href="#/plotwelt/koordinaten">Rasterrechner</a>.</p>
+  <h2 data-anchor="rechte">Rechte per Menü verwalten</h2>
+  <ol>
+    <li>Auf dem eigenen Plot <code>/simpleplots menu</code> öffnen und <strong>Rechte auf diesem Plot</strong> wählen.</li>
+    <li>Trusted, Bauhelfer oder Lagerzugriff auswählen. Die Liste zeigt bestehende Mitglieder und sichtbare Online-Spieler.</li>
+    <li>Den Spieler anklicken. Die Beschreibung zeigt, ob ein Recht erteilt oder entzogen wird. Nach der Speicherung wird die Ansicht aktualisiert.</li>
+    <li>Türen und Schalter direkt in der Rechteübersicht umschalten.</li>
+  </ol>
+  <p>Für einen bekannten Offline-Spieler, der noch nicht in der Liste steht, den passenden <a href="#/rollen/vergeben">Rollenbefehl</a> verwenden. Ein Plotbann wird über <code>/simpleplots deny</code> verwaltet.</p>
+  <h2 data-anchor="seiten">Blättern, filtern und abstimmen</h2>
+  <p>Die letzte Zeile einer Listenansicht enthält Zurück, vorherige und nächste Seite. In der Galerie wechselt der Filter die Kategorie; der Sortierknopf schaltet zwischen neu und beliebt. Standardmäßig passen 45 Einträge auf eine Seite. Im Wettbewerbsmenü besucht ein Klick den Beitrag. Die Stimme gibst du anschließend auf dessen Fläche mit <code>/simpleplots vote</code> ab; der Besuch allein ist keine Abstimmung.</p>
+  <h2 data-anchor="aktualisierung">Wenn sich eine Ansicht schließt</h2>
+  <p>Nach einem erfolgreichen Konfigurations-Reload schließen alle offenen Plotmenüs. Öffne sie danach erneut. Verlässt du eine Ansicht vor einem verzögerten Klick oder verlierst das benötigte Recht, wird die Aktion erneut geprüft. Während einer speichernden Änderung die Rückmeldung abwarten, bevor du die nächste Änderung auslöst.</p>
+</section>
+
+<section class="page" data-id="navigation" data-title="Ziele und Grenzen" data-group="Im Spiel">
+<h1>Ziele und Grenzen</h1>
+<p class="lead">Du möchtest später zu einem Bauwerk zurück? Speichere den Plot als persönliches Lesezeichen. Jeder Spieler hat standardmäßig zwölf Plätze pro Plotwelt.</p>
+<h2>Besuchsziel merken</h2>
+<ol>
+  <li>Stell dich auf den Plot und gib <code>/sp bookmark add Schönes Haus</code> ein. Wähle dafür einen Namen, den du wiedererkennst.</li>
+  <li>Mit <code>/sp bookmark list</code> siehst du deine gespeicherten Ziele.</li>
+  <li>Mit <code>/sp bookmark go Schönes Haus</code> besuchst du den Plot erneut.</li>
+</ol>
+<h2>Warum klappt der Besuch nicht mehr?</h2>
+<p>Ein Lesezeichen merkt sich die Rasterzelle und den Besitzer. Nach einer Zusammenlegung oder Teilung sucht das Plugin die Zelle im aktuellen Plot. Hat der Besitzer gewechselt, fehlt der Plot oder hat die Welt eine andere Kennung, musst du das Ziel neu prüfen. Ein Lesezeichen umgeht keine Zutrittssperre.</p>
+<h2>Die Baugrenze anzeigen</h2>
+<p>Mit <code>/sp border</code> siehst nur du die Grenze als Partikel auf deiner Höhe. Sie verschwinden nach 15 Sekunden. Mit <code>/sp border 30</code> bleiben sie eine halbe Minute sichtbar. <code>/sp border off</code> beendet die Anzeige sofort.</p>
+<p>Geh bei großen Plots am Rand entlang. Die Reichweite beträgt standardmäßig 32 Blöcke. Öffentliche Wegekreuzungen gehören auch bei L-förmigen Plots nicht zur Baufläche.</p>
+<p>Das Serverteam kann <a href="#/config-uebersicht/navigation">Dauer, Reichweite und Anzahl der Lesezeichen</a> ändern.</p>
+</section>
+
+<section class="page" data-id="rollen" data-group="Im Spiel" data-title="Rollen und Zutritt">
   <h1>Rollen und Zutritt</h1>
   <p class="lead">Rollen gelten für einen Spieler auf einem bestimmten Claim. Der Besitzer vergibt und entzieht sie über die normalen Plotbefehle.</p>
 <h2 data-anchor="vergleich">Welche Rolle passt?</h2>
@@ -911,43 +903,8 @@ cat SHA256SUMS.txt</pre>
   <p>Die <a href="#/menues/rechte">Rechteverwaltung im Menü</a> bietet dieselben Rollen. Serverweite Befehlsrechte stehen unter <a href="#/rechte">Berechtigungen</a>.</p>
 </section>
 
-<section class="page" data-id="menues" data-group="Spielen" data-title="Menüs und Rasterkarte">
-  <h1>Menüs und Rasterkarte</h1>
-  <p class="lead">Mit <code>/simpleplots menu</code> öffnest du das Inventarmenü. Ein normaler Linksklick führt die gewählte Aktion aus.</p>
-<h2 data-anchor="hauptmenue">Im Hauptmenü</h2>
-<div class="tbl"><table>
-  <thead><tr><th scope="col">Eintrag</th><th scope="col">Aktion</th></tr></thead>
-  <tbody>
-    <tr><td>Meine Plots</td><td>Eigene Claims auflisten; ein Klick besucht den gewählten Plot.</td></tr>
-    <tr><td>Plot-Galerie</td><td>Veröffentlichte Bauten sehen, Kategorie und Sortierung wechseln und Plots besuchen.</td></tr>
-    <tr><td>Rasterkarte</td><td>Die Umgebung als Rasterzellen anzeigen. Außerhalb der Plotwelt liegt die Mitte bei <code>0;0</code>.</td></tr>
-    <tr><td>Bauwettbewerb</td><td>Beiträge des aktuellen oder zuletzt beendeten Wettbewerbs und dessen Phase anzeigen.</td></tr>
-    <tr><td>Zur Plotwelt / Zur Hauptwelt</td><td>Zum Plotwelt-Spawn oder zum gespeicherten Hauptwelt-Standort reisen. Zur Hauptwelt entspricht <code>/simpleplots back</code> und setzt einen Aufenthalt in der Plotwelt voraus.</td></tr>
-    <tr><td>Freien Plot beanspruchen</td><td>Führt <code>/simpleplots auto</code> aus: einen freien Plot suchen, beanspruchen und besuchen.</td></tr>
-    <tr><td>Rechte auf diesem Plot</td><td>Erscheint auf einem eigenen, nicht zensierten Plot mit Verwaltungsrecht.</td></tr>
-    <tr><td>Eigenes Plot-Fly umschalten</td><td>Schaltet den eigenen Flugwunsch. Die aktuellen Bereichs- und Höhenregeln gelten weiterhin.</td></tr>
-  </tbody>
-</table></div>
-  <p>Deaktivierte Funktionen und fehlende Berechtigungen können Einträge ausblenden. Ein fehlender Menüpunkt ist deshalb nicht automatisch ein Darstellungsfehler. Rechtsklick, Umschaltklick und Ziehen lösen keine Verwaltungsaktion aus; Items lassen sich aus den Plotmenüs nicht mitnehmen.</p>
-  <h2 data-anchor="karte">Die Rasterkarte lesen</h2>
-  <p>In der Standardkonfiguration markieren ein Kompass die Mitte, graue Felder freie Zellen, grüne eigene, blaue fremde und rote gesperrte Plots. Ein Klick auf einen zugänglichen beanspruchten Plot besucht ihn. Freie Zellen haben keine Claim-Aktion. Zensierte Plots werden ausgeblendet. Die Materialien sind in <a href="#/config-gui">gui.yml</a> änderbar; der Itemtext bleibt die verlässliche Zuordnung.</p>
-  <p>Ein verbundener Plot kann über mehrere Zellen erscheinen. Die Besuchsaktion löst die Zellen auf denselben Claim auf. Raster-IDs sind keine Blockkoordinaten; siehe <a href="#/plotwelt/koordinaten">Rasterrechner</a>.</p>
-  <h2 data-anchor="rechte">Rechte per Menü verwalten</h2>
-  <ol>
-    <li>Auf dem eigenen Plot <code>/simpleplots menu</code> öffnen und <strong>Rechte auf diesem Plot</strong> wählen.</li>
-    <li>Trusted, Bauhelfer oder Lagerzugriff auswählen. Die Liste zeigt bestehende Mitglieder und sichtbare Online-Spieler.</li>
-    <li>Den Spieler anklicken. Die Beschreibung zeigt, ob ein Recht erteilt oder entzogen wird. Nach der Speicherung wird die Ansicht aktualisiert.</li>
-    <li>Türen und Schalter direkt in der Rechteübersicht umschalten.</li>
-  </ol>
-  <p>Für einen bekannten Offline-Spieler, der noch nicht in der Liste steht, den passenden <a href="#/rollen/vergeben">Rollenbefehl</a> verwenden. Ein Plotbann wird über <code>/simpleplots deny</code> verwaltet.</p>
-  <h2 data-anchor="seiten">Blättern, filtern und abstimmen</h2>
-  <p>Die letzte Zeile einer Listenansicht enthält Zurück, vorherige und nächste Seite. In der Galerie wechselt der Filter die Kategorie; der Sortierknopf schaltet zwischen neu und beliebt. Standardmäßig passen 45 Einträge auf eine Seite. Im Wettbewerbsmenü besucht ein Klick den Beitrag. Die Stimme gibst du anschließend auf dessen Fläche mit <code>/simpleplots vote</code> ab; der Besuch allein ist keine Abstimmung.</p>
-  <h2 data-anchor="aktualisierung">Wenn sich eine Ansicht schließt</h2>
-  <p>Nach einem erfolgreichen Konfigurations-Reload schließen alle offenen Plotmenüs. Öffne sie danach erneut. Verlässt du eine Ansicht vor einem verzögerten Klick oder verlierst das benötigte Recht, wird die Aktion erneut geprüft. Während einer speichernden Änderung die Rückmeldung abwarten, bevor du die nächste Änderung auslöst.</p>
-</section>
-
-<section class="page" data-id="galerie" data-group="Spielen" data-title="Profile und Galerie">
-  <h1>Profile und Galerie</h1>
+<section class="page" data-id="galerie" data-group="Im Spiel" data-title="Profil und Galerie">
+  <h1>Profil und Galerie</h1>
   <p class="lead">Gib deinem Plot einen Namen, setze einen Besuchspunkt und veröffentliche ihn in einer Kategorie. So finden andere Spieler deinen Bau.</p>
 <h2 data-anchor="profil">Profil anlegen</h2>
 <pre data-lang="shell">/simpleplots profile name Gewächshaus
@@ -977,9 +934,9 @@ cat SHA256SUMS.txt</pre>
   <p>Ein Besitzerwechsel setzt Likes und Rollen zurück, erhält aber das Profil. Beim <a href="#/grundstuecke/merge">Zusammenlegen</a> bleibt das Profil einschließlich Likes des Ausgangsplots erhalten.</p>
 </section>
 
-<section class="page" data-id="grundstuecke" data-group="Spielen" data-title="Zusammenlegen und Übertragen">
-  <h1>Zusammenlegen und Übertragen</h1>
-  <p class="lead">Benachbarte eigene Plots lassen sich verbinden. Du kannst einen ganzen Claim auch an einen anderen Spieler übergeben. Für das Claim-Limit zählt weiterhin jede Rasterzelle.</p>
+<section class="page" data-id="grundstuecke" data-group="Im Spiel" data-title="Merge und Übergabe">
+  <h1>Merge und Übergabe</h1>
+  <p class="lead">Verbinde eigene Nachbarplots zu einer Baufläche. Bei einer Übergabe wechselt immer die gesamte verbundene Fläche den Besitzer. Für das Claim-Limit zählt weiterhin jede Rasterzelle.</p>
 <h2 data-anchor="merge">Eigene Nachbarplots verbinden</h2>
   <ol>
     <li>Beide Claims müssen dir gehören und eine gemeinsame Kante besitzen. Eine diagonale Berührung genügt nicht. Zensierte Plots und aktive Wettbewerbsbeiträge sind gesperrt.</li>
@@ -1020,7 +977,7 @@ cat SHA256SUMS.txt</pre>
   <p>Für eine gezielte Korrektur durch die Administration gibt es <a href="#/moderation/besitzer">setowner und unclaim</a>. Ein Spielerbefehl zum Freigeben oder physischen Zurücksetzen eines Claims existiert derzeit nicht.</p>
 </section>
 
-<section class="page" data-id="flug" data-group="Spielen" data-title="Flug und Spielmodi">
+<section class="page" data-id="flug" data-group="Im Spiel" data-title="Flug und Spielmodi">
   <h1>Flug und Spielmodi</h1>
   <p class="lead">Fliegen auf öffentlichen Wegen, auf eigenen Plots und als Administrator folgt unterschiedlichen Regeln. Eine Flugfreigabe erlaubt noch keine Bauänderungen.</p>
 <h2 data-anchor="bereiche">Wo darf ich fliegen?</h2>
@@ -1048,7 +1005,7 @@ cat SHA256SUMS.txt</pre>
   <p>Flugberechtigung, Spielmodus und Admin-Bypass sind getrennt. Adminflug über einem zensierten Plot erlaubt dort keine Änderungen. Für Höhen, Geschwindigkeiten und Prüfintervalle siehe <a href="#/config-fly">fly.yml</a>; für Bypass und Schutzprüfungen siehe <a href="#/moderation/bypass">Administration</a>.</p>
 </section>
 
-<section class="page" data-id="wettbewerbe" data-group="Spielen" data-title="Bauwettbewerbe">
+<section class="page" data-id="wettbewerbe" data-group="Im Spiel" data-title="Bauwettbewerbe">
   <h1>Bauwettbewerbe</h1>
   <p class="lead">Ein Bauwettbewerb hat eine Bauphase, eine Abstimmung und einen Abschluss. Pro Besitzer ist ein Beitrag möglich; pro Spieler zählt eine Stimme, die er ändern kann.</p>
 <h2 data-anchor="phasen">Die Phasen</h2>
@@ -1087,87 +1044,28 @@ cat SHA256SUMS.txt</pre>
   <p><a href="#/config-contests">contests.yml</a> steuert die Funktion und die maximale Beitragszahl. Deaktivieren beendet einen bestehenden Wettbewerb nicht automatisch. Das Zurückziehen eigener Beiträge bleibt in der Bauphase möglich; für Phasenverwaltung die Funktion wieder einschalten.</p>
 </section>
 
-<section class="page" data-id="moderation" data-group="Administration" data-title="Plotverwaltung und Zensur">
-  <h1>Plotverwaltung und Zensur</h1>
-  <p class="lead">Die Raster-ID bezeichnet den Claim, den du prüfen oder verwalten möchtest. Freigabe, Besitzerwechsel und Zensur haben unterschiedliche Folgen; wähle den passenden Adminbefehl.</p>
-<h2 data-anchor="pruefen">Besitz und Zustand prüfen</h2>
-<pre data-lang="shell">/simpleplots admin list Alex
-/simpleplots admin inspect 0;0
-/simpleplots admin visit 0;0</pre>
-  <p><code>list</code> zeigt die sichtbaren Claims eines Besitzers. Zensierte Claims sind daraus ausgeblendet; <code>inspect</code> prüft über eine bekannte Raster-ID Besitzer-UUID, Zellenzahl und Zensurstatus. <code>visit</code> bringt einen Spieler auf den öffentlichen Weg vor dem Claim. Listen und Prüfung funktionieren auch in der Konsole.</p>
-  <p>Alle Befehle benötigen das Basisrecht <code>simpleplots.use</code> und das passende Einzelrecht, beispielsweise <code>simpleplots.admin.inspect</code>. Das Sammelrecht <code>simpleplots.admin</code> enthält die Admin-Einzelrechte. Für <code>visit</code> ist ein Spieler nötig.</p>
-  <h2 data-anchor="besitzer">Zuweisen, übertragen und freigeben</h2>
-<div class="tbl"><table>
-  <thead><tr><th scope="col">Befehl</th><th scope="col">Voraussetzung und Folge</th></tr></thead>
-  <tbody>
-    <tr><td><code>/simpleplots admin claim 0;0 Alex</code></td><td>Weist eine freie Zelle unabhängig vom Claim-Limit zu. Erstellt bei Bedarf die Plotwelt; dafür muss das Raster bereits stimmen.</td></tr>
-    <tr><td><code>/simpleplots admin setowner 0;0 Alex confirm</code></td><td>Ändert den Besitzer des ganzen Claims ohne Angebot und ohne Claim-Limitprüfung. Rollen, Banns, Besucherfreigaben und Likes werden zurückgesetzt; Bauten und Profil bleiben.</td></tr>
-    <tr><td><code>/simpleplots admin unclaim 0;0 confirm</code></td><td>Gibt den ganzen Claim einschließlich verbundener Zellen frei. Die Bauten bleiben in der Welt. Ein späterer neuer Claim kann diese Fläche beanspruchen.</td></tr>
-  </tbody>
-</table></div>
-  <p>Bei bekannten Namen oder vollständigen UUIDs ist auch die Verwaltung von Offline-Spielern möglich. Aktive Wettbewerbsbeiträge und zensierte Claims lassen sich nicht direkt übertragen oder freigeben. <code>unclaim</code> lässt die Bauten stehen. Für einen leeren Neuanfang die Fläche mit <a href="#/moderation/entfernen">remove entfernen und mit restore als freie Standardplots erzeugen</a>. Frühere Inhalte werden dabei nicht zurückgeholt; dafür ist eine passende Sicherung erforderlich.</p>
-  <h2 data-anchor="rollen">Fremde Rollen und Profile verwalten</h2>
-<pre data-lang="shell">/simpleplots admin role 0;0 trust Alex
-/simpleplots admin profile 0;0 description Öffentlicher Garten</pre>
-  <p>Gültige Rollenaktionen sind <code>trust</code>, <code>untrust</code>, <code>add</code>, <code>unadd</code>, <code>storage</code>, <code>unstore</code>, <code>deny</code> und <code>undeny</code>. Als Profilfelder gelten <code>name</code>, <code>description</code> und <code>category</code>. Die Regeln für Textlängen, Namen und Kategorien bleiben bestehen. <code>description -</code> entfernt eine Beschreibung, <code>category off</code> den Galerieeintrag.</p>
-  <h2 data-anchor="bypass">Admin-Bypass gezielt ausschalten</h2>
-<pre data-lang="shell">/simpleplots admin bypass off</pre>
-  <p>Mit <code>simpleplots.admin.bypass</code> ist der Bypass standardmäßig aktiv, solange er nicht ausgeschaltet wurde. Er erlaubt administrativen Zutritt trotz Bann und Bauzugriff außerhalb gesperrter Flächen. Mit <code>off</code> gelten die normalen Plotrechte; die Wahl wird am Spieler gespeichert. <code>/simpleplots admin bypass on</code> schaltet ihn wieder ein.</p>
-  <p>Der Bypass hebt Zensur und Wettbewerbssperren nicht auf und macht dich nicht zum Besitzer. Für Tests der Spielerrechte verwende Survival ohne Bypass oder einen zweiten Spieler. Adminflug ist davon unabhängig; siehe <a href="#/flug">Flug und Spielmodi</a>.</p>
-  <h2 data-anchor="zensur">Plot reversibel zensieren</h2>
-  <ol>
-    <li>Welt und gesamten Plugin-Datenordner sichern. Den Claim mit <code>/simpleplots admin inspect 0;0</code> prüfen.</li>
-    <li><code>/simpleplots admin censor 0;0</code> ausführen. Der gesamte Claim einschließlich interner Merge-Wege wird gesperrt.</li>
-    <li>Die Abschlussmeldung abwarten. Das Plugin sichert Blöcke, Block-Entity-Daten und Entities unter <code>zensur/</code>, bevor Weltinhalte abschnittsweise ersetzt werden.</li>
-    <li>Danach erscheint die Fläche leer mit roten Randstufen. Sie bleibt begehbar und zeigt einen Hinweis. Änderungen sind auch für Besitzer und Admins gesperrt.</li>
-  </ol>
-  <p>Zensierte Claims verschwinden aus Galerie, Besitzerlisten, Namenssuche, Rasterkarte und Wettbewerbsansichten. Das ist eine Inhaltsausblendung mit erhaltenem Anspruch, keine Freigabe. Standardmäßig erfasst ein Auftrag höchstens 256 Chunks; die Grenze steht in <a href="#/config-protection">protection.yml</a>.</p>
-  <h2 data-anchor="wiederherstellen">Zensur aufheben</h2>
-<pre data-lang="shell">/simpleplots admin censor 0;0 off</pre>
-  <p><code>/simpleplots admin uncensor 0;0</code> ist die Kurzform. Das Plugin stellt die gesicherten Blöcke und Entities wieder her und entsperrt den Claim erst danach. Während Sicherung und Wiederherstellung bleiben Spieler auf den Wegen. Mehrere Aufträge werden nacheinander bearbeitet. Originaldaten bleiben nach einer Wiederherstellung erhalten.</p>
-  <h2 data-anchor="unterbrechung">Unterbrechung und fehlende Originale</h2>
-  <p>Unterbrochene Arbeiten werden beim Neustart fortgesetzt. Nach einem Speicherfehler bleiben Sperren und bestätigte Sicherungen erhalten. Ursache im Log beheben und den gewünschten Befehl erneut ausführen. Beschädigte oder fehlende Originaldateien nicht durch leere Dateien ersetzen oder löschen. Nutze eine gemeinsame Sicherung von Welt und Plugin-Daten.</p>
-  <p>Ein älteres Plugin kann Zensursperren übergehen. Für einen Downgrade deshalb den vollständigen Stand vor dem entsprechenden Update zurücksichern, einschließlich Welt und Daten. Einzelne Originalabschnitte ersetzen keine vollständige Betriebssicherung.</p>
-  <h2 data-anchor="entfernen">Flächen entfernen und leer wiederherstellen</h2>
-<pre data-lang="shell">/simpleplots admin remove ~
-/simpleplots admin restore 0;0
-/simpleplots in creative admin remove -1;2</pre>
-  <p><code>remove</code> löscht die gesamte Fläche bis zum unteren Weltrand: Claim, Rollen, Profil, Blöcke, Block-Entity-Daten und Entities. Bei einem Merge gehören alle verbundenen Zellen und deren ehemaligen Innenwege dazu. Öffentliche Außenwege und Nachbarplots bleiben erhalten. Auch bislang freie Rasterzellen lassen sich entfernen. Die Fläche verschwindet aus allen Plotindizes und bleibt für <code>claim</code>, Admin-Claims und <code>auto</code> gesperrt. Ein Admin-Bypass hebt diese Sperre nicht auf.</p>
-  <p><code>restore</code> erzeugt Standardboden, leere Luft darüber und bei einem früheren Merge wieder die regulären öffentlichen Innenwege. Die einzelnen Plots sind danach frei. Früherer Inhalt, Profile und Eigentum werden nicht zurückgeholt; für reversible Inhalte <code>censor</code> und <code>uncensor</code> verwenden. Zensierte Plots oder aktive Wettbewerbsbeiträge lassen sich erst nach regulärer Entsperrung entfernen.</p>
-  <p>Der Auftrag wird atomar zusammen mit dem Plotbestand gespeichert, bevor die Welt geändert wird. Weltarbeiten laufen abschnittsweise innerhalb der Budgets aus <code>protection.yml: zensur-*</code>. Erst nach erfolgreicher Weltspeicherung wird der Arbeitsabschluss gespeichert; bis dahin bleibt die Fläche gesperrt. Nach einer Unterbrechung wird beim nächsten Pluginstart fortgesetzt. Der ursprüngliche Befehl startet einen abgebrochenen Arbeitsschritt erneut. Bei noch nicht abgeschlossener Entfernung muss diese zuerst fertig werden, bevor eine leere Wiederherstellung möglich ist.</p>
-  <p><code>~</code> wählt bei <code>censor</code>, <code>uncensor</code>, <code>remove</code>, <code>restore</code> und weiteren Verwaltungsbefehlen die Fläche am Standort. Bei Merges wird die Haupt-ID aufgelöst. In der Konsole, in fremden Welten und auf öffentlichen Wegen wird die Standortwahl abgewiesen. <code>X;Z</code> bleibt eine Plot-ID und bezeichnet keine Blockkoordinaten.</p>
-</section>
-
-<section class="page" data-id="befehle" data-group="Befehlsreferenz" data-title="Befehlsreferenz">
-  <h1>Befehlsreferenz</h1>
-<p>Alle folgenden Unterbefehle kannst du sowohl mit <code>/simpleplots</code> als auch mit <code>/sp</code> aufrufen, etwa <code>/sp claim</code> oder <code>/sp menu</code>. Die bisherigen Aliase <code>/plot</code> und <code>/p</code>, die Rechte und TAB-Vorschläge bleiben erhalten.</p>
+<section class="page" data-id="befehle" data-group="Nachschlagen" data-title="Befehle">
+  <h1>Befehle</h1>
+<p class="lead">Du kannst <code>/simpleplots</code> mit <code>/sp</code>, <code>/plot</code> oder <code>/p</code> abkürzen. Zum Beispiel öffnet <code>/sp menu</code> das Hauptmenü.</p>
 <!-- SHARED:command-syntax -->
-<h2 data-anchor="lesehilfe-zur-syntax">Lesehilfe zur Syntax</h2>
-<div class="tbl"><table>
-  <thead><tr><th scope="col">Schreibweise</th><th scope="col">Bedeutung</th></tr></thead>
-  <tbody>
-    <tr><td><code>&lt;Wert&gt;</code></td><td>Pflichtangabe. Ersetze den Platzhalter durch den passenden Wert.</td></tr>
-    <tr><td><code>[Wert]</code></td><td>Optionale Angabe. Ohne sie gilt die beim Befehl beschriebene Vorgabe.</td></tr>
-    <tr><td><code>a|b</code></td><td>Wähle eine der angegebenen Alternativen.</td></tr>
-  </tbody>
-</table></div>
-<p>Klammern und senkrechte Striche werden nicht mitgetippt. Im Spiel beginnt ein Befehl mit <code>/</code>; in der Serverkonsole lässt du den Schrägstrich weg. Ob die Konsole einen Befehl ausführen kann, steht bei seiner Beschreibung. Verwende für Spielerargumente den echten Minecraft-Namen, sofern der Befehl nichts anderes beschreibt.</p>
-<!-- /SHARED:command-syntax --><div class="command-tools" role="search" aria-label="Befehle filtern"><label for="commandFilter">Befehle filtern</label><div class="command-filter-row"><input id="commandFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="commandIndex" aria-describedby="commandFilterHint"><button type="button" id="commandReset">Zurücksetzen</button></div><p id="commandFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="commandCount" role="status"></p></div><p id="commandEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
-  <p class="lead"><code>/simpleplots</code> und <code>/simpleplots help</code> öffnen die Hilfe. <code>/p</code> ist der Hauptalias. Eckige Klammern kennzeichnen optionale Angaben.</p>
+<h2 data-anchor="lesehilfe-zur-syntax">So liest du die Befehle</h2>
+<p>Ersetze <code>&lt;Wert&gt;</code> durch eine Angabe. <code>[Wert]</code> kannst du weglassen. Bei <code>a|b</code> wählst du eine der beiden Möglichkeiten. Tippe die Klammern und den Strich nicht mit. In der Konsole entfällt das führende <code>/</code>.</p>
+<!-- /SHARED:command-syntax -->
+
   <h2 data-anchor="syntax">Syntax, Rechte und Ausführungsort</h2>
-  <p><code>&lt;Wert&gt;</code> ist eine Pflichtangabe, <code>[Wert]</code> ist optional, <code>on|off</code> nennt Alternativen. Die Klammern selbst werden nicht eingegeben. Profilnamen und Beschreibungen dürfen Leerzeichen enthalten; es sind keine Anführungszeichen nötig. Eine Plot-ID wie <code>0;0</code> enthält genau ein Semikolon und bezeichnet eine Rasterzelle.</p>
+  <p>Profilnamen und Beschreibungen dürfen Leerzeichen enthalten; es sind keine Anführungszeichen nötig. Eine Plot-ID wie <code>0;0</code> enthält genau ein Semikolon und bezeichnet eine Rasterzelle.</p>
   <p>Spielbezogene Aufrufe benötigen <code>simpleplots.use</code>. Hilfe, Version, Reload, Diagnose und Updates verwenden ihre jeweiligen Einzelrechte. In den Tabellen steht das zusätzliche Recht mit dem Präfix <code>simpleplots.</code>; <code>manage</code> bedeutet also <code>simpleplots.manage</code>. <strong>Spiel</strong> verlangt einen Spieler, <strong>Konsole</strong> erlaubt auch den Serverbefehl ohne führenden Schrägstrich. Befehle auf dem eigenen Plot benötigen zusätzlich den tatsächlichen Besitzer.</p>
-  <p><code>/p</code> ersetzt <code>/simpleplots</code>. <code>ban</code> ist ein Alias für <code>deny</code>, <code>unban</code> für <code>undeny</code>. Bei einem Namenskonflikt mit einem anderen Plugin verwende <code>/simpleplots:simpleplots help</code>. <code>/simpleplots admin</code> entspricht <code>/simpleplots admin info</code>; <code>/simpleplots contest</code> zeigt den Status.</p>
+  <p><code>ban</code> ist ein Alias für <code>deny</code>, <code>unban</code> für <code>undeny</code>. Bei einem Namenskonflikt mit einem anderen Plugin verwende <code>/simpleplots:simpleplots help</code>. <code>/simpleplots admin</code> entspricht <code>/simpleplots admin info</code>; <code>/simpleplots contest</code> zeigt den Status.</p>
   <h2 data-anchor="alle-befehle">Alle Befehle filtern</h2>
-  <p>Der Filter berücksichtigt Syntax, Funktion, Rechte und verlinkte Anleitungen. Beispiele zum vollständigen Ablauf stehen jeweils im verlinkten Thema.</p>
+  <div class="command-tools" role="search" aria-label="Befehle filtern"><label for="commandFilter">Befehle filtern</label><div class="command-filter-row"><input id="commandFilter" type="search" placeholder="Befehl, Recht oder Stichwort" autocomplete="off" spellcheck="false" aria-controls="commandIndex" aria-describedby="commandFilterHint"><button type="button" id="commandReset">Zurücksetzen</button></div><p id="commandFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="commandCount" role="status"></p></div><p id="commandEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
+  <p>Suche nach einem Befehl, einer Aufgabe oder einem Recht. Die erste Tabelle enthält alle Haupt- und Unterbefehle. In den folgenden Tabellen findest du Beispiele und Links zu den Anleitungen.</p>
 
 
   <h2 data-anchor="reisen">Befehle im Überblick</h2>
     <!-- COMMAND-STANDARD -->
-<p><code>/simpleplots</code> und <code>/simpleplots help [Seite]</code> zeigen die für deine Rechte verfügbaren Befehle, zehn pro Seite. TAB bietet nur erlaubte Befehle und passende Argumente an. Ein Aufruf ohne Unterbefehl führt keine Spielaktion aus.</p>
-<p>Verwaltung: <code>/simpleplots version</code>, <code>/simpleplots reload</code>, <code>/simpleplots diagnostics</code> und <code>/simpleplots update</code>. Der Reload prüft auch die Update-Einstellungen. Ein Download braucht <code>update apply confirm</code>; übernommen wird die JAR beim nächsten normalen Serverstart.</p>
+<p>Mit <code>/simpleplots</code> siehst du die Befehle, die du verwenden darfst. Die Hilfe zeigt zehn Einträge pro Seite. Mit <code>/simpleplots help 2</code> öffnest du die zweite Seite, sofern es eine gibt. Mit <kbd>Tab</kbd> ergänzt du Befehle und Argumente.</p>
 <div class="tbl"><table data-command-index id="commandIndex"><thead><tr><th scope="col">Befehl</th><th scope="col">Wirkung</th><th scope="col">Recht</th><th scope="col">Ausführung</th></tr></thead><tbody>
-<tr><td><code>/simpleplots help [Seite]</code></td><td>Erlaubte Befehle und ihre Verwendung anzeigen.</td><td><code>simpleplots.help</code></td><td>Spiel und Konsole</td></tr>
+<tr><td><code>/simpleplots help [Seite]</code><br>Auch <code>/simpleplots hilfe</code></td><td>Erlaubte Befehle und ihre Verwendung anzeigen.</td><td><code>simpleplots.help</code></td><td>Spiel und Konsole</td></tr>
 <tr><td><code>/simpleplots version</code></td><td>Installierte Plugin-Version anzeigen.</td><td><code>simpleplots.version</code></td><td>Spiel und Konsole</td></tr>
 <tr><td><code>/simpleplots world [Welt]</code></td><td>Eine registrierte Plotwelt betreten.</td><td><code>simpleplots.use</code></td><td>Nur im Spiel</td></tr>
 <tr><td><code>/simpleplots back</code></td><td>Zum gespeicherten Ort der Spielwelt zurückkehren.</td><td><code>simpleplots.use</code></td><td>Nur im Spiel</td></tr>
@@ -1183,7 +1081,7 @@ cat SHA256SUMS.txt</pre>
 <tr><td><code>/simpleplots flag &lt;doors|switches&gt; &lt;on|off&gt;</code></td><td>Besucherzugriffe auf Türen und Schalter steuern.</td><td><code>simpleplots.use</code> und <code>simpleplots.manage</code></td><td>Nur im Spiel</td></tr>
 <tr><td><code>/simpleplots sethome [off]</code></td><td>Den Ankunftspunkt des Plots setzen oder zurücksetzen.</td><td><code>simpleplots.use</code> und <code>simpleplots.manage</code></td><td>Nur im Spiel</td></tr>
 <tr><td><code>/simpleplots merge &lt;Richtung&gt; [confirm]</code></td><td>Benachbarte eigene Plots nach Vorschau zusammenlegen.</td><td><code>simpleplots.use</code> und <code>simpleplots.manage</code></td><td>Nur im Spiel</td></tr>
-<tr><td><code>/simpleplots unlink [confirm]</code></td><td>Einen Verbund nach Vorschau wieder aufteilen.</td><td><code>simpleplots.use</code> und <code>simpleplots.manage</code></td><td>Nur im Spiel</td></tr>
+<tr><td><code>/simpleplots unlink [confirm]</code><br>Auch <code>/simpleplots unmerge</code></td><td>Einen Verbund nach Vorschau wieder aufteilen.</td><td><code>simpleplots.use</code> und <code>simpleplots.manage</code></td><td>Nur im Spiel</td></tr>
 <tr><td><code>/simpleplots biome &lt;Biom|off&gt;</code></td><td>Die Biomvorgabe des eigenen Plots ändern.</td><td><code>simpleplots.use</code> und <code>simpleplots.manage</code></td><td>Nur im Spiel</td></tr>
 <tr><td><code>/simpleplots like</code></td><td>Den besuchten Plot empfehlen.</td><td><code>simpleplots.use</code></td><td>Nur im Spiel</td></tr>
 <tr><td><code>/simpleplots unlike</code></td><td>Eine eigene Empfehlung entfernen.</td><td><code>simpleplots.use</code></td><td>Nur im Spiel</td></tr>
@@ -1293,8 +1191,117 @@ cat SHA256SUMS.txt</pre>
     </table></div>
 </section>
 
-<section class="page" data-id="config-uebersicht" data-aliases="konfiguration" data-group="Konfiguration und Rechte" data-title="Dateien und Zuständigkeiten">
-  <h1>Dateien und Zuständigkeiten</h1>
+<section class="page" data-id="rechte" data-group="Nachschlagen" data-title="Berechtigungen">
+  <h1>Berechtigungen</h1>
+  <p class="lead">Berechtigungen erlauben Plugin-Befehle. Plotrollen bestimmen, wer auf einem einzelnen Claim bauen oder auf Lager zugreifen darf.</p>
+  <p>Für Spielaktionen wird <code>simpleplots.use</code> geprüft. Hilfe, Version, Reload, Diagnose und Updates verwenden ihre eigenen Einzelrechte. Die übrigen Spielerrechte vergeben kein Eigentum an einem fremden Plot. Rollen regeln den Zugriff pro Claim; siehe <a href="#/rollen/vergleich">Rollenvergleich</a>.</p>
+    <h2 data-anchor="permissions">Server-Berechtigungen</h2>
+    <!-- PERMISSION-STANDARD -->
+<p><code>true</code> ist standardmäßig erlaubt, <code>op</code> gilt für Operatoren. Rechte mit <code>false</code> müssen ausdrücklich vergeben werden. Administrative Bündel enthalten keine Schutzumgehung.</p>
+<div class="tbl"><table><thead><tr><th scope="col">Recht</th><th scope="col">Standard</th><th scope="col">Aufgabe</th><th scope="col">Enthaltene Rechte</th></tr></thead><tbody>
+<tr><td><code>simpleplots.help</code></td><td><code>true</code></td><td>Erlaubte Befehle und ihre Verwendung anzeigen.</td><td>–</td></tr>
+<tr><td><code>simpleplots.version</code></td><td><code>true</code></td><td>Installierte Plugin-Version anzeigen.</td><td>–</td></tr>
+<tr><td><code>simpleplots.reload</code></td><td><code>op</code></td><td>Konfiguration nach vollständiger Prüfung neu laden.</td><td>–</td></tr>
+<tr><td><code>simpleplots.diagnostics</code></td><td><code>op</code></td><td>Betriebszustand prüfen.</td><td>–</td></tr>
+<tr><td><code>simpleplots.update</code></td><td><code>op</code></td><td>Updates prüfen und bestätigt für den nächsten Start vorbereiten.</td><td>–</td></tr>
+<tr><td><code>simpleplots.bookmark</code></td><td><code>true</code></td><td>Persönliche Plot-Lesezeichen verwalten und besuchen.</td><td>–</td></tr>
+<tr><td><code>simpleplots.border</code></td><td><code>true</code></td><td>Die Plotgrenze vorübergehend als private Partikel sehen.</td><td>–</td></tr>
+<tr><td><code>simpleplots.use</code></td><td><code>true</code></td><td>Basisrecht für /simpleplots.</td><td>–</td></tr>
+<tr><td><code>simpleplots.claim</code></td><td><code>true</code></td><td>Eigene Plots beanspruchen.</td><td>–</td></tr>
+<tr><td><code>simpleplots.manage</code></td><td><code>true</code></td><td>Rechte und Zutritt auf den eigenen Plots verwalten.</td><td>–</td></tr>
+<tr><td><code>simpleplots.admin</code></td><td><code>op</code></td><td>Plotwelt administrieren, alle Spielmodi nutzen und überall in der Plotwelt fliegen.</td><td><details><summary>25 Rechte</summary><p><code>simpleplots.update</code>, <code>simpleplots.diagnostics</code>, <code>simpleplots.reload</code>, <code>simpleplots.version</code>, <code>simpleplots.help</code>, <code>simpleplots.use</code>, <code>simpleplots.claim</code>, <code>simpleplots.manage</code>, <code>simpleplots.fly</code>, <code>simpleplots.admin.update</code>, <code>simpleplots.admin.list</code>, <code>simpleplots.admin.inspect</code>, <code>simpleplots.admin.visit</code>, <code>simpleplots.admin.claim</code>, <code>simpleplots.admin.unclaim</code>, <code>simpleplots.admin.setowner</code>, <code>simpleplots.admin.role</code>, <code>simpleplots.admin.profile</code>, <code>simpleplots.admin.censor</code>, <code>simpleplots.admin.remove</code>, <code>simpleplots.admin.restore</code>, <code>simpleplots.admin.setup</code>, <code>simpleplots.admin.contest</code>, <code>simpleplots.admin.reload</code>, <code>simpleplots.admin.diagnostics</code></p></details></td></tr>
+<tr><td><code>simpleplots.admin.reload</code></td><td><code>op</code></td><td>Einstellungen, Nachrichten und Menüs sicher neu laden.</td><td><code>simpleplots.reload</code>, <code>simpleplots.use</code></td></tr>
+<tr><td><code>simpleplots.fly</code></td><td><code>true</code></td><td>Fly auf eigenen Plots innerhalb der konfigurierten Höhe einschalten.</td><td>–</td></tr>
+<tr><td><code>simpleplots.admin.update</code></td><td><code>op</code></td><td>GitHub-Updates prüfen und für den nächsten Start vorbereiten.</td><td><code>simpleplots.update</code></td></tr>
+<tr><td><code>simpleplots.admin.bypass</code></td><td><code>false</code></td><td>Admin-Bypass für Baurechte und Banns schalten.</td><td>–</td></tr>
+<tr><td><code>simpleplots.admin.list</code></td><td><code>op</code></td><td>Plots eines Besitzers auflisten.</td><td>–</td></tr>
+<tr><td><code>simpleplots.admin.inspect</code></td><td><code>op</code></td><td>Besitzer, Rasterzellen und Zensurstatus prüfen.</td><td>–</td></tr>
+<tr><td><code>simpleplots.admin.visit</code></td><td><code>op</code></td><td>Zum öffentlichen Weg vor einem Plot reisen.</td><td>–</td></tr>
+<tr><td><code>simpleplots.admin.claim</code></td><td><code>op</code></td><td>Freie Plots unabhängig vom Claim-Limit zuweisen.</td><td>–</td></tr>
+<tr><td><code>simpleplots.admin.unclaim</code></td><td><code>op</code></td><td>Claims ohne Löschung der Bauten freigeben.</td><td>–</td></tr>
+<tr><td><code>simpleplots.admin.setowner</code></td><td><code>op</code></td><td>Besitzer nach expliziter Bestätigung direkt ändern.</td><td>–</td></tr>
+<tr><td><code>simpleplots.admin.role</code></td><td><code>op</code></td><td>Rollen und Banns fremder Plots verwalten.</td><td>–</td></tr>
+<tr><td><code>simpleplots.admin.profile</code></td><td><code>op</code></td><td>Profile fremder Plots bearbeiten.</td><td>–</td></tr>
+<tr><td><code>simpleplots.admin.censor</code></td><td><code>op</code></td><td>Inhalte von Plots reversibel ausblenden und sperren.</td><td>–</td></tr>
+<tr><td><code>simpleplots.admin.contest</code></td><td><code>op</code></td><td>Wettbewerbe verwalten.</td><td>–</td></tr>
+<tr><td><code>simpleplots.admin.remove</code></td><td><code>op</code></td><td>Plotflächen samt Besitz und Inhalt vollständig ins Leere entfernen und sperren.</td><td>–</td></tr>
+<tr><td><code>simpleplots.admin.restore</code></td><td><code>op</code></td><td>Entfernte Flächen als freie Standardplots ohne bisherigen Inhalt wiederherstellen.</td><td>–</td></tr>
+<tr><td><code>simpleplots.admin.setup</code></td><td><code>op</code></td><td>Konfigurationen aller registrierten Plotwelten prüfen.</td><td>–</td></tr>
+<tr><td><code>simpleplots.admin.diagnostics</code></td><td><code>op</code></td><td>Version, Plotwelt und Speicherwarteschlange prüfen.</td><td><code>simpleplots.diagnostics</code>, <code>simpleplots.use</code></td></tr>
+</tbody></table></div>
+<!-- /PERMISSION-STANDARD -->
+  <h2 data-anchor="rang-buendel">Konfigurierbare Rechtebündel</h2>
+  <p><code>config/general.yml: rang-buendel</code> enthält die Gruppen <code>spieler</code>, <code>supporter</code>, <code>moderator</code> und <code>admin</code>. In LuckPerms zum Beispiel <code>simpleplots.rang.moderator</code> vergeben; Bukkit vererbt die zugehörige Liste von Einzelrechten. Moderator enthält Einsicht, Besuche, Rollen, Profile, Zensur und Diagnose. Remove/Restore gehören ausschließlich zum Adminbündel. Eigene Gruppen und ausdrücklich leere Listen sind möglich; Bündel dürfen keine anderen Bündel enthalten. Änderungen werden beim gemeinsamen Reload aktiviert. Explizite negative Einzelrechte werden durch das normale Paper-Permissionsystem ausgewertet.</p>
+    <h2 data-anchor="plotschutz">Plotschutz</h2>
+    <p>Neue Plotflächen haben Gras auf <code>Y=63</code>, drei Erdlagen auf <code>Y=60–62</code> und Stein darunter. Nur am unteren Weltrand auf <code>Y=-64</code> liegt Bedrock. Auf beanspruchten Plots können Besitzer und Spieler mit Baurechten ab <code>Y=-63</code> bauen und abbauen. Das schließt den Grasboden und dessen Bearbeitung mit Hacke oder Schaufel ein. Sichere Besuchspunkte sind auch unterirdisch möglich.</p>
+    <p>Steinziegelstufen markieren die Wegränder. Der Boden öffentlicher Wege und unbeanspruchter Flächen sowie die unterste Bedrockschicht bleiben geschützt. PvP und natürliches Mob-Spawning sind deaktiviert. Explosionen verursachen in der Plotwelt weder Schäden noch Rückstoß; geladene Respawnanker können dort nicht gezündet werden. Flüssigkeiten, Kolben und andere Mechaniken bleiben auch unterirdisch innerhalb der Plotgrenzen.</p>
+    <p>Admins mit eingeschaltetem Bypass können trotz Plotbann eintreten und die Rollen mit <code>/simpleplots info</code> einsehen. Außerhalb zensierter Plots und gesperrter Wettbewerbsflächen dürfen sie auf fremden Plots bauen und Container benutzen sowie öffentliche Wege oberhalb des Wegbodens bearbeiten. Mit <code>simpleplots.admin</code> sind alle vier Spielmodi in der Plotwelt erlaubt. Wer einen Modus über <code>/simpleplots admin gamemode</code> wechselt, kehrt beim Verlassen der Plotwelt zu Survival zurück.</p>
+    <p>LuckPerms ist keine Voraussetzung. Plotbesitz und Plotrollen werden über UUIDs geprüft. Die Befehlsrechte nutzen das normale Paper-Permissionsystem.</p>
+  <h2 data-anchor="delegieren">Adminaufgaben einzeln vergeben</h2>
+  <p>Für reine Prüfaufgaben genügen <code>simpleplots.use</code>, <code>simpleplots.admin.inspect</code> und bei Bedarf <code>simpleplots.diagnostics</code>. Reload, Diagnose und Updates funktionieren mit ihrem jeweiligen Einzelrecht auch ohne Basisrecht; die übrigen Verwaltungsaktionen benötigen es zusätzlich. Das vollständige <code>simpleplots.admin</code> gewährt auch Spielmoduswechsel, Adminflug und die übrigen Adminrechte.</p>
+  <p>Beispiel für eine vorhandene LuckPerms-Gruppe <code>plotteam</code>, eingegeben in der Serverkonsole:</p>
+<pre data-lang="shell">lp group plotteam permission set simpleplots.use true
+lp group plotteam permission set simpleplots.admin.inspect true
+lp group plotteam permission set simpleplots.diagnostics true</pre>
+  <p>Diese optionalen Befehle setzen ein installiertes LuckPerms und die vorhandene Gruppe voraus; die Syntax beschreibt die <a href="https://luckperms.net/wiki/Permission-Commands">LuckPerms-Befehlsreferenz</a>. Sie vergeben keine Plotrolle. Prüfe die effektiven Rechte einschließlich geerbter Rechte und Operatorstatus. Eine Gruppe mit bereits geerbtem <code>simpleplots.admin</code> wird durch dieses Beispiel nicht auf Prüfaufgaben eingeschränkt.</p>
+  <h2 data-anchor="test">Rechte testen</h2>
+  <p>Für einen normalen Spieler Survival verwenden und Admin-Bypass ausschalten. Eigentum und Rollen mit <code>/simpleplots info</code> kontrollieren. Nach einer gespeicherten Änderung mit einem zweiten Spieler testen. In einem Wettbewerb oder einer zensierten Fläche greifen zusätzliche Sperren, die auch der Bypass nicht aufhebt.</p>
+</section>
+
+<section class="page" data-id="installation" data-group="Einrichtung" data-title="Installation">
+  <h1>Installation</h1>
+  <p class="lead">Installiere nur die JAR für deine Serverversion. Wenn du bereits PlotSystem nutzt, lies vor dem Austausch die <a href="#/installation/wechsel">Wechselanleitung</a>.</p>
+  <h2 data-anchor="voraussetzungen">Voraussetzungen</h2>
+<div class="tbl"><table>
+  <thead><tr><th scope="col">Einsatz</th><th scope="col">Voraussetzung</th></tr></thead>
+  <tbody>
+    <tr><td>Paper/Purpur 1.21.8</td><td>Java 21 · <a href="https://github.com/thelightrixx/SimplePlots/releases/download/v0.11.1/SimplePlots-v0.11.1-paper-1.21.jar">SimplePlots-v0.11.1-paper-1.21.jar</a></td></tr>
+    <tr><td>Paper/Purpur 26.1</td><td>Java 25 · <a href="https://github.com/thelightrixx/SimplePlots/releases/download/v0.11.1/SimplePlots-v0.11.1-paper.jar">SimplePlots-v0.11.1-paper.jar</a></td></tr>
+    <tr><td>Zusatzsoftware</td><td>Keine Datenbank und keine weiteren Plugins nötig. LuckPerms ist optional. EconomySystem ist optional und wird für Claim-Preise ohne Vault direkt angebunden.</td></tr>
+    <tr><td>Nicht unterstützt</td><td>Folia. Das Plugin ist für eine einzelne schreibende Paper-Instanz ausgelegt.</td></tr>
+  </tbody>
+</table></div>
+  <h2 data-anchor="download-pruefen">Downloads mit SHA-256 prüfen</h2>
+<p>Lade die gewählte JAR und <a href="https://github.com/thelightrixx/SimplePlots/releases/download/v0.11.1/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> aus demselben Release in einen eigenen Downloadordner. Die Liste enthält alle Plattform-JARs und das Quellarchiv. Prüfe den Eintrag des genauen Dateinamens, den du installieren willst.</p>
+<p>Führe im Downloadordner den Befehl für dein Betriebssystem aus. Die Beispiele verwenden <code>SimplePlots-v0.11.1-paper.jar</code>; ersetze den Dateinamen durch die gewählte Plattformvariante. Vergleiche den vollständigen ausgegebenen Hash mit dem zugehörigen Eintrag in <code>SHA256SUMS.txt</code>.</p>
+<h3 data-anchor="windows-powershell">Windows PowerShell</h3>
+<pre data-lang="powershell">Get-FileHash -Algorithm SHA256 -LiteralPath .\SimplePlots-v0.11.1-paper.jar
+Get-Content -LiteralPath .\SHA256SUMS.txt</pre>
+<h3 data-anchor="linux">Linux</h3>
+<pre data-lang="shell">sha256sum SimplePlots-v0.11.1-paper.jar
+cat SHA256SUMS.txt</pre>
+<h3 data-anchor="macos">macOS</h3>
+<pre data-lang="shell">shasum -a 256 SimplePlots-v0.11.1-paper.jar
+cat SHA256SUMS.txt</pre>
+<p>Installiere die Datei erst, wenn ihr Hash genau übereinstimmt. Prüfsummen erkennen abweichende Dateien; die Liste muss aus derselben vertrauenswürdigen Release-Quelle stammen.</p>
+<h2 data-anchor="neu">Neuen Server einrichten</h2>
+    <ol>
+      <li>Lade die passende JAR aus der Tabelle herunter. Prüfe beim Download die SHA-256 und kopiere die zu deinem Server passende JAR bei gestopptem Server nach <code>plugins/</code>.</li>
+      <li>Starte Paper und kontrolliere das Log auf Startfehler. Das grüne SP-Banner nennt Pluginname, Version, Autor und Serverplattform; anschließend bestätigt die Bereitschaftsmeldung den erfolgreichen Plugin-Start.</li>
+      <li>Lege ein eigenes Raster fest, bevor ein Spieler die Plotwelt öffnet. Sende etwa <code>plot admin grid 48 7</code> an die Konsole. Standardmäßig sind Plots 32 × 32 Blöcke groß, Wege sieben Blöcke breit und drei Claims pro Spieler erlaubt.</li>
+      <li>Erstelle die Plotwelt mit <code>plot admin create</code> in der Konsole oder betrete sie im Spiel mit <code>/simpleplots world</code>. <code>/simpleplots admin info</code> zeigt Raster und Claim-Limit.</li>
+    </ol>
+    <div class="callout"><div><span class="ttl">Das Raster bleibt bestehen</span><p>Die erste Erstellung speichert das aktive Raster in <code>welt.yml</code>. Lege die gewünschte Größe vorher fest: Neue Chunks müssen zu den bestehenden Plots und Wegen passen.</p></div></div>
+    <h2 data-anchor="wechsel">Von PlotSystem wechseln</h2>
+    <ol>
+      <li>Stoppe Paper. Sichere <code>plugins/PlotSystem/</code> und den Ordner der bestehenden Plotwelt gemeinsam.</li>
+      <li>Entferne die alte PlotSystem-JAR aus <code>plugins/</code> und kopiere die SimplePlots-JAR hinein.</li>
+      <li>Starte Paper. Prüfe im Log die Übernahme nach <code>plugins/SimplePlots/</code> und teste anschließend einen vorhandenen Claim mit <code>/simpleplots info</code>.</li>
+    </ol>
+    <p>Neue Plotwelten verwenden <code>simpleplots:plots</code>. Bestehende PlotSystem-Welten behalten <code>plotsystem:plots</code>, damit gespeicherte Spielerpositionen gültig bleiben.</p>
+  <h2 data-anchor="start-pruefen">Einrichtung prüfen</h2>
+  <ol>
+    <li>In der Konsole <code>plot admin diagnostics</code> ausführen: Version und Java prüfen, keine fehlgeschlagenen Speicheraufträge im Log übergehen.</li>
+    <li>Mit einem normalen Survival-Spieler <code>/simpleplots auto</code> ausführen. Nach der Erfolgsmeldung muss <code>/simpleplots info</code> diesen Spieler als Besitzer zeigen.</li>
+    <li>Einen Block setzen und abbauen. Mit einem zweiten Spieler ohne Rolle prüfen, dass derselbe Versuch abgewiesen wird. Operatoren haben standardmäßig einen Bypass.</li>
+    <li>Mit <code>/simpleplots back</code> zum letzten gespeicherten Hauptwelt-Standort und mit <code>/simpleplots home</code> zurückreisen. Das normale Inventar bleibt erhalten.</li>
+    <li>Den Server regulär stoppen und erneut starten. Mit <code>/simpleplots list</code> und <code>/simpleplots info</code> den erhaltenen Claim prüfen.</li>
+  </ol>
+  <p>Für bestehende SimplePlots-Installationen gilt die <a href="#/betrieb/update">Update-Anleitung</a>. Alte Konfigurationsdateien werden unter <a href="#/config-uebersicht/altbestand">Konfigurationsübernahme</a> erläutert. Bei einem Fehler zuerst <a href="#/fehlerbehebung">Fehler beheben</a> lesen.</p>
+</section>
+
+<section class="page" data-id="config-uebersicht" data-aliases="konfiguration" data-group="Einrichtung" data-title="Konfigurationsdateien">
+  <h1>Konfigurationsdateien</h1>
   <p class="lead">Die Einstellungen und Spielstände liegen unter <code>plugins/SimplePlots/</code>. Texte, Menüs und die einzelnen Funktionsbereiche haben eigene Dateien.</p>
   <h2 data-anchor="wegweiser">Welche Einstellung suchst du?</h2>
 <div class="tbl"><table>
@@ -1375,66 +1382,9 @@ symbole:
 <h2 data-anchor="navigation">Persönliche Ziele und Grenzanzeige</h2><p><code>navigation</code> in <code>config/general.yml</code> legt Lesezeichenlimit, Dauer, Reichweite, Punktabstand und gleichzeitige Anzeigen fest. Vorgaben: zwölf Lesezeichen je Spieler und Welt, 15 Sekunden Anzeige, höchstens 60 Sekunden und 32 Spieler. Eine Anzeige verwendet höchstens 128 Punkte mit je zwei Partikeln pro halber Sekunde; Flächen über 10.000 Rasterzellen werden dafür abgewiesen.</p><p>Alle Anzeigen teilen einen Taktgeber. Weltwechsel, Rechteverlust, Verlassen und Pluginstopp räumen sie auf. Änderungen am angezeigten Plot beenden die alte Anzeige ebenfalls. Die Geometrie enthält nur Außenkanten, einschließlich der verbindenden Innenwege.</p>
 </section>
 
-<section class="page" data-id="rechte" data-group="Konfiguration und Rechte" data-title="Berechtigungen">
-  <h1>Berechtigungen</h1>
-  <p class="lead">Berechtigungen erlauben Plugin-Befehle. Plotrollen bestimmen, wer auf einem einzelnen Claim bauen oder auf Lager zugreifen darf.</p>
-  <p>Für Spielaktionen wird <code>simpleplots.use</code> geprüft. Hilfe, Version, Reload, Diagnose und Updates verwenden ihre eigenen Einzelrechte. Die übrigen Spielerrechte vergeben kein Eigentum an einem fremden Plot. Rollen regeln den Zugriff pro Claim; siehe <a href="#/rollen/vergleich">Rollenvergleich</a>.</p>
-    <h2 data-anchor="permissions">Server-Berechtigungen</h2>
-    <!-- PERMISSION-STANDARD -->
-<p><code>true</code> ist standardmäßig erlaubt, <code>op</code> gilt für Operatoren. Rechte mit <code>false</code> müssen ausdrücklich vergeben werden. Administrative Bündel enthalten keine Schutzumgehung.</p>
-<div class="tbl"><table><thead><tr><th scope="col">Recht</th><th scope="col">Standard</th><th scope="col">Aufgabe</th><th scope="col">Enthaltene Rechte</th></tr></thead><tbody>
-<tr><td><code>simpleplots.help</code></td><td><code>true</code></td><td>Erlaubte Befehle und ihre Verwendung anzeigen.</td><td>–</td></tr>
-<tr><td><code>simpleplots.version</code></td><td><code>true</code></td><td>Installierte Plugin-Version anzeigen.</td><td>–</td></tr>
-<tr><td><code>simpleplots.reload</code></td><td><code>op</code></td><td>Konfiguration nach vollständiger Prüfung neu laden.</td><td>–</td></tr>
-<tr><td><code>simpleplots.diagnostics</code></td><td><code>op</code></td><td>Betriebszustand prüfen.</td><td>–</td></tr>
-<tr><td><code>simpleplots.update</code></td><td><code>op</code></td><td>Updates prüfen und bestätigt für den nächsten Start vorbereiten.</td><td>–</td></tr>
-<tr><td><code>simpleplots.bookmark</code></td><td><code>true</code></td><td>Persönliche Plot-Lesezeichen verwalten und besuchen.</td><td>–</td></tr>
-<tr><td><code>simpleplots.border</code></td><td><code>true</code></td><td>Die Plotgrenze vorübergehend als private Partikel sehen.</td><td>–</td></tr>
-<tr><td><code>simpleplots.use</code></td><td><code>true</code></td><td>Basisrecht für /simpleplots.</td><td>–</td></tr>
-<tr><td><code>simpleplots.claim</code></td><td><code>true</code></td><td>Eigene Plots beanspruchen.</td><td>–</td></tr>
-<tr><td><code>simpleplots.manage</code></td><td><code>true</code></td><td>Rechte und Zutritt auf den eigenen Plots verwalten.</td><td>–</td></tr>
-<tr><td><code>simpleplots.admin</code></td><td><code>op</code></td><td>Plotwelt administrieren, alle Spielmodi nutzen und überall in der Plotwelt fliegen.</td><td><details><summary>25 Rechte</summary><p><code>simpleplots.update</code>, <code>simpleplots.diagnostics</code>, <code>simpleplots.reload</code>, <code>simpleplots.version</code>, <code>simpleplots.help</code>, <code>simpleplots.use</code>, <code>simpleplots.claim</code>, <code>simpleplots.manage</code>, <code>simpleplots.fly</code>, <code>simpleplots.admin.update</code>, <code>simpleplots.admin.list</code>, <code>simpleplots.admin.inspect</code>, <code>simpleplots.admin.visit</code>, <code>simpleplots.admin.claim</code>, <code>simpleplots.admin.unclaim</code>, <code>simpleplots.admin.setowner</code>, <code>simpleplots.admin.role</code>, <code>simpleplots.admin.profile</code>, <code>simpleplots.admin.censor</code>, <code>simpleplots.admin.remove</code>, <code>simpleplots.admin.restore</code>, <code>simpleplots.admin.setup</code>, <code>simpleplots.admin.contest</code>, <code>simpleplots.admin.reload</code>, <code>simpleplots.admin.diagnostics</code></p></details></td></tr>
-<tr><td><code>simpleplots.admin.reload</code></td><td><code>op</code></td><td>Einstellungen, Nachrichten und Menüs sicher neu laden.</td><td><code>simpleplots.reload</code>, <code>simpleplots.use</code></td></tr>
-<tr><td><code>simpleplots.fly</code></td><td><code>true</code></td><td>Fly auf eigenen Plots innerhalb der konfigurierten Höhe einschalten.</td><td>–</td></tr>
-<tr><td><code>simpleplots.admin.update</code></td><td><code>op</code></td><td>GitHub-Updates prüfen und für den nächsten Start vorbereiten.</td><td><code>simpleplots.update</code></td></tr>
-<tr><td><code>simpleplots.admin.bypass</code></td><td><code>false</code></td><td>Admin-Bypass für Baurechte und Banns schalten.</td><td>–</td></tr>
-<tr><td><code>simpleplots.admin.list</code></td><td><code>op</code></td><td>Plots eines Besitzers auflisten.</td><td>–</td></tr>
-<tr><td><code>simpleplots.admin.inspect</code></td><td><code>op</code></td><td>Besitzer, Rasterzellen und Zensurstatus prüfen.</td><td>–</td></tr>
-<tr><td><code>simpleplots.admin.visit</code></td><td><code>op</code></td><td>Zum öffentlichen Weg vor einem Plot reisen.</td><td>–</td></tr>
-<tr><td><code>simpleplots.admin.claim</code></td><td><code>op</code></td><td>Freie Plots unabhängig vom Claim-Limit zuweisen.</td><td>–</td></tr>
-<tr><td><code>simpleplots.admin.unclaim</code></td><td><code>op</code></td><td>Claims ohne Löschung der Bauten freigeben.</td><td>–</td></tr>
-<tr><td><code>simpleplots.admin.setowner</code></td><td><code>op</code></td><td>Besitzer nach expliziter Bestätigung direkt ändern.</td><td>–</td></tr>
-<tr><td><code>simpleplots.admin.role</code></td><td><code>op</code></td><td>Rollen und Banns fremder Plots verwalten.</td><td>–</td></tr>
-<tr><td><code>simpleplots.admin.profile</code></td><td><code>op</code></td><td>Profile fremder Plots bearbeiten.</td><td>–</td></tr>
-<tr><td><code>simpleplots.admin.censor</code></td><td><code>op</code></td><td>Inhalte von Plots reversibel ausblenden und sperren.</td><td>–</td></tr>
-<tr><td><code>simpleplots.admin.contest</code></td><td><code>op</code></td><td>Wettbewerbe verwalten.</td><td>–</td></tr>
-<tr><td><code>simpleplots.admin.remove</code></td><td><code>op</code></td><td>Plotflächen samt Besitz und Inhalt vollständig ins Leere entfernen und sperren.</td><td>–</td></tr>
-<tr><td><code>simpleplots.admin.restore</code></td><td><code>op</code></td><td>Entfernte Flächen als freie Standardplots ohne bisherigen Inhalt wiederherstellen.</td><td>–</td></tr>
-<tr><td><code>simpleplots.admin.setup</code></td><td><code>op</code></td><td>Konfigurationen aller registrierten Plotwelten prüfen.</td><td>–</td></tr>
-<tr><td><code>simpleplots.admin.diagnostics</code></td><td><code>op</code></td><td>Version, Plotwelt und Speicherwarteschlange prüfen.</td><td><code>simpleplots.diagnostics</code>, <code>simpleplots.use</code></td></tr>
-</tbody></table></div>
-<!-- /PERMISSION-STANDARD -->
-  <h2 data-anchor="rang-buendel">Konfigurierbare Rechtebündel</h2>
-  <p><code>config/general.yml: rang-buendel</code> enthält die Gruppen <code>spieler</code>, <code>supporter</code>, <code>moderator</code> und <code>admin</code>. In LuckPerms zum Beispiel <code>simpleplots.rang.moderator</code> vergeben; Bukkit vererbt die zugehörige Liste von Einzelrechten. Moderator enthält Einsicht, Besuche, Rollen, Profile, Zensur und Diagnose. Remove/Restore gehören ausschließlich zum Adminbündel. Eigene Gruppen und ausdrücklich leere Listen sind möglich; Bündel dürfen keine anderen Bündel enthalten. Änderungen werden beim gemeinsamen Reload aktiviert. Explizite negative Einzelrechte werden durch das normale Paper-Permissionsystem ausgewertet.</p>
-    <h2 data-anchor="plotschutz">Plotschutz</h2>
-    <p>Neue Plotflächen haben Gras auf <code>Y=63</code>, drei Erdlagen auf <code>Y=60–62</code> und Stein darunter. Nur am unteren Weltrand auf <code>Y=-64</code> liegt Bedrock. Auf beanspruchten Plots können Besitzer und Spieler mit Baurechten ab <code>Y=-63</code> bauen und abbauen. Das schließt den Grasboden und dessen Bearbeitung mit Hacke oder Schaufel ein. Sichere Besuchspunkte sind auch unterirdisch möglich.</p>
-    <p>Steinziegelstufen markieren die Wegränder. Der Boden öffentlicher Wege und unbeanspruchter Flächen sowie die unterste Bedrockschicht bleiben geschützt. PvP und natürliches Mob-Spawning sind deaktiviert. Explosionen verursachen in der Plotwelt weder Schäden noch Rückstoß; geladene Respawnanker können dort nicht gezündet werden. Flüssigkeiten, Kolben und andere Mechaniken bleiben auch unterirdisch innerhalb der Plotgrenzen.</p>
-    <p>Admins mit eingeschaltetem Bypass können trotz Plotbann eintreten und die Rollen mit <code>/simpleplots info</code> einsehen. Außerhalb zensierter Plots und gesperrter Wettbewerbsflächen dürfen sie auf fremden Plots bauen und Container benutzen sowie öffentliche Wege oberhalb des Wegbodens bearbeiten. Mit <code>simpleplots.admin</code> sind alle vier Spielmodi in der Plotwelt erlaubt. Wer einen Modus über <code>/simpleplots admin gamemode</code> wechselt, kehrt beim Verlassen der Plotwelt zu Survival zurück.</p>
-    <p>LuckPerms ist keine Voraussetzung. Plotbesitz und Plotrollen werden über UUIDs geprüft. Die Befehlsrechte nutzen das normale Paper-Permissionsystem.</p>
-  <h2 data-anchor="delegieren">Adminaufgaben einzeln vergeben</h2>
-  <p>Für reine Prüfaufgaben genügen <code>simpleplots.use</code>, <code>simpleplots.admin.inspect</code> und bei Bedarf <code>simpleplots.diagnostics</code>. Reload, Diagnose und Updates funktionieren mit ihrem jeweiligen Einzelrecht auch ohne Basisrecht; die übrigen Verwaltungsaktionen benötigen es zusätzlich. Das vollständige <code>simpleplots.admin</code> gewährt auch Spielmoduswechsel, Adminflug und die übrigen Adminrechte.</p>
-  <p>Beispiel für eine vorhandene LuckPerms-Gruppe <code>plotteam</code>, eingegeben in der Serverkonsole:</p>
-<pre data-lang="shell">lp group plotteam permission set simpleplots.use true
-lp group plotteam permission set simpleplots.admin.inspect true
-lp group plotteam permission set simpleplots.diagnostics true</pre>
-  <p>Diese optionalen Befehle setzen ein installiertes LuckPerms und die vorhandene Gruppe voraus; die Syntax beschreibt die <a href="https://luckperms.net/wiki/Permission-Commands">LuckPerms-Befehlsreferenz</a>. Sie vergeben keine Plotrolle. Prüfe die effektiven Rechte einschließlich geerbter Rechte und Operatorstatus. Eine Gruppe mit bereits geerbtem <code>simpleplots.admin</code> wird durch dieses Beispiel nicht auf Prüfaufgaben eingeschränkt.</p>
-  <h2 data-anchor="test">Rechte testen</h2>
-  <p>Für einen normalen Spieler Survival verwenden und Admin-Bypass ausschalten. Eigentum und Rollen mit <code>/simpleplots info</code> kontrollieren. Nach einer gespeicherten Änderung mit einem zweiten Spieler testen. In einem Wettbewerb oder einer zensierten Fläche greifen zusätzliche Sperren, die auch der Bypass nicht aufhebt.</p>
-</section>
-
-<section class="page" data-id="welten" data-group="Konfiguration und Rechte" data-title="worlds/ – einzelne Plotwelten">
-  <h1>Einzelne Plotwelten konfigurieren</h1>
-  <p class="lead">Jede Datei unter <code>plugins/SimplePlots/worlds/</code> registriert eine eigene Plotwelt mit ihrem Raster und ihren Einstellungen. Die Daten werden lokal in YAML gespeichert.</p>
+<section class="page" data-id="welten" data-group="Einrichtung" data-title="Weitere Plotwelten">
+  <h1>Weitere Plotwelten</h1>
+  <p class="lead">Jede passende YAML-Datei unter <code>plugins/SimplePlots/worlds/</code> registriert eine eigene Plotwelt mit ihrem Raster und ihren Einstellungen. Die Daten werden lokal in YAML gespeichert.</p>
   <h2 data-anchor="anlegen">Eine weitere Welt anlegen</h2>
   <p>Beim ersten Start entsteht <code>worlds/plots.yml</code> mit dem bisherigen Raster. Vorhandene Claims, Datenpfade und Weltidentität bleiben erhalten. Für eine neue Welt eine Datei wie <code>worlds/creative.yml</code> anlegen und das Plugin beim nächsten regulären Serverstart laden. Namen enthalten 1 bis 64 kleine ASCII-Buchstaben, Ziffern, Bindestriche oder Unterstriche und beginnen mit Buchstabe oder Ziffer.</p>
 <pre data-lang="yaml">world:
@@ -1457,9 +1407,7 @@ contests:
   <h2 data-anchor="auswahl">Welt auswählen und Befehle ausführen</h2>
 <pre data-lang="shell">/simpleplots worlds
 /simpleplots world creative
-/simpleplots in creative admin create
-/simpleplots in creative admin remove 0;0
-/simpleplots in creative admin restore 0;0</pre>
+/simpleplots in creative list</pre>
   <p>Ohne ausdrückliche Auswahl gilt die aktuelle Plotwelt des Spielers; in der Konsole und außerhalb einer Plotwelt gilt <code>general.yml: welten.standard</code>, standardmäßig <code>plots</code>. <code>/simpleplots in &lt;Welt&gt; &lt;Unterbefehl …&gt;</code> wählt den Weltkontext auch für die Konsole. Die Rechte des jeweiligen Unterbefehls werden weiterhin geprüft. <code>~</code> benötigt einen Spieler in genau dieser Plotwelt; auf öffentlichen Wegen ist es ungültig.</p>
   <h2 data-anchor="grenzen">Getrennte Daten und gemeinsame Einstellungen</h2>
   <p>Claims, Claim-Limit, Plotnamen, Rollen, Galerie, Übertragungsangebote, Wettbewerbe, Zensuren und entfernte Flächen sind je Welt unabhängig. Die ursprüngliche Welt <code>plots</code> behält <code>plots.yml</code>, <code>plots-aenderungen.yml</code>, <code>welt.yml</code>, <code>wettbewerb.yml</code> und <code>zensur/</code> im Plugin-Hauptordner. Weitere Welten verwenden <code>data/&lt;Name&gt;/</code>. Die Weltdateien werden von Paper unter dem Weltkey <code>simpleplots:&lt;Name&gt;</code> verwaltet.</p>
@@ -1469,8 +1417,8 @@ contests:
   <p>Vollständige Sicherungen enthalten <code>config/</code>, <code>worlds/</code>, alle Spielstände unter dem Plugin-Hauptordner und <code>data/</code> sowie sämtliche tatsächlichen Plotwelten. Fehlende Metadaten oder Spielstände werden nicht durch leere Dateien ersetzt. Siehe <a href="#/betrieb/sicherungen">Sicherungen</a>.</p>
 </section>
 
-<section class="page" data-id="config-general" data-group="Konfiguration und Rechte" data-title="general.yml – Claims und Profile">
-  <h1>general.yml – Claims und Profile</h1>
+<section class="page" data-id="config-general" data-group="Einrichtung" data-title="Claims und Preise">
+  <h1>Claims und Preise</h1>
   <p class="lead">Hier stellst du Claim-Limit, Funktionsschalter, Profilgrenzen und die Anzeige beim Betreten eines Plots ein.</p>
 <p>Aktive Datei: <code>plugins/SimplePlots/config/general.yml</code>. Nach Änderungen <code>/simpleplots reload</code> ausführen. Nur ein vollständig gültiger Konfigurationssatz wird übernommen.</p>
 <h2 data-anchor="schluessel">Schlüssel und Standardwerte</h2>
@@ -1563,8 +1511,8 @@ navigation:
   <p>Ein ausgeschalteter Funktionsschalter löscht den zugehörigen Spielstand nicht. Bereits veröffentlichte Profile, verbundene Claims und Eigentum bleiben gespeichert. Die konkreten Arbeitsabläufe stehen unter <a href="#/galerie">Galerie</a> und <a href="#/grundstuecke">Zusammenlegen und Übertragen</a>.</p>
 </section>
 
-<section class="page" data-id="config-world" data-group="Konfiguration und Rechte" data-title="world.yml – Raster und Materialien">
-  <h1>world.yml – Raster und Materialien</h1>
+<section class="page" data-id="config-world" data-group="Einrichtung" data-title="Raster und Material">
+  <h1>Raster und Material</h1>
   <p class="lead">Lege das Raster vor der Welterstellung fest. Neue Materialien wirken auf später erzeugte Chunks; vorhandene Bauten werden dadurch nicht umgebaut.</p>
 <p>Aktive Datei: <code>plugins/SimplePlots/config/world.yml</code>. Nach Änderungen <code>/simpleplots reload</code> ausführen. Nur ein vollständig gültiger Konfigurationssatz wird übernommen.</p>
 <h2 data-anchor="schluessel">Schlüssel und Standardwerte</h2>
@@ -1602,8 +1550,8 @@ rand-chunks-pro-tick: 8</pre>
   <p>Unter <a href="#/plotwelt/koordinaten">Plotwelt und Raster</a> kannst du positive und negative Blockkoordinaten im Grundraster nachrechnen.</p>
 </section>
 
-<section class="page" data-id="config-protection" data-group="Konfiguration und Rechte" data-title="protection.yml – Schutz und Zensur">
-  <h1>protection.yml – Schutz und Zensur</h1>
+<section class="page" data-id="config-protection" data-group="Einrichtung" data-title="Schutz und Zensur">
+  <h1>Schutz und Zensur</h1>
   <p class="lead">Hier regelst du natürliche Änderungen auf Plots und die Arbeitsmengen pro Tick für Zensur und Wiederherstellung.</p>
 <p>Aktive Datei: <code>plugins/SimplePlots/config/protection.yml</code>. Nach Änderungen <code>/simpleplots reload</code> ausführen. Nur ein vollständig gültiger Konfigurationssatz wird übernommen.</p>
 <h2 data-anchor="schluessel">Schlüssel und Standardwerte</h2>
@@ -1620,10 +1568,13 @@ rand-chunks-pro-tick: 8</pre>
   </tbody>
 </table></div>
 <h2 data-anchor="standard">Mitgelieferte Standarddatei</h2>
-<pre data-lang="yaml"># Zensur gilt ohne Admin-Bypass auch für Besitzer und Administratoren.
+<pre data-lang="yaml" data-source="paper/src/main/resources/config/protection.yml"># Zensur gilt ohne Admin-Bypass auch für Besitzer und Administratoren.
 zensur-rand: RED_NETHER_BRICK_SLAB
 # Für größere Flächen diese Grenze bewusst erhöhen. Arbeit in kleinen Abschnitten.
 zensur-maximale-chunks: 256
+# Mehrere Abschnitte je Tick; das Zeitbudget begrenzt die Arbeit zusätzlich.
+# Ein einzelner Abschnitt wird immer vollständig beendet. Datei-I/O läuft im Hintergrund.
+# Chunkladen, Entitysicherung und die abschließende Welt-Synchronisierung fallen nicht unter dieses Blockbudget.
 zensur-abschnitte-pro-tick: 8
 zensur-zeitbudget-millis: 4
 # Natürliche Änderungen bleiben auf den jeweiligen Claim beschränkt.
@@ -1637,8 +1588,8 @@ feuerausbreitung: true</pre>
   <p>Die Chunk-Grenze begrenzt die Arbeit an einem Claim einschließlich interner Merge-Wege. Erhöhe sie bei Bedarf bewusst und sichere vorher Welt und Plugin-Daten. Es ist keine Größenänderung des Claims und keine Zusage für eine bestimmte Laufzeit. Der Ablauf mit Sicherung, Unterbrechung und Wiederherstellung steht unter <a href="#/moderation/zensur">Plotzensur</a>.</p>
 </section>
 
-<section class="page" data-id="config-fly" data-group="Konfiguration und Rechte" data-title="fly.yml – Flugbereiche">
-  <h1>fly.yml – Flugbereiche</h1>
+<section class="page" data-id="config-fly" data-group="Einrichtung" data-title="Flugbereiche">
+  <h1>Flugbereiche</h1>
   <p class="lead">Stelle Wegeflug und Fliegen auf dem eigenen Plot getrennt ein. Für Administratoren gelten zusätzliche Rechte.</p>
 <p>Aktive Datei: <code>plugins/SimplePlots/config/fly.yml</code>. Nach Änderungen <code>/simpleplots reload</code> ausführen. Nur ein vollständig gültiger Konfigurationssatz wird übernommen.</p>
 <h2 data-anchor="schluessel">Schlüssel und Standardwerte</h2>
@@ -1670,8 +1621,8 @@ pruefintervall-ticks: 5</pre>
   <p>Bereits von einem anderen Plugin erlaubtes Fly wird nicht von SimplePlots übernommen. Ein bloßes Ändern dieser Konfiguration schaltet deshalb fremde Flugrechte nicht ab. Eigene Plotrollen wie Trusted verleihen keinen Besitzerflug. Alle Bereichsregeln und die sichere Landung stehen unter <a href="#/flug">Flug und Spielmodi</a>.</p>
 </section>
 
-<section class="page" data-id="config-contests" data-group="Konfiguration und Rechte" data-title="contests.yml – Wettbewerbe">
-  <h1>contests.yml – Wettbewerbe</h1>
+<section class="page" data-id="config-contests" data-group="Einrichtung" data-title="Wettbewerbsregeln">
+  <h1>Wettbewerbsregeln</h1>
   <p class="lead">Hier schaltest du Bauwettbewerbe ein und legst fest, wie viele Beiträge ein Wettbewerb aufnehmen darf.</p>
 <p>Aktive Datei: <code>plugins/SimplePlots/config/contests.yml</code>. Nach Änderungen <code>/simpleplots reload</code> ausführen. Nur ein vollständig gültiger Konfigurationssatz wird übernommen.</p>
 <h2 data-anchor="schluessel">Schlüssel und Standardwerte</h2>
@@ -1690,9 +1641,9 @@ maximale-beitraege: 1000</pre>
   <p>Diese Datei enthält keine Bau- oder Abstimmungsdauer, Belohnungen oder automatische Zeitsteuerung. Der eigentliche Wettbewerbsstand mit Thema, Phase, Beiträgen und Stimmen liegt separat in <code>wettbewerb.yml</code> und wird durch einen Konfigurations-Reload nicht neu geladen.</p>
 </section>
 
-<section class="page" data-id="config-updates" data-group="Konfiguration und Rechte" data-title="updates.yml – Update-Prüfung">
-  <h1>updates.yml – Update-Prüfung</h1>
-  <p class="lead">Lege Repository, Kanal und Prüfintervall für Updates fest. Ein Download wird erst nach deiner Bestätigung gestartet.</p>
+<section class="page" data-id="config-updates" data-group="Einrichtung" data-title="Update-Prüfung">
+  <h1>Update-Prüfung</h1>
+  <p class="lead">Wähle den Update-Kanal und lege fest, wie oft der Server nach neuen Versionen sucht. Ein Download wird erst nach deiner Bestätigung gestartet.</p>
 <p>Aktive Datei: <code>plugins/SimplePlots/config/updates.yml</code>. Nach Änderungen <code>/simpleplots reload</code> ausführen. Nur ein vollständig gültiger Konfigurationssatz wird übernommen.</p>
 <h2 data-anchor="schluessel">Schlüssel und Standardwerte</h2>
 <div class="tbl"><table>
@@ -1705,21 +1656,22 @@ maximale-beitraege: 1000</pre>
   </tbody>
 </table></div>
 <h2 data-anchor="standard">Mitgelieferte Standarddatei</h2>
-<pre data-lang="yaml"># Es werden keine Updates automatisch heruntergeladen oder installiert.
+<pre data-lang="yaml" data-source="paper/src/main/resources/config/updates.yml"># Es werden keine Updates automatisch heruntergeladen oder installiert.
 aktiviert: true
 beim-start-pruefen: true
 intervall-minuten: 60
 # beta bezieht Beta-, RC- und stabile Releases ein; alpha zusätzlich Alpha-Versionen.
+# stable berücksichtigt ausschließlich stabile Releases. Eigene Werte bleiben erhalten.
 kanal: stable</pre>
   <h2 data-anchor="ablauf">Prüfen, herunterladen, neu starten</h2>
   <p>Prüfungen lesen Release-Metadaten aus dem SimplePlots-Repository und melden neue Versionen im Log. Sie laden keine JAR herunter. <code>/simpleplots update check</code> startet eine manuelle Prüfung; <code>status</code> zeigt installierte, verfügbare und vorbereitete Version.</p>
   <p><code>/simpleplots update apply confirm</code> lädt und prüft ein gefundenes Update und legt die JAR für den nächsten normalen Paper-Start bereit. Dabei werden Prüfsumme, Dateigröße und Plugin-Metadaten geprüft. Ein automatischer Neustart findet nicht statt. Sichere Daten und Welt vor dem Austausch; Einzelheiten zum Update-Ordner stehen unter <a href="#/betrieb/ingame-updater">Ingame-Updater</a>.</p>
-  <h2 data-anchor="kanal">Warum Stable nichts findet</h2>
-  <p>v0.10.1 ist ein stabiler Release. Der Standardkanal <code>stable</code> berücksichtigt stabile Versionen. <code>beta</code> und <code>alpha</code> bleiben für ältere Installationen lesbar und schließen ebenfalls stabile Updates ein. Entwürfe sowie gleiche und ältere Versionen werden übersprungen.</p>
+  <h2 data-anchor="kanal">Wenn kein Update erscheint</h2>
+  <p>Der Standardkanal <code>stable</code> berücksichtigt stabile Versionen. <code>beta</code> und <code>alpha</code> bleiben für ältere Installationen lesbar und schließen ebenfalls stabile Updates ein. Entwürfe sowie gleiche und ältere Versionen werden übersprungen.</p>
 </section>
 
-<section class="page" data-id="config-messages" data-group="Konfiguration und Rechte" data-title="messages.yml – Texte und Titel">
-  <h1>messages.yml – Texte und Titel</h1>
+<section class="page" data-id="config-messages" data-group="Einrichtung" data-title="Nachrichten">
+  <h1>Nachrichten</h1>
   <p class="lead">Hier änderst du Nachrichten und Menütexte mit MiniMessage. Befehlsnamen und Berechtigungen bleiben davon unabhängig.</p>
 <p>Aktive Datei: <code>plugins/SimplePlots/config/messages.yml</code>. Nach Änderungen <code>/simpleplots reload</code> ausführen. Neue Standardschlüssel werden beim Start ergänzt; eigene Texte bleiben erhalten.</p>
   <h2 data-anchor="minimessage">MiniMessage und YAML</h2>
@@ -1770,8 +1722,8 @@ betreten:
   <p>Menüplätze, Zeilen und Materialien gehören in <a href="#/config-gui">gui.yml</a>. Ein geänderter Nachrichtentext ändert weder eine Berechtigung noch eine Schutzregel.</p>
 </section>
 
-<section class="page" data-id="config-gui" data-group="Konfiguration und Rechte" data-title="gui.yml – Menülayout">
-  <h1>gui.yml – Menülayout</h1>
+<section class="page" data-id="config-gui" data-group="Einrichtung" data-title="Menüaufbau">
+  <h1>Menüaufbau</h1>
   <p class="lead">Lege Inventargröße, Plätze, Navigation und Item-Materialien fest. Beschriftungen und Titel kommen aus <code>messages.yml</code>.</p>
 <p>Aktive Datei: <code>plugins/SimplePlots/config/gui.yml</code>. Fehlende Schlüssel verwenden die mitgelieferten Standardwerte. Nach erfolgreichem <code>/simpleplots reload</code> schließen offene Menüs; danach erneut öffnen.</p>
   <h2 data-anchor="slots">Zeilen und Slots</h2>
@@ -1890,21 +1842,22 @@ symbole:
   <p>Zum Bedienen der Ansichten siehe <a href="#/menues">Menüs und Rasterkarte</a>; für deren Beschriftungen siehe <a href="#/config-messages">messages.yml</a>.</p>
 </section>
 
-<section class="page" data-id="speicher" data-group="Betrieb" data-title="Speicherung und Sicherungen">
-<h1>Speicherung und Sicherungen</h1>
+<section class="page" data-id="speicher" data-group="Betrieb" data-title="Daten und Backups">
+<h1>Daten und Backups</h1>
 <p class="lead">Die Plotwelt und der vollständige Plugin-Datenordner bilden gemeinsam den wiederherstellbaren Spielstand.</p>
 <h2 data-anchor="bestand">Zusammengehörige Dateien</h2>
 <p><code>plots.yml</code> enthält den Grundbestand, <code>plots-aenderungen.yml</code> das zugehörige Journal. Bestandskennung und Speicherstände müssen zusammenpassen. Auch ein leeres älteres Journal ersetzt keinen fehlenden Grundbestand.</p>
 <p>Sichere den gesamten Ordner <code>plugins/SimplePlots/</code>, die Plotwelt und die Spielerdaten gemeinsam. Dazu gehören Weltmetadaten, Wettbewerb, Konfiguration und <code>zensur/</code>. Persönliche Lesezeichen und Rückkehrorte liegen in den Spielerdaten.</p>
 <h2 data-anchor="wiederherstellen">Sichern und wiederherstellen</h2>
 <p>Stoppe den Server regulär und prüfe den Abschluss der Speicheraufträge. Verwende beim Wiederherstellen einen vollständigen, zusammengehörigen Stand. Einzelne <code>.bak</code>-Dateien enthalten nur Vorgänger einer Datei und ersetzen keine gemeinsame Sicherung.</p>
-<p>Die genauen Schritte und Fehlerfälle stehen unter <a href="#/betrieb">Betrieb und Updates</a>; Speicherformat, Migrationen und Schreibgrenzen unter <a href="#/qualitaet">Qualität und Architektur</a>.</p>
+<p>Beim ersten Speichern eines älteren Spielstands übernimmt SimplePlots zunächst den Bestand aus Format 1 oder 2. Erst danach speichert es deine Änderung in Format 3. Behalte das vollständige Backup, bis du nach einem Neustart Besitzer, Grundstücke und Bauwerke geprüft hast.</p>
+<p>Wenn eine Datei fehlt oder das Journal nicht zum Grundbestand passt, <a href="#/fehlerbehebung">prüfe die Fehlermeldung</a>. Ersetze die Datei nicht durch eine leere und mische keine Sicherungsstände.</p>
 </section>
 
-<section class="page" data-id="betrieb" data-group="Betrieb" data-title="Betrieb und Updates">
-  <h1>Betrieb und Updates</h1>
+<section class="page" data-id="betrieb" data-group="Betrieb" data-title="Serverbetrieb">
+  <h1>Serverbetrieb</h1>
   <p class="lead">Sichere die Plotwelt und den gesamten Plugin-Datenordner gemeinsam. Welt, Raster und Claim-Zuordnung müssen nach einer Wiederherstellung zusammenpassen.</p>
-  <p>Hilfe bei konkreten Problemen findest du unter <a href="#/fehlerbehebung">Fehlerbehebung</a>. Claim-Änderungen und die Zensur sind unter <a href="#/moderation">Plotverwaltung und Zensur</a> beschrieben.</p>
+  <p>Hilfe bei konkreten Problemen findest du unter <a href="#/fehlerbehebung">Fehler beheben</a>. Claim-Änderungen und die Zensur sind unter <a href="#/moderation">Plotverwaltung und Zensur</a> beschrieben.</p>
     <h2 data-anchor="update">Update einspielen</h2>
     <ol>
       <li>Lies den <a href="#/changelog">Changelog</a> der Zielversion und prüfe die Paper- und Java-Voraussetzungen.</li>
@@ -1949,6 +1902,57 @@ symbole:
     </table></div>
 <h2 data-anchor="persoenliche-daten">Persönliche Lesezeichen sichern</h2><p>Lesezeichen stehen im PersistentDataContainer des Spielers unter <code>simpleplots:lesezeichen_&lt;Weltname&gt;</code>. Sie werden mit den normalen Minecraft-Spielerdaten gespeichert. Nimm daher auch <code>playerdata</code> in die Sicherung auf. Die Plotdateien enthalten diese persönlichen Ziele nicht. Ein defekter Lesezeichenbestand wird gemeldet und nicht überschrieben.</p>
 <h2 data-anchor="dateigroesse">Größenbegrenzte Dateien</h2><p>Die YAML-Dateien dürfen je Datei höchstens 64 MiB UTF-8-Daten enthalten. Diese Grenze wird auch vor einer Änderung geprüft. Ein zu großer neuer Stand wird abgewiesen, bevor Hauptdatei oder Sicherung ersetzt werden; der aktive Stand bleibt erhalten. Die Zahl der Zeichen allein genügt dafür nicht, weil Umlaute und andere Unicode-Zeichen mehrere Bytes brauchen können.</p>
+</section>
+
+<section class="page" data-id="moderation" data-group="Betrieb" data-title="Plots verwalten">
+  <h1>Plots verwalten</h1>
+  <p class="lead">Die Raster-ID bezeichnet den Claim, den du prüfen oder verwalten möchtest. Freigabe, Besitzerwechsel und Zensur haben unterschiedliche Folgen; wähle den passenden Adminbefehl.</p>
+<h2 data-anchor="pruefen">Besitz und Zustand prüfen</h2>
+<pre data-lang="shell">/simpleplots admin list Alex
+/simpleplots admin inspect 0;0
+/simpleplots admin visit 0;0</pre>
+  <p><code>list</code> zeigt die sichtbaren Claims eines Besitzers. Zensierte Claims sind daraus ausgeblendet; <code>inspect</code> prüft über eine bekannte Raster-ID Besitzer-UUID, Zellenzahl und Zensurstatus. <code>visit</code> bringt einen Spieler auf den öffentlichen Weg vor dem Claim. Listen und Prüfung funktionieren auch in der Konsole.</p>
+  <p>Alle Befehle benötigen das Basisrecht <code>simpleplots.use</code> und das passende Einzelrecht, beispielsweise <code>simpleplots.admin.inspect</code>. Das Sammelrecht <code>simpleplots.admin</code> enthält die Admin-Einzelrechte. Für <code>visit</code> ist ein Spieler nötig.</p>
+  <h2 data-anchor="besitzer">Zuweisen, übertragen und freigeben</h2>
+<div class="tbl"><table>
+  <thead><tr><th scope="col">Befehl</th><th scope="col">Voraussetzung und Folge</th></tr></thead>
+  <tbody>
+    <tr><td><code>/simpleplots admin claim 0;0 Alex</code></td><td>Weist eine freie Zelle unabhängig vom Claim-Limit zu. Erstellt bei Bedarf die Plotwelt; dafür muss das Raster bereits stimmen.</td></tr>
+    <tr><td><code>/simpleplots admin setowner 0;0 Alex confirm</code></td><td>Ändert den Besitzer des ganzen Claims ohne Angebot und ohne Claim-Limitprüfung. Rollen, Banns, Besucherfreigaben und Likes werden zurückgesetzt; Bauten und Profil bleiben.</td></tr>
+    <tr><td><code>/simpleplots admin unclaim 0;0 confirm</code></td><td>Gibt den ganzen Claim einschließlich verbundener Zellen frei. Die Bauten bleiben in der Welt. Ein späterer neuer Claim kann diese Fläche beanspruchen.</td></tr>
+  </tbody>
+</table></div>
+  <p>Bei bekannten Namen oder vollständigen UUIDs ist auch die Verwaltung von Offline-Spielern möglich. Aktive Wettbewerbsbeiträge und zensierte Claims lassen sich nicht direkt übertragen oder freigeben. <code>unclaim</code> lässt die Bauten stehen. Für einen leeren Neuanfang die Fläche mit <a href="#/moderation/entfernen">remove entfernen und mit restore als freie Standardplots erzeugen</a>. Frühere Inhalte werden dabei nicht zurückgeholt; dafür ist eine passende Sicherung erforderlich.</p>
+  <h2 data-anchor="rollen">Fremde Rollen und Profile verwalten</h2>
+<pre data-lang="shell">/simpleplots admin role 0;0 trust Alex
+/simpleplots admin profile 0;0 description Öffentlicher Garten</pre>
+  <p>Gültige Rollenaktionen sind <code>trust</code>, <code>untrust</code>, <code>add</code>, <code>unadd</code>, <code>storage</code>, <code>unstore</code>, <code>deny</code> und <code>undeny</code>. Als Profilfelder gelten <code>name</code>, <code>description</code> und <code>category</code>. Die Regeln für Textlängen, Namen und Kategorien bleiben bestehen. <code>description -</code> entfernt eine Beschreibung, <code>category off</code> den Galerieeintrag.</p>
+  <h2 data-anchor="bypass">Admin-Bypass gezielt ausschalten</h2>
+<pre data-lang="shell">/simpleplots admin bypass off</pre>
+  <p>Mit <code>simpleplots.admin.bypass</code> ist der Bypass standardmäßig aktiv, solange er nicht ausgeschaltet wurde. Er erlaubt administrativen Zutritt trotz Bann und Bauzugriff außerhalb gesperrter Flächen. Mit <code>off</code> gelten die normalen Plotrechte; die Wahl wird am Spieler gespeichert. <code>/simpleplots admin bypass on</code> schaltet ihn wieder ein.</p>
+  <p>Der Bypass hebt Zensur und Wettbewerbssperren nicht auf und macht dich nicht zum Besitzer. Für Tests der Spielerrechte verwende Survival ohne Bypass oder einen zweiten Spieler. Adminflug ist davon unabhängig; siehe <a href="#/flug">Flug und Spielmodi</a>.</p>
+  <h2 data-anchor="zensur">Plot reversibel zensieren</h2>
+  <ol>
+    <li>Welt und gesamten Plugin-Datenordner sichern. Den Claim mit <code>/simpleplots admin inspect 0;0</code> prüfen.</li>
+    <li><code>/simpleplots admin censor 0;0</code> ausführen. Der gesamte Claim einschließlich interner Merge-Wege wird gesperrt.</li>
+    <li>Die Abschlussmeldung abwarten. Das Plugin sichert Blöcke, Block-Entity-Daten und Entities unter <code>zensur/</code>, bevor Weltinhalte abschnittsweise ersetzt werden.</li>
+    <li>Danach erscheint die Fläche leer mit roten Randstufen. Sie bleibt begehbar und zeigt einen Hinweis. Änderungen sind auch für Besitzer und Admins gesperrt.</li>
+  </ol>
+  <p>Zensierte Claims verschwinden aus Galerie, Besitzerlisten, Namenssuche, Rasterkarte und Wettbewerbsansichten. Das ist eine Inhaltsausblendung mit erhaltenem Anspruch, keine Freigabe. Standardmäßig erfasst ein Auftrag höchstens 256 Chunks; die Grenze steht in <a href="#/config-protection">protection.yml</a>.</p>
+  <h2 data-anchor="wiederherstellen">Zensur aufheben</h2>
+<pre data-lang="shell">/simpleplots admin censor 0;0 off</pre>
+  <p><code>/simpleplots admin uncensor 0;0</code> ist die Kurzform. Das Plugin stellt die gesicherten Blöcke und Entities wieder her und entsperrt den Claim erst danach. Während Sicherung und Wiederherstellung bleiben Spieler auf den Wegen. Mehrere Aufträge werden nacheinander bearbeitet. Originaldaten bleiben nach einer Wiederherstellung erhalten.</p>
+  <h2 data-anchor="unterbrechung">Unterbrechung und fehlende Originale</h2>
+  <p>Unterbrochene Arbeiten werden beim Neustart fortgesetzt. Nach einem Speicherfehler bleiben Sperren und bestätigte Sicherungen erhalten. Ursache im Log beheben und den gewünschten Befehl erneut ausführen. Beschädigte oder fehlende Originaldateien nicht durch leere Dateien ersetzen oder löschen. Nutze eine gemeinsame Sicherung von Welt und Plugin-Daten.</p>
+  <p>Ein älteres Plugin kann Zensursperren übergehen. Für einen Downgrade deshalb den vollständigen Stand vor dem entsprechenden Update zurücksichern, einschließlich Welt und Daten. Einzelne Originalabschnitte ersetzen keine vollständige Betriebssicherung.</p>
+  <h2 data-anchor="entfernen">Flächen entfernen und leer wiederherstellen</h2>
+<pre data-lang="shell">/simpleplots admin remove ~
+/simpleplots admin restore 0;0
+/simpleplots in creative admin remove -1;2</pre>
+  <p><code>remove</code> löscht die gesamte Fläche bis zum unteren Weltrand: Claim, Rollen, Profil, Blöcke, Block-Entity-Daten und Entities. Bei einem Merge gehören alle verbundenen Zellen und deren ehemaligen Innenwege dazu. Öffentliche Außenwege und Nachbarplots bleiben erhalten. Auch bislang freie Rasterzellen lassen sich entfernen. Die Fläche verschwindet aus allen Plotindizes und bleibt für <code>claim</code>, Admin-Claims und <code>auto</code> gesperrt. Ein Admin-Bypass hebt diese Sperre nicht auf.</p>
+  <p><code>restore</code> erzeugt Standardboden, leere Luft darüber und bei einem früheren Merge wieder die regulären öffentlichen Innenwege. Die einzelnen Plots sind danach frei. Früherer Inhalt, Profile und Eigentum werden nicht zurückgeholt; für reversible Inhalte <code>censor</code> und <code>uncensor</code> verwenden. Zensierte Plots oder aktive Wettbewerbsbeiträge lassen sich erst nach regulärer Entsperrung entfernen.</p>
+  <p>Der Auftrag wird atomar zusammen mit dem Plotbestand gespeichert, bevor die Welt geändert wird. Weltarbeiten laufen abschnittsweise innerhalb der Budgets aus <code>protection.yml: zensur-*</code>. Erst nach erfolgreicher Weltspeicherung wird der Arbeitsabschluss gespeichert; bis dahin bleibt die Fläche gesperrt. Nach einer Unterbrechung wird beim nächsten Pluginstart fortgesetzt. Der ursprüngliche Befehl startet einen abgebrochenen Arbeitsschritt erneut. Bei noch nicht abgeschlossener Entfernung muss diese zuerst fertig werden, bevor eine leere Wiederherstellung möglich ist.</p>
+  <p><code>~</code> wählt bei <code>censor</code>, <code>uncensor</code>, <code>remove</code>, <code>restore</code> und weiteren Verwaltungsbefehlen die Fläche am Standort. Bei Merges wird die Haupt-ID aufgelöst. In der Konsole, in fremden Welten und auf öffentlichen Wegen wird die Standortwahl abgewiesen. <code>X;Z</code> bleibt eine Plot-ID und bezeichnet keine Blockkoordinaten.</p>
 </section>
 
 <section class="page" id="changelogVersions" data-id="changelog" data-group="Betrieb" data-title="Changelog">
@@ -2129,8 +2133,8 @@ symbole:
 </details>
 </section>
 
-<section class="page" data-id="fehlerbehebung" data-group="Hilfe" data-title="Fehlerbehebung">
-  <h1>Fehlerbehebung</h1>
+<section class="page" data-id="fehlerbehebung" data-group="Hilfe" data-title="Fehler beheben">
+  <h1>Fehler beheben</h1>
   <p class="lead">Gehe vom sichtbaren Problem aus und lies die zugehörige Meldung im Serverlog. Sichere die betroffenen Dateien, bevor du Spielstände von Hand änderst.</p>
 <h2 data-anchor="eingrenzen">Zuerst eingrenzen</h2>
   <ol>
@@ -2222,121 +2226,16 @@ symbole:
 <details data-anchor="kann-ich-das-handbuch-ohne-internet-verwenden"><summary>Kann ich das Handbuch ohne Internet verwenden?</summary><div><p>Ja. docs/index.html enthält Inhalte, Skripte und Schriften. Nimm den ganzen docs-Ordner mit, damit auch die lokalen Lizenztexte erreichbar bleiben. Nur externe Links und Downloads benötigen Internet.</p></div></details>
 </section>
 
-<!-- SHARED:development-guide -->
-<section class="page" data-id="projektstandard" data-title="Entwicklung" data-group="Projekt">
-<h1>Entwicklung</h1>
-<p><code>common/</code> enthält die Logik ohne Server-API. Die Plattformmodule binden sie an den jeweiligen Server an. Alle Module stehen in <code>pom.xml</code>; <code>scripts/project.json</code> nennt die Module, deren JARs veröffentlicht werden. Fachlich benötigte Zusatzmodule bleiben Teil des jeweiligen Projekts.</p>
-<h2 data-anchor="verbindliche-ablage">Die wichtigsten Dateien</h2>
-<p>Das Offline-Handbuch liegt in <code>docs/index.html</code>. Unter <code>scripts/</code> stehen die Werkzeuge; <code>scripts/project.json</code> nennt Projekt, Repository und Release-Module. <code>target/</code>, <code>dist/</code> und <code>.tools/</code> sind lokale Ausgaben. Auch <code>AGENTS.md</code> bleibt lokal.</p>
-<h2 data-anchor="build-und-pruefung">Bauen</h2>
-<p>Du brauchst JDK 25 oder neuer und Python ab 3.10. Unter Windows startet dieser Befehl alle Prüfungen und baut sämtliche Module:</p>
-<pre data-lang="shell">build_all_jars.bat nobump ci</pre>
-<p>Das Skript findet Maven oder lädt Maven 3.9.11 mit Prüfsummenkontrolle nach <code>.tools/</code>. Unter Linux und macOS kannst du mit installiertem Maven dieselben Schritte ausführen:</p>
-<pre data-lang="shell">python scripts/check-standard.py
-python scripts/check-version.py
-python scripts/check-docs.py
-python -m unittest discover -s scripts -p test_project_tools.py
-mvn -B -ntp clean verify
-python scripts/prepare-release.py</pre>
-<p>Die fertigen JARs, das Quellarchiv und <code>SHA256SUMS.txt</code> liegen danach in <code>dist/</code>. Der Bytecode zielt auf Java 21. Die moderne Paper-Variante braucht trotzdem Java 25, weil der Server das voraussetzt.</p>
-<h2 data-anchor="versionen-und-releases">Eine Version veröffentlichen</h2>
-<p>Ein Build ändert keine Versionsnummer. Für Fehlerkorrekturen und kleine Erweiterungen erhöhen wir Patch, für größere Funktionspakete Minor. Jede Plugin-Reihe behält ihre Hauptnummer. Reine Dokumentations- und Werkzeugpflege braucht keinen Plugin-Release.</p>
-<pre data-lang="shell">powershell -NoProfile -ExecutionPolicy Bypass -File scripts/bump-build.ps1 -Increment patch</pre>
-<p>Danach README, Handbuch und Changelog aktualisieren, vollständig bauen und den Commit nach <code>main</code> pushen. Wenn Build auf Windows und Linux sowie Pages für diesen Commit erfolgreich sind, genau diesen Stand als <code>vMajor.Minor.Patch</code> taggen. GitHub Actions veröffentlicht die JARs und Prüfsummen. Abschließend die Downloads und ihre Metadaten prüfen. Veröffentlichte Versionen werden nicht nachträglich ersetzt.</p>
-<h2 data-anchor="gemeinsamen-standard-pflegen">Die gemeinsame Vorlage pflegen</h2>
-<p>Werkzeuge und Handbuchoberfläche zuerst in PunishSystem ändern. <code>python scripts/sync-standard.py --check</code> zeigt Abweichungen in der gemeinsamen Ablage; <code>--write</code> überträgt die Vorlage. Die gemeinsame Oberfläche und markierte Textbausteine werden identisch übertragen. Plugin-Inhalte, Plattformmodule, Lizenzbedingungen und Versionsnummern bleiben projektspezifisch.</p>
-<p>Die sieben eigenständigen Paper-Plugins verwenden <code>/plugin unterbefehl</code> mit <code>help [Seite]</code>, <code>version</code>, <code>reload</code>, <code>diagnostics</code> und <code>update</code>. PunishSystem behält seine eigenständigen Verwaltungsbefehle, weil <code>/punish</code> Strafvorlagen vorschlägt. Bypässe und Schutzumgehungen gehören nicht in die Verwaltungsbündel.</p>
-<p>Der Abschnitt <code>commands</code> in <code>scripts/project.json</code> beschreibt Namen, Syntax, Rechte, Spielerpflicht und Weiterleitungen der Paper-Plugins. Gemeinsame Java-Vorlagen liegen unter <code>scripts/templates/</code>. <code>sync-standard.py --write</code> überträgt sie und erzeugt den Befehlsindex sowie die README-Einstiege. <code>check-standard.py</code> prüft auch diese Quellen, Rechte, Hilfetexte und Übersichten. Fachlogik und Plattformanbindungen bleiben in den eigenen Modulen.</p>
-<h2 data-anchor="grenzen-der-automatischen-pruefung">Was der Build prüft</h2>
-<p>Der Build prüft Quellen, Tests, Handbuchlinks und fertige Archive. Das ist kein Spielertest: Das Zusammenspiel mit deinen Plugins, vorhandenen Welten und Clients muss auf einem getrennten Server geprüft werden. Die Werkzeuge installieren nichts auf einem laufenden Server.</p>
-</section>
-<!-- /SHARED:development-guide -->
-
-<section class="page" data-id="qualitaet" data-group="Projekt" data-title="Qualität und Architektur">
-  <h1>Qualität und Architektur</h1>
-  <p class="lead">Die Plotregeln liegen in <code>common</code>, die Anbindung an Paper im Plattformmodul. Änderungen werden erst für Spieler sichtbar, nachdem sie gespeichert wurden.</p>
-    <h2 data-anchor="architektur">Modelle, Dienste und Plattform</h2>
-    <div class="tbl"><table>
-      <thead><tr><th scope="col">Bereich</th><th scope="col">Vertrag</th></tr></thead>
-      <tbody>
-        <tr><td><code>common/model</code></td><td>Unveränderliche Records validieren Rollen, zusammenhängende Plotflächen, Profile, Wettbewerbsphasen und Stimmen.</td></tr>
-        <tr><td><code>common/service</code></td><td>Plot- und Wettbewerbsdienste prüfen fachliche Aktionen. Ein neuer Zustand wird erst nach erfolgreicher Speicherung veröffentlicht.</td></tr>
-        <tr><td>Plotbestand</td><td>Plots und ihre Indizes für Zellen, Namen und Besitzer werden gemeinsam als unveränderlicher Bestand veröffentlicht. Reine Lesezugriffe benötigen weder Datei-I/O noch eine Schreibsperre.</td></tr>
-        <tr><td>I/O-Warteschlange</td><td>Ein gemeinsamer Worker serialisiert Plot- und Wettbewerbsänderungen. Die Warteschlange ist begrenzt und führt bei Überlastung keine Schreibarbeit auf dem aufrufenden Serverthread aus.</td></tr>
-        <tr><td><code>paper</code></td><td>Befehle erfassen UUIDs und Eingaben auf dem Serverthread. Nach der Speicherung laufen Rückmeldungen, Teleports und Weltänderungen wieder auf dem Serverthread. Weltgenerierung und erstmalige Weltmetadaten bleiben dort; seltene Raster-/Limit-Änderungen schreiben die kleine Konfiguration unmittelbar.</td></tr>
-        <tr><td>Texte und Menüs</td><td>MiniMessage formatiert konfigurierte Vorlagen. Spielerwerte werden als Klartext eingesetzt. Menüklicks prüfen die aktuelle Ansicht und Berechtigung im Folgetick; Verwaltungsansichten aktualisieren sich nach dem Speichervorgang.</td></tr>
-      </tbody>
-    </table></div>
-    <h2 data-anchor="speicherung">YAML und Wiederanlauf</h2>
-    <p>Der Grundbestand und das begrenzte Änderungsjournal verwenden eine gemeinsame Bestandskennung und fortlaufende Speicherstände. Ein atomar geschriebener neuer Grundbestand enthält die bereits verdichteten Änderungen; ein noch vorhandenes älteres Journal wird beim Wiederanlauf erkannt. Ein fehlendes, fremdes oder unvereinbares benötigtes Journal verhindert den Start.</p>
-    <p>Die Formatumstellung schreibt zuerst einen unveränderten bisherigen Bestand mit leerem Startjournal. Erst das anschließende Delta enthält die beauftragte Änderung. Tests prüfen auch Schreibfehler während dieser Schritte. Einzeldateien werden vor dem atomaren Ersetzen synchronisiert und gesichert. Die vollständige Sicherung und Wiederherstellung stehen unter <a href="#/betrieb/sicherungen">Betrieb</a>.</p>
-    <p>YAML ist für eine einzelne SimplePlots-Instanz vorgesehen. Mehrere Server dürfen denselben Datenordner nicht gleichzeitig beschreiben. Es gibt keinen automatischen Datenbankwechsel oder Datenabgleich zwischen Instanzen.</p>
-    <h2 data-anchor="pruefungen">Prüfbereiche und Grenzen</h2>
-
-
-    <ul>
-      <li>Kernprüfungen: Raster an positiven und negativen Koordinaten, Zahlenüberläufe, Rollen, Claim-Limit, Namensindizes, Zusammenlegen und Wettbewerbsphasen.</li>
-      <li>Bestandsprüfungen: 10.000 geladene Plots, unveränderliche Indizes und unveröffentlichte Zwischenstände bei blockierter Speicherung.</li>
-      <li>Speicherprüfungen: UTF-8, doppelte Schlüssel, vollständige UUIDs, alte Formate, kleine Deltas, Verdichtung, Neustarts, fehlende oder fremde Journale sowie Fehler beim Sichern und Ersetzen.</li>
-      <li>Plattformprüfungen: Befehlsrechte und Tab-Vorschläge, gemeinsamer Reload, konfigurierbare Menüplätze, verzögerte Menüklicks, Inventarwechsel, Doppelkisten einschließlich automatischer Transfers, Tränke, Projektile, Entity-Platzierung, Explosionen, Mechanikgrenzen und Wettbewerbssperren.</li>
-      <li>Buildprüfungen: konsistente Versionen, Dokumentationsziele, Offline-Dateien, aktuelle JAR-Ressourcen, Bytecode, Lizenz und Ausschluss von Server- und Testbibliotheken.</li>
-    </ul>
-    <p>JUnit prüft Logik, Dateisystem und ausgewählte Paper-Verträge mit kontrollierten Testobjekten. Eine feste Plotzahl im Test belegt keine maximale Spielerzahl oder Schreibrate. Die <a href="#/entwicklung/laufzeittest">Laufzeitprüfung auf Paper</a> ergänzt diese Tests um Weltgenerierung, registrierte Events, echte Registries und das Zusammenspiel mit anderen Plugins. Spielertests sollten mindestens zwei Accounts mit unterschiedlichen Rechten verwenden.</p>
-
-
-    <h2 data-anchor="abdeckung">Testabdeckung messen</h2>
-    <pre data-lang="shell">mvn -Pcoverage -pl paper -am clean verify</pre>
-    <p>Die HTML-Berichte liegen anschließend unter <code>common/target/site/jacoco/index.html</code> und <code>paper/target/site/jacoco/index.html</code>. Mit <code>-Pcoverage</code> erzeugt Maven die Berichte auf dem jeweiligen Buildsystem. Berichte zeigen ausgeführte Codepfade; sie ersetzen weder fachliche Assertions noch den Laufzeittest.</p>
+<section class="page" data-id="projektstandard" data-group="Hilfe" data-title="Downloads" data-aliases="entwicklung qualitaet" data-anchor-aliases="abdeckung:quellcode architektur:quellcode bauen:quellcode build-und-pruefung:quellcode gemeinsamen-standard-pflegen:quellcode grenzen-der-automatischen-pruefung:quellcode laufzeittest:quellcode lizenzen:quellcode pages:quellcode projektordner:quellcode pruefungen:quellcode speicherung:quellcode testserver:quellcode verbindliche-ablage:quellcode versionen:quellcode versionen-und-releases:quellcode">
+<h1>Downloads</h1>
+<p class="lead">Unter <a href="https://github.com/thelightrixx/SimplePlots/releases">Releases auf GitHub</a> findest du die JAR-Dateien und die Prüfsummen für SimplePlots.</p>
+<h2 data-anchor="auswahl">Die richtige Datei wählen</h2>
+<p>Vergleiche deine Serverversion mit den <a href="#/installation">Voraussetzungen</a>. Lies vor einem Wechsel die <a href="#/changelog">Änderungen deiner Version</a> und erstelle eine <a href="#/speicher">Sicherung</a>.</p>
+<h2 data-anchor="quellcode">Quellcode und eigene Builds</h2>
+<p>Die <a href="https://github.com/thelightrixx/SimplePlots#readme">README im Repository</a> erklärt den Build. Für die Installation genügt der passende Download. Beachte beim Weitergeben die <a href="#/lizenz">Lizenzen</a>.</p>
 </section>
 
-<section class="page" data-id="entwicklung" data-group="Projekt" data-title="Bauen und veröffentlichen">
-  <h1>Bauen und veröffentlichen</h1>
-  <p class="lead">Der Maven-Build kompiliert mit JDK 25 oder neuer für Java 21 und erzeugt getrennte JARs für Paper 1.21.8 und 26.1. Python 3.10 oder neuer prüft Dokumentation und Artefakte.</p>
-    <h2 data-anchor="bauen">Bauen und testen</h2>
-    <pre data-lang="shell">python scripts/check-version.py
-python scripts/check-docs.py
-python -m unittest discover -s scripts -p 'test_*.py'
-mvn -pl common -am test
-mvn -pl paper -am clean verify
-python scripts/check-version.py --jar
-python scripts/prepare-release.py</pre>
-    <p>Unter Windows erledigt <code>build_all_jars.bat</code> diese Prüfungen einschließlich der PowerShell-Werkzeugtests. Das Skript funktioniert aus jedem Arbeitsverzeichnis und verändert die Plugin-Version nicht. <code>nobump</code> und <code>ci</code> sind als bisherige Aufrufzusätze möglich. Einen eigenen Maven-Pfad gibst du mit <code>-MavenPath</code> an.</p>
-    <p>Ohne vorgegebenes Maven und ohne Maven im <code>PATH</code> lädt das Skript Apache Maven 3.9.11 nach <code>.tools/</code>. Die SHA-512 der Distribution ist im Werkzeugskript festgelegt. <code>JAVA_HOME</code> oder der <code>PATH</code> müssen auf JDK 25 oder neuer zeigen. Der geprüfte Build führt alle Tests aus.</p>
-    <p><code>paper/target/</code> enthält die Maven-Ausgabe. <code>dist/</code> enthält eine Kopie der exakt geprüften JAR, <code>SHA256SUMS.txt</code> und <code>RELEASE_NOTES.md</code> aus dem aktuellen Changelog. Die JAR-Prüfung kontrolliert Plugin- und Maven-Versionen, die enthaltenen Kernklassen, Java-21-Bytecode, aktuelle Ressourcen und Lizenz. Server- und Testbibliotheken dürfen nicht eingebettet sein.</p>
-    <p><code>common</code> enthält Raster, Rollen, Claim- und Wettbewerbslogik. <code>paper</code> bindet Welt, Befehle, Schutzregeln und YAML-Speicherung an Paper an. <code>PlotKauf</code> bildet den Kaufvertrag; <code>PlotKaeufer</code> bucht den Preis über <code>EconomySystemWirtschaft</code> ab und erstattet ihn bei Speicherfehlern. <code>PlotKauf.kostenlos()</code> bleibt für kostenlose Setups und Tests.</p>
-    <p><a href="#/qualitaet">Qualität und Architektur</a> beschreibt Zustandsübergänge, I/O, Journal und Prüfumfang. <code>mvn -Pcoverage -pl paper -am clean verify</code> erzeugt zusätzlich Testabdeckungsberichte je Modul.</p>
-    <h2 data-anchor="testserver">Lokalen Testserver vorbereiten</h2>
-    <pre data-lang="shell">powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev-test.ps1 -PrepareOnly</pre>
-    <p>Das Skript baut das Plugin und lädt unter <code>test-server/</code> den festen stabilen Paper-Build aus <code>pom.xml</code>. Ein SHA-256-Vergleich prüft den Download. Beim ersten Vorbereiten gelten <code>server-ip=127.0.0.1</code>, Port <code>25585</code>, Online-Modus, Survival und <code>eula=false</code>.</p>
-    <p>Lies die <a href="https://aka.ms/MinecraftEULA">Minecraft-EULA</a>. Wenn du zustimmst, startet <code>powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev-test.ps1 -NoBuild -AcceptEula</code> den vorbereiteten Server. Beende ihn über <code>stop</code>. Ohne akzeptierte EULA startet das Skript keinen Server.</p>
-    <p><code>-Ram 3G</code> setzt den Speicher. <code>-ServerPort 25586</code> und <code>-OfflineMode</code> gelten bei der ersten Erstellung von <code>server.properties</code>; danach diese Datei bearbeiten. Bestehende Welten, Plugin-Daten und Einstellungen bleiben erhalten. Die Plugin-JAR liegt im Testserver unter <code>plugins/SimplePlots.jar</code>. Andere SimplePlots- oder PlotSystem-JARs müssen vor dem Start manuell entfernt werden.</p>
-    <h2 data-anchor="laufzeittest">Laufzeit auf Paper prüfen</h2>
-    <ol>
-      <li>Startlog auf Fehler prüfen; <code>plot admin info</code> und <code>plot admin create</code> in der Konsole ausführen.</li>
-      <li>Mit einem Testspieler <code>/simpleplots world</code>, <code>/simpleplots claim</code>, <code>/simpleplots info</code> und <code>/simpleplots back</code> prüfen. Das Inventar muss beim Weltwechsel erhalten bleiben.</li>
-      <li>Mit einem zweiten Spieler Baurechte, Bann, Besucherflags und die Grenze zum öffentlichen Weg prüfen. Für normale Schutzprüfungen ohne Adminrecht testen.</li>
-      <li>Profil, Galerie, Zusammenlegen und Wettbewerbsphasen gemäß <a href="#/befehle">Befehlsreferenz</a> durchspielen. Große Bilder und Fahrzeuge an Plotgrenzen, Tränke gegen fremde Tiere, Dispenser, Trichter und Lesepultzugriff nach Rechteentzug prüfen.</li>
-      <li>Geladene Respawnanker und Endkristalle dürfen weder Spieler noch Tiere, Fahrzeuge oder Dekorationen durch Explosionen beschädigen. Wettbewerbseinreichungen dürfen sich auch durch Laubzerfall oder Bodenfeuchtigkeit nicht verändern.</li>
-      <li><code>plot admin diagnostics</code> ausführen. Eine gültige Konfigurationsänderung neu laden und danach einen absichtlich ungültigen Menüplatz prüfen: Der zweite Reload muss den bisherigen aktiven Stand erhalten. Den Fehler anschließend korrigieren.</li>
-      <li>Nach Schreibzugriffen Grundbestand und Journal gemeinsam aufbewahren. Auf einem separaten Testbestand einen Schreibfehler auslösen und prüfen, dass keine neuen Rechte sichtbar werden und keine Erfolgsmeldung erscheint.</li>
-      <li>Server mit <code>stop</code> beenden, erneut starten und bestehende Claims, Profile und Wettbewerb prüfen.</li>
-    </ol>
-    <p>Automatische JUnit-Tests prüfen die Logik und Speicherung. Die Prüfung mit verbundenen Spielern ergänzt diese Tests um das Verhalten auf Paper.</p>
-    <h2 data-anchor="projektordner">Projektordner und lokale Dateien</h2>
-    <p>Versioniert werden <code>common/</code>, <code>paper/</code>, <code>docs/</code>, <code>scripts/</code>, die GitHub-Workflows und die Projektdateien. <code>.mvn/jvm.config</code> markiert die Maven-Projektwurzel und setzt UTF-8 für den Build-Prozess. <code>.editorconfig</code> und <code>.gitattributes</code> vereinheitlichen UTF-8 und Zeilenenden. Maven-Daten unter <code>target/</code>, <code>.tools/</code>, <code>dist/</code>, <code>test-server/</code>, IDE-Dateien, Secrets und die lokale <code>AGENTS.md</code> sind ignoriert.</p>
-    <h2 data-anchor="versionen">Versionen und Releases</h2>
-    <p>Neue Versionen heißen <code>vMajor.Minor.Patch</code> und sind stabil. Patch gilt für Korrekturen und kleine Erweiterungen, Minor für größere Funktionspakete. Normale Builds und reine Dokumentations- oder Werkzeugpflege erhöhen keine Plugin-Version. Die Dokumentation wird unabhängig davon über Pages veröffentlicht.</p>
-    <p>Setze eine geplante Zielversion ausdrücklich mit <code>scripts/bump-build.ps1 -Version &lt;vX.Y.Z&gt;</code>. Bei stabilen Versionen stehen <code>-Increment patch</code> und <code>-Increment minor</code> bereit. Anschließend README, Versionsanzeige und Changelog aktualisieren und <code>python scripts/check-version.py</code> ausführen.</p>
-    <p>Neue Releases sind auf GitHub als stabil gekennzeichnet. Vor einer Veröffentlichung Installation, Befehle, Berechtigungen, Einstellungen, Voraussetzungen und Update-Hinweise mit dem aktuellen Plugin abgleichen und das Veröffentlichungsdatum im neuesten Changelog-Eintrag ergänzen. Veröffentlichte Versionen bleiben unverändert.</p>
-    <p>Das Datum im neuesten Changelog-Eintrag als <code>&lt;time datetime="YYYY-MM-DD"&gt;TT.MM.JJJJ&lt;/time&gt;</code> eintragen und den Hinweis auf den unveröffentlichten Stand ersetzen. <code>python scripts/check-version.py --tag &lt;Version&gt;</code> prüft vor dem Taggen zusätzlich dieses Datum.</p>
-    <p>Die GitHub-CI prüft Dokumentation, Werkzeugtests und Maven auf Windows und Linux. Nach erfolgreichem Build auf <code>main</code> wird genau dieser geprüfte Commit mit der vollständigen Version getaggt. Beim passenden Tag erstellt der Release-Workflow einen stabilen Release mit beiden geprüften Paper-JARs, <code>SHA256SUMS.txt</code> und dem Text aus <code>RELEASE_NOTES.md</code>. Anschließend Release-Text, Dateien und Prüfsumme kontrollieren.</p>
-    <h2 data-anchor="lizenzen">Lizenzen</h2>
-    <p>Plugin und Quellcode stehen unter der <a href="licenses/PROJECT.txt">MIT-Lizenz</a>. Die eingebetteten Schriften haben eigene Lizenzen: <a href="licenses/JetBrainsMono-OFL.txt">JetBrains Mono</a> und <a href="licenses/Poppins-OFL.txt">Poppins</a> verwenden die SIL Open Font License 1.1. Alle Lizenztexte sind lokal enthalten.</p>
-    <h2 data-anchor="pages">GitHub Pages</h2>
-    <p>Wähle im Repository unter <strong>Settings → Pages</strong> als Quelle <strong>GitHub Actions</strong>. Der Doku-Workflow veröffentlicht den Ordner <code>docs/</code> bei Änderungen auf <code>main</code> und lässt sich nach der Einrichtung einmal manuell starten.</p>
-</section>
-
-<section class="page" data-id="lizenz" data-group="Projekt" data-title="Lizenzen">
+<section class="page" data-id="lizenz" data-group="Hilfe" data-title="Lizenzen">
 <h1>Lizenzen</h1>
 <p class="lead">Plugin, Handbuchoberfläche und Schriften haben die folgenden Lizenzbedingungen. Die vollständigen Texte sind auch offline enthalten.</p>
 <h2 data-anchor="plugin">Plugin und Quellcode</h2>
@@ -2920,6 +2819,81 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       g.items.map(function (p) { return '<a href="#/' + p.id + '" data-p="' + p.id + '">' + esc(p.title) + '</a>'; }).join('') + '</div></details>';
   }).join('');
 
+  /* Die Navigation liegt auf kleinen Bildschirmen über dem Text. */
+  var compact = window.matchMedia('(max-width:860px)');
+  var grip = document.createElement('div');
+  var widthKey = root.dataset.project + '-sidebar';
+  var preferred = 272, minimum = 212, maximum = 440;
+  grip.className = 'sidebar-grip';
+  grip.tabIndex = 0;
+  grip.role = 'separator';
+  grip.setAttribute('aria-orientation', 'vertical');
+  grip.setAttribute('aria-controls', 'sidebar');
+  grip.setAttribute('aria-label', 'Breite der Navigation');
+  grip.title = 'Ziehen oder Pfeiltasten zum Ändern der Breite. Doppelklick für Standardbreite.';
+  sidebar.after(grip);
+  try {
+    var saved = Number(localStorage.getItem(widthKey));
+    if (saved >= minimum && saved <= maximum) preferred = saved;
+  } catch (e) { /* Lokaler Speicher ist optional. */ }
+  function resizeNav(px) {
+    var width = Math.max(minimum, Math.min(maximum, Math.round(px)));
+    root.style.setProperty('--sidebar-w', width + 'px');
+    grip.setAttribute('aria-valuemin', minimum);
+    grip.setAttribute('aria-valuemax', maximum);
+    grip.setAttribute('aria-valuenow', width);
+    grip.setAttribute('aria-valuetext', width + ' Pixel');
+    return width;
+  }
+  function saveNav(px) {
+    preferred = resizeNav(px);
+    try { localStorage.setItem(widthKey, String(preferred)); } catch (e) { /* Nur für diese Ansicht. */ }
+  }
+  resizeNav(preferred);
+  var offsetX = 0;
+  grip.addEventListener('pointerdown', function (e) {
+    if (!e.isPrimary || e.button !== 0) return;
+    e.preventDefault();
+    grip.focus({ preventScroll: true });
+    offsetX = e.clientX - sidebar.getBoundingClientRect().right;
+    grip.setPointerCapture(e.pointerId);
+    grip.classList.add('dragging');
+  });
+  grip.addEventListener('pointermove', function (e) {
+    if (grip.hasPointerCapture(e.pointerId)) resizeNav(e.clientX - offsetX);
+  });
+  grip.addEventListener('pointerup', function (e) {
+    if (grip.hasPointerCapture(e.pointerId)) saveNav(e.clientX - offsetX);
+  });
+  grip.addEventListener('lostpointercapture', function () {
+    grip.classList.remove('dragging');
+    resizeNav(preferred);
+  });
+  grip.addEventListener('dblclick', function () { saveNav(272); });
+  grip.addEventListener('keydown', function (e) {
+    var sizes = { ArrowLeft: preferred - 12, ArrowRight: preferred + 12, Home: minimum, End: maximum, Enter: 272 };
+    if (!Object.prototype.hasOwnProperty.call(sizes, e.key)) return;
+    e.preventDefault();
+    saveNav(sizes[e.key]);
+  });
+  /* Schmale Seiten zeigen die Spalten untereinander. Die echten Überschriften
+     bleiben für Hilfstechniken und die Druckansicht erhalten. */
+  $$('.tbl table').forEach(function (table) {
+    if (!table.tHead || table.tHead.rows.length !== 1) return;
+    var labels = Array.from(table.tHead.rows[0].cells, function (cell) { return cell.textContent.trim(); });
+    Array.from(table.tBodies).forEach(function (body) {
+      Array.from(body.rows).forEach(function (row) {
+        var index = 0;
+        Array.from(row.cells).forEach(function (cell) {
+          var label = labels.slice(index, index + cell.colSpan).filter(Boolean).join(' / ');
+          if (index && label) cell.dataset.label = label;
+          index += cell.colSpan;
+        });
+      });
+    });
+    table.classList.add('stack-table');
+  });
+
   /* ---------- Vor / Zurück ---------- */
   pages.forEach(function (p, i) {
     var prev = pages[i - 1], next = pages[i + 1];
@@ -2930,7 +2904,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     p.el.insertAdjacentHTML('beforeend', html);
   });
   var projectName = document.documentElement.getAttribute('data-project');
-  $('#main').insertAdjacentHTML('beforeend', '<div class="foot">' + esc(projectName) + ' Handbuch ' + esc($('.ver').textContent) + ' · <a href="https://github.com/thelightrixx/' + escAttr(projectName) + '">Quellcode</a> · <a href="https://github.com/thelightrixx/' + escAttr(projectName) + '/releases">Downloads</a> · <a href="#/ueberblick">Offline lesen</a></div>');
+  $('#main').insertAdjacentHTML('beforeend', '<div class="foot">' + esc(projectName) + ' Handbuch ' + esc($('.ver').textContent) + ' · <a href="https://github.com/thelightrixx/' + escAttr(projectName) + '">Quellcode</a> · <a href="https://github.com/thelightrixx/' + escAttr(projectName) + '/releases">Downloads</a> · <a href="#/ueberblick/offline">Offline lesen</a></div>');
 
   /* ---------- Inhaltsverzeichnis ---------- */
   var toc = $('#toc');
@@ -3040,7 +3014,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       localToc = document.createElement('details');
       localToc.className = 'page-toc';
       localToc.innerHTML = '<summary>Auf dieser Seite</summary><div><div class="page-toc-controls"></div><nav aria-label="Abschnitte dieser Seite"></nav></div>';
-      var intro = $('.hero', p.el) || $('.lead', p.el) || $('h1', p.el);
+      var intro = $('.doc-meta', p.el) || $('h1 + .lead', p.el) || $('h1', p.el);
       intro.insertAdjacentElement('afterend', localToc);
     }
     if (localToc) {
@@ -3092,6 +3066,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
   }
   var requestSpy = onScrollRaf(spy);
+  var layoutObserver = new ResizeObserver(requestSpy);
+  layoutObserver.observe($('#main'));
+  layoutObserver.observe(toc);
   function unlock() {
     if (lockAnchor) { lockAnchor = null; requestSpy(); }
   }
@@ -3106,6 +3083,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   /* ---------- Routing ---------- */
   var current = null;
   function closeNav() {
+    if (compact.matches && sidebar.contains(document.activeElement)) menuBtn.focus({ preventScroll: true });
     document.body.classList.remove('nav-open');
     menuBtn.setAttribute('aria-expanded', 'false');
     menuBtn.setAttribute('aria-label', 'Navigation öffnen');
@@ -3183,7 +3161,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       });
       var cur = $('a[aria-current]', sidebar);
       if (cur) cur.closest('details').open = true;
-      if (cur && cur.scrollIntoView) { cur.scrollIntoView({ block: 'nearest', behavior: 'auto' }); }
+      if (cur) {
+        var item = cur.getBoundingClientRect(), box = sidebar.getBoundingClientRect();
+        if (item.top < box.top || item.bottom > box.bottom) sidebar.scrollTop += item.top - box.top - box.height / 2;
+      }
       showPage(p);
       $('#main').focus({ preventScroll: true });
       goAnchor(p, anchor, true);
@@ -3212,8 +3193,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   menuBtn.addEventListener('click', function () {
     var open = document.body.classList.toggle('nav-open');
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) $('a[aria-current]', sidebar).focus({ preventScroll: true });
     menuBtn.setAttribute('aria-label', open ? 'Navigation schließen' : 'Navigation öffnen');
   });
+  compact.addEventListener('change', closeNav);
   $('#scrim').addEventListener('click', closeNav);
   $('.skip').addEventListener('click', function (e) {
     e.preventDefault();
@@ -3391,6 +3374,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (s && s.scrollIntoView) s.scrollIntoView({ block: 'nearest', behavior: smooth && motion.matches ? 'smooth' : 'auto' });
   }
   function openSearch() {
+    closeNav();
     lastFocus = document.activeElement;
     overlay.classList.add('on');
     overlay.inert = false;
@@ -3457,7 +3441,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       var name = $('td:first-child code', row).textContent;
       var card = cards[name];
       var detail = card ? (card.getAttribute('data-alias') || '') + ' ' + (card.getAttribute('data-perm') || '') + ' ' + plain(card) : '';
-      return { row: row, text: searchText(row.textContent + ' ' + detail) };
+      return { row: row, text: searchText(plain(row) + ' ' + detail) };
     });
     function filterCommands() {
       var tokens = searchText(field.value).split(/\s+/).filter(Boolean);
@@ -3466,7 +3450,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         entry.row.hidden = !tokens.every(function (token) { return entry.text.indexOf(token) >= 0; });
         if (!entry.row.hidden) count++;
       });
-      $('#commandCount').textContent = count + ' von ' + entries.length + ' Befehlen';
+      $('#commandCount').textContent = count + ' von ' + entries.length + ' Befehlszeilen';
       $('#commandEmpty').hidden = count !== 0;
     }
     field.addEventListener('input', filterCommands);
