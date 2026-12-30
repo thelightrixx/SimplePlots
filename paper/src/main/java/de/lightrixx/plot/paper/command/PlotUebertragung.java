@@ -75,7 +75,7 @@ final class PlotUebertragung {
             texte.senden(spieler, "fehler.kein-recht");
             return;
         }
-        int limit = welt.konfiguration().claimLimit();
+        int limit = PlotBerechtigungen.limit(spieler, "", welt.konfiguration().claimLimit());
         UUID ziel = spieler.getUniqueId();
         angebote.remove(id);
         auftraege.ausfuehren(spieler, "/simpleplots accept", () -> angebot.bis() <= System.currentTimeMillis()

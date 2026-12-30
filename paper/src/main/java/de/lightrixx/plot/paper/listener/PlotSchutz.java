@@ -43,18 +43,30 @@ final class PlotSchutz {
         return welt.plotBei(ort).flatMap(plots::finden);
     }
 
+    boolean regel(Location ort, String key) {
+        return beanspruchterPlot(ort).map(plot -> welt.konfiguration().regel(plot, key)).orElse(false);
+    }
+
+    boolean gast(Player spieler, Location ort, String key) {
+        return freierPlotFuer(spieler, ort).filter(plot -> welt.konfiguration().regel(plot, key)).isPresent();
+    }
+
     boolean darfBenutzen(Player spieler, Location ort) {
+        return darfBenutzen(spieler, ort, "build");
+    }
+
+    boolean darfBenutzen(Player spieler, Location ort, String bereich) {
         if (ort == null) {
             return false;
         }
         if (!inPlotwelt(ort)) {
             return true;
         }
-        if (plots.entfernungBei(welt.raster(), ort.getBlockX(), ort.getBlockZ()).isPresent()
+        if (welt.gesperrt(ort) || plots.entfernungBei(welt.raster(), ort.getBlockX(), ort.getBlockZ()).isPresent()
                 || beanspruchterPlot(ort).filter(Plot::zensiert).isPresent()) {
             return false;
         }
-        if (PlotBerechtigungen.bypassAktiv(spieler)) {
+        if (PlotBerechtigungen.bypassAktiv(spieler, bereich)) {
             return !wettbewerbe.hatGesperrtePlots() || welt.plotBei(ort).filter(wettbewerbe::gesperrt).isEmpty();
         }
         return freierPlotFuer(spieler, ort)
@@ -62,21 +74,25 @@ final class PlotSchutz {
     }
 
     boolean darfLagerNutzen(Player spieler, Location ort) {
-        return freierPlotFuer(spieler, ort)
-                .filter(plot -> plot.darfLagerNutzen(spieler.getUniqueId(), besitzerOnline(spieler, plot))).isPresent();
+        if (PlotBerechtigungen.bypassAktiv(spieler, "container") && darfBenutzen(spieler, ort, "container")) return true;
+        return freierPlotFuer(spieler, ort).filter(plot ->
+                plot.darfLagerNutzen(spieler.getUniqueId(), besitzerOnline(spieler, plot))
+                || welt.konfiguration().regel(plot, "containers")
+                || !welt.konfiguration().gesperrt("containers") && plot.rechte().optionen().kisten()
+                    .contains(ort.getBlockX() + "," + ort.getBlockY() + "," + ort.getBlockZ())).isPresent();
     }
 
     boolean hatBesucherRecht(Player spieler, Block block, PlotRechte.BesucherRecht recht) {
         return freierPlotFuer(spieler, block.getLocation())
-                .filter(plot -> plot.rechte().besucher().contains(recht)).isPresent();
+                .filter(plot -> welt.konfiguration().regel(plot, recht.name().toLowerCase(java.util.Locale.ROOT))).isPresent();
     }
 
     private Optional<Plot> freierPlotFuer(Player spieler, Location ort) {
-        if (spieler == null || !PlotBerechtigungen.modusErlaubt(spieler, spieler.getGameMode())) {
+        if (spieler == null || welt.gesperrt(ort) || !PlotBerechtigungen.modusErlaubt(spieler, spieler.getGameMode())) {
             return Optional.empty();
         }
         return beanspruchterPlot(ort).filter(plot -> !plot.zensiert() && !wettbewerbe.gesperrt(plot.id())
-                && plot.darfBetreten(spieler.getUniqueId()));
+                && PlotBerechtigungen.darfBetreten(spieler, plot, welt.konfiguration()));
     }
 
     private static boolean besitzerOnline(Player spieler, Plot plot) {
@@ -96,17 +112,17 @@ final class PlotSchutz {
 
     boolean blockImClaim(Block block) {
         Location ort = block.getLocation();
-        return ueberWeltboden(ort) && beanspruchterPlot(ort)
+        return !welt.gesperrt(ort) && ueberWeltboden(ort) && beanspruchterPlot(ort)
                 .filter(plot -> !plot.zensiert() && !wettbewerbe.gesperrt(plot.id())).isPresent();
     }
 
     boolean wettbewerbGesperrt(Block block) {
-        return beanspruchterPlot(block.getLocation()).filter(Plot::zensiert).isPresent()
+        return welt.gesperrt(block.getLocation()) || beanspruchterPlot(block.getLocation()).filter(Plot::zensiert).isPresent()
                 || (wettbewerbe.hatGesperrtePlots() && welt.plotBei(block.getLocation()).filter(wettbewerbe::gesperrt).isPresent());
     }
 
     boolean selberClaim(Location quelle, Location ziel) {
-        return ueberWeltboden(quelle) && ueberWeltboden(ziel) && beanspruchterPlot(quelle)
+        return ueberWeltboden(quelle) && ueberWeltboden(ziel) && !welt.gesperrt(quelle) && !welt.gesperrt(ziel) && beanspruchterPlot(quelle)
                 .filter(plot -> !plot.zensiert() && !wettbewerbe.gesperrt(plot.id())
                         && welt.plotBei(ziel).filter(plot.id()::equals).isPresent())
                 .isPresent();

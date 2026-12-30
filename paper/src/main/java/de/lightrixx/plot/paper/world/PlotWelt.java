@@ -183,6 +183,10 @@ public final class PlotWelt implements Listener {
         if (geladen != null) wegrand.vormerken(plugin, Arrays.asList(geladen.getLoadedChunks()), raster());
     }
 
+    private java.util.function.Predicate<Location> arbeitsbereich = ort -> false;
+    public void arbeitsbereich(java.util.function.Predicate<Location> test) { arbeitsbereich = java.util.Objects.requireNonNull(test); }
+    public boolean gesperrt(Location ort) { return arbeitsbereich.test(ort); }
+
     public Optional<PlotId> plotBei(Location ort) {
         return ort != null && istPlotWelt(ort.getWorld())
                 ? plots.plotBei(raster(), ort.getBlockX(), ort.getBlockZ()) : Optional.empty();

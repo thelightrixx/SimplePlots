@@ -126,7 +126,7 @@ public final class PlotMechanikListener implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void strukturWachsen(StructureGrowEvent event) {
         var quelle = event.getLocation();
-        if (schutz.inPlotwelt(quelle) && ((!welt.konfiguration().aktiv("protection.pflanzenwachstum") && !event.isFromBonemeal())
+        if (schutz.inPlotwelt(quelle) && ((!schutz.regel(quelle, "growth") && !event.isFromBonemeal())
                 || event.getBlocks().stream().anyMatch(block -> !schutz.selberClaim(quelle, block.getLocation())))) {
             event.setCancelled(true);
         }
@@ -144,7 +144,7 @@ public final class PlotMechanikListener implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void ausbreiten(BlockSpreadEvent event) {
         if (schutz.inPlotwelt(event.getBlock()) && (!schutz.selberClaim(event.getSource(), event.getBlock())
-                || (event.getSource().getType() == org.bukkit.Material.FIRE && !welt.konfiguration().aktiv("protection.feuerausbreitung")))) {
+                || (event.getSource().getType() == org.bukkit.Material.FIRE && !schutz.regel(event.getBlock().getLocation(), "fire-spread")))) {
             event.setCancelled(true);
         }
     }
@@ -159,7 +159,7 @@ public final class PlotMechanikListener implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void wachsen(BlockGrowEvent event) {
         if (schutz.inPlotwelt(event.getBlock()) && (!schutz.blockImClaim(event.getBlock())
-                || !welt.konfiguration().aktiv("protection.pflanzenwachstum"))) {
+                || !schutz.regel(event.getBlock().getLocation(), "growth"))) {
             event.setCancelled(true);
         }
     }
@@ -167,7 +167,7 @@ public final class PlotMechanikListener implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void laubVergehen(LeavesDecayEvent event) {
         if (schutz.inPlotwelt(event.getBlock()) && (!schutz.blockImClaim(event.getBlock())
-                || !welt.konfiguration().aktiv("protection.laubverfall"))) {
+                || !schutz.regel(event.getBlock().getLocation(), "leaf-decay"))) {
             event.setCancelled(true);
         }
     }
@@ -188,7 +188,8 @@ public final class PlotMechanikListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST)
     public void redstone(BlockRedstoneEvent event) {
-        if (schutz.wettbewerbGesperrt(event.getBlock())) {
+        if (schutz.wettbewerbGesperrt(event.getBlock()) || schutz.inPlotwelt(event.getBlock())
+                && !schutz.regel(event.getBlock().getLocation(), "redstone")) {
             event.setNewCurrent(event.getOldCurrent());
         }
     }
@@ -215,7 +216,7 @@ public final class PlotMechanikListener implements Listener {
         if (!schutz.inPlotwelt(ziel)) {
             return;
         }
-        if (event.getPlayer() == null && !welt.konfiguration().aktiv("protection.feuerausbreitung")) {
+        if (event.getPlayer() == null && !schutz.regel(event.getBlock().getLocation(), "fire-spread")) {
             event.setCancelled(true);
             return;
         }
@@ -229,7 +230,7 @@ public final class PlotMechanikListener implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void brennen(BlockBurnEvent event) {
         if (schutz.inPlotwelt(event.getBlock()) && (!schutz.selberClaim(event.getIgnitingBlock(), event.getBlock())
-                || !welt.konfiguration().aktiv("protection.feuerausbreitung"))) {
+                || !schutz.regel(event.getBlock().getLocation(), "fire-spread"))) {
             event.setCancelled(true);
         }
     }

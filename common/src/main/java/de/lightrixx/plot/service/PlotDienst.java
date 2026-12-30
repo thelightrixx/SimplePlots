@@ -29,6 +29,11 @@ public final class PlotDienst {
     private final PlotSpeicher speicher;
     private final PlotKauf kauf;
     private int suchRadius;
+    private java.util.function.BiConsumer<Map<PlotId, Plot>, Map<PlotId, Plot>> protokoll;
+
+    public void protokoll(java.util.function.BiConsumer<Map<PlotId, Plot>, Map<PlotId, Plot>> ziel) {
+        protokoll = ziel;
+    }
 
     public PlotDienst(PlotSpeicher speicher, PlotKauf kauf) throws IOException {
         this.speicher = Objects.requireNonNull(speicher, "Plotspeicher");
@@ -133,19 +138,38 @@ public final class PlotDienst {
     }
 
     private ClaimErgebnis claimMit(PlotId id, PlotKauf.Kaeufer kaeufer, int limit, PlotKauf zahlung) throws IOException {
+        return paket(id, kaeufer, limit, java.util.Set.of(id), zahlung);
+    }
+
+    public long belegt(UUID besitzer) {
+        return bestand.belegteZellen().getOrDefault(besitzer, 0L);
+    }
+
+    public boolean frei(PlotId id) {
+        var stand = bestand;
+        return !stand.zellen().containsKey(id) && !stand.entfernteZellen().containsKey(id);
+    }
+
+    public synchronized ClaimErgebnis paket(PlotId id, PlotKauf.Kaeufer kaeufer, int limit,
+                                             java.util.Set<PlotId> zellen) throws IOException {
+        return paket(id, kaeufer, limit, java.util.Set.copyOf(zellen), kauf);
+    }
+
+    private ClaimErgebnis paket(PlotId id, PlotKauf.Kaeufer kaeufer, int limit,
+                                 java.util.Set<PlotId> zellen, PlotKauf zahlung) throws IOException {
         Objects.requireNonNull(id, "Plot-ID");
         if (limit < 1) {
             throw new IllegalArgumentException("Das Claim-Limit muss mindestens 1 sein.");
         }
         var aktuell = bestand;
-        if (aktuell.zellen().containsKey(id) || aktuell.entfernteZellen().containsKey(id)) {
+        if (zellen.stream().anyMatch(z -> !frei(z))) {
             return ClaimErgebnis.BELEGT;
         }
-        if (aktuell.belegteZellen().getOrDefault(kaeufer.id(), 0L) >= limit) {
+        if (aktuell.belegteZellen().getOrDefault(kaeufer.id(), 0L) + zellen.size() > limit) {
             return ClaimErgebnis.LIMIT;
         }
-        Plot plot = Plot.neu(id, kaeufer.id());
-        return switch (zahlung.abschliessen(kaeufer, id, () -> uebernehmen(plot))) {
+        Plot plot = new Plot(id, kaeufer.id(), Plot.neu(id, kaeufer.id()).rechte(), PlotProfil.leer(), zellen);
+        return switch (zahlung.paket(kaeufer, id, zellen.size(), () -> uebernehmen(plot))) {
             case GEKAUFT -> ClaimErgebnis.CLAIMED;
             case KEIN_GELD -> ClaimErgebnis.KEIN_GELD;
             case NICHT_VERFUEGBAR -> ClaimErgebnis.WIRTSCHAFT_FEHLT;
@@ -192,7 +216,7 @@ public final class PlotDienst {
         if (plot.zensiert()) {
             return RollenErgebnis.GESPERRT;
         }
-        if ((aktion == Plot.RollenAktion.ADD || aktion == Plot.RollenAktion.STORAGE) && !plot.darfBetreten(ziel)) {
+        if ((aktion == Plot.RollenAktion.ADD || aktion == Plot.RollenAktion.STORAGE) && plot.rechte().gebannt().contains(ziel)) {
             return RollenErgebnis.GEBANNT;
         }
         Plot geaendert = plot.mitRolle(ziel, aktion);
@@ -243,6 +267,30 @@ public final class PlotDienst {
         return aendern(plot, plot.mitProfil(plot.profil().mitLike(spieler, vergeben)));
     }
 
+    /** Bestätigungen sind an alle angezeigten Ausgangsstände gebunden. */
+    public synchronized boolean ersetzen(Plot erwartet, Plot neu, Predicate<PlotId> gesperrt) throws IOException {
+        if (erwartet.zensiert() || gesperrt.test(erwartet.id()) || !erwartet.equals(finden(erwartet.id()).orElse(null))
+                || !erwartet.id().equals(neu.id()) || !erwartet.zellen().equals(neu.zellen())
+                || !erwartet.besitzer().equals(neu.besitzer()) || neu.zensiert()) return false;
+        return aendern(erwartet, neu) == Aenderung.GEAENDERT;
+    }
+
+    public synchronized boolean verbinden(List<Plot> teile, UUID besitzer, int limit,
+                                           Predicate<PlotId> gesperrt) throws IOException {
+        if (teile.size() < 2 || teile.stream().map(Plot::id).distinct().count() != teile.size()
+                || teile.stream().mapToLong(w -> w.zellen().size()).sum() > limit) return false;
+        var neu = new LinkedHashMap<>(bestand.plots());
+        var verbund = teile.getFirst();
+        for (var teil : teile) {
+            if (teil.zensiert() || gesperrt.test(teil.id()) || !teil.besitzer().equals(besitzer)
+                    || !teil.equals(neu.remove(teil.id()))) return false;
+            if (teil != teile.getFirst()) verbund = verbund.vereinigtMit(teil);
+        }
+        neu.put(verbund.id(), verbund);
+        speichern(neu);
+        return true;
+    }
+
     public synchronized MergeErgebnis zusammenlegen(PlotId von, PlotId nach, UUID besitzer, Predicate<PlotId> gesperrt,
                                        boolean bestaetigt) throws IOException {
         Plot ausgang = finden(von).orElse(null);
@@ -288,7 +336,8 @@ public final class PlotDienst {
         for (PlotId zelle : plot.zellen()) {
             PlotProfil profil = zelle.equals(plot.id()) ? plot.profil().mitBesuchspunkt(Optional.empty())
                     : PlotProfil.leer().mitBiom(plot.profil().biom());
-            neu.put(zelle, new Plot(zelle, besitzer, plot.rechte(), profil, java.util.Set.of(zelle)));
+            neu.put(zelle, new Plot(zelle, besitzer, plot.rechte().mitOptionen(plot.rechte().optionen()
+                    .mitRegeln(plot.rechte().regeln()).getrennt()), profil, java.util.Set.of(zelle)));
         }
         speichern(neu);
         return TrennErgebnis.GETRENNT;
@@ -355,7 +404,9 @@ public final class PlotDienst {
     private void speichern(Map<PlotId, Plot> neu, Map<PlotId, PlotEntfernung> entfernt) throws IOException {
         Bestand index = indexieren(neu, entfernt);
         speicher.speichern(List.copyOf(neu.values()), List.copyOf(entfernt.values()));
+        var vorher = bestand;
         bestand = index;
+        if (protokoll != null) protokoll.accept(vorher.plots(), index.plots());
     }
 
     public List<PlotEntfernung> entfernungen() { return List.copyOf(bestand.entfernt().values()); }

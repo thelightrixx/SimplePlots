@@ -50,7 +50,13 @@ final class PlotVerwaltungBefehl {
                 boolean vergeben = aktion.equals("like");
                 UUID spielerId = spieler.getUniqueId();
                 auftraege.ausfuehren(spieler, "/simpleplots " + aktion, () -> plots.like(id, spielerId, vergeben),
-                        ergebnis -> aenderungSenden(spieler, ergebnis, "profil." + aktion));
+                        ergebnis -> {
+                            aenderungSenden(spieler, ergebnis, "profil." + aktion);
+                            if (vergeben && ergebnis == PlotDienst.Aenderung.GEAENDERT) plots.finden(id)
+                                    .map(t -> spieler.getServer().getPlayer(t.besitzer()))
+                                    .filter(p -> de.lightrixx.plot.paper.PlotEinstellungen.wert(p, "likes").equals("an"))
+                                    .ifPresent(p -> p.sendMessage(net.kyori.adventure.text.Component.text("Neues Like für " + id)));
+                        });
             }
             case "merge" -> zusammenlegen(spieler, id, args);
             case "unlink" -> aufteilen(spieler, id, args);
@@ -97,9 +103,11 @@ final class PlotVerwaltungBefehl {
 
     private void setHome(Player spieler, PlotId id, String[] args) {
         Optional<PlotProfil.Besuchspunkt> punkt;
-        if (args.length == 2 && args[1].equalsIgnoreCase("off")) {
+        String rolle = args.length > 1 && !args[1].equalsIgnoreCase("off") ? args[1] : "visitor";
+        if (!java.util.Set.of("owner", "member", "visitor").contains(rolle)) { texte.senden(spieler, "profil.hilfe"); return; }
+        if (args[args.length - 1].equalsIgnoreCase("off")) {
             punkt = Optional.empty();
-        } else if (args.length == 1) {
+        } else if (args.length <= 2) {
             var ort = spieler.getLocation();
             var standort = new PlotProfil.Besuchspunkt(ort.getBlockX(), ort.getBlockY(), ort.getBlockZ(), ort.getYaw());
             if (welt.besuchspunkt(spieler.getWorld(), id, standort).isEmpty()) {
@@ -112,6 +120,16 @@ final class PlotVerwaltungBefehl {
             return;
         }
         UUID besitzer = spieler.getUniqueId();
+        if (!rolle.equals("visitor")) {
+            var plot = plots.finden(id).filter(t -> t.besitzer().equals(besitzer));
+            if (plot.isEmpty()) { texte.senden(spieler, "fehler.nicht-besitzer"); return; }
+            var rechte = plot.get().rechte();
+            var neu = rechte.mitOptionen(rechte.optionen().mitRegeln(rechte.regeln()).mitZiel(rolle, punkt.orElse(null)));
+            auftraege.ausfuehren(spieler, "sethome " + rolle,
+                    () -> plots.ersetzen(plot.get(), plot.get().mitRechten(neu), wettbewerbe::gesperrt),
+                    ok -> texte.senden(spieler, !ok ? "rollen.unveraendert" : punkt.isEmpty() ? "profil.ort-entfernt" : "profil.ort-gesetzt"));
+            return;
+        }
         auftraege.ausfuehren(spieler, "/simpleplots sethome",
                 () -> plots.profilAendern(id, besitzer, profil -> profil.mitBesuchspunkt(punkt)),
                 ergebnis -> aenderungSenden(spieler, ergebnis, punkt.isEmpty() ? "profil.ort-entfernt" : "profil.ort-gesetzt"));
@@ -158,7 +176,7 @@ final class PlotVerwaltungBefehl {
                 var plot = plots.finden(id).orElseThrow();
                 welt.wegrandAktualisieren(plotwelt, plot);
                 for (Player gast : plotwelt.getPlayers()) {
-                    if (!PlotBerechtigungen.darfBetreten(gast, plot) && welt.plotBei(gast.getLocation()).filter(id::equals).isPresent()
+                    if (!PlotBerechtigungen.darfBetreten(gast, plot, welt.konfiguration()) && welt.plotBei(gast.getLocation()).filter(id::equals).isPresent()
                             && gast.teleport(welt.wegVor(gast.getWorld(), id))) {
                         texte.senden(gast, "zugang.gebannt");
                     }

@@ -69,6 +69,16 @@ class PlotKaeuferTest {
         assertEquals(new BigDecimal("250.00"), wirtschaft.erstattet);
     }
 
+    @Test
+    void erstattetBeimMehrfachclaimDenGesamtpreis() {
+        var kauf = kaeufer(true, "12.35");
+        assertThrows(IOException.class, () -> kauf.paket(anna, id, 6, () -> {
+            throw new IOException("Mehrfachclaim nicht gespeichert");
+        }));
+        assertEquals(new BigDecimal("74.10"), wirtschaft.abgebucht);
+        assertEquals(wirtschaft.abgebucht, wirtschaft.erstattet);
+    }
+
     private PlotKaeufer kaeufer(boolean aktiv, String preis) {
         var konfiguration = mock(PlotKonfiguration.class);
         when(konfiguration.aktiv("general.wirtschaft.aktiv")).thenReturn(aktiv);

@@ -34,20 +34,30 @@ public record Plot(PlotId id, UUID besitzer, PlotRechte rechte, PlotProfil profi
         return new Plot(id, besitzer, Set.of(), Set.of());
     }
 
+    public PlotRechte rechte() {
+        return rechte.aktiv(System.currentTimeMillis());
+    }
+
+    public boolean verwaltet(UUID spieler) {
+        return besitzer.equals(spieler) || rechte().verwalter().contains(spieler);
+    }
+
     public boolean darfBauen(UUID spieler) {
-        return !zensiert && (besitzer.equals(spieler) || rechte.trusted().contains(spieler));
+        return !zensiert && (verwaltet(spieler) || rechte().trusted().contains(spieler));
     }
 
     public boolean darfBauen(UUID spieler, boolean besitzerOnline) {
-        return !zensiert && (darfBauen(spieler) || (besitzerOnline && rechte.bauhelfer().contains(spieler)));
+        return !zensiert && (darfBauen(spieler) || (besitzerOnline && rechte().bauhelfer().contains(spieler)));
     }
 
     public boolean darfLagerNutzen(UUID spieler, boolean besitzerOnline) {
-        return !zensiert && (darfBauen(spieler, besitzerOnline) || rechte.lager().contains(spieler));
+        return !zensiert && (darfBauen(spieler, besitzerOnline) || rechte().lager().contains(spieler));
     }
 
     public boolean darfBetreten(UUID spieler) {
-        return zensiert || !rechte.gebannt().contains(spieler);
+        var aktiv = rechte();
+        return zensiert || !aktiv.gebannt().contains(spieler) && (besitzer.equals(spieler)
+                || aktiv.mitglied(spieler) || aktiv.optionen().regeln().getOrDefault("entry", true));
     }
 
     public Plot mitRolle(UUID spieler, RollenAktion aktion) {
@@ -55,7 +65,7 @@ public record Plot(PlotId id, UUID besitzer, PlotRechte rechte, PlotProfil profi
             throw new IllegalArgumentException("Die Rolle des Besitzers steht fest.");
         }
 
-        return mitRechten(rechte.mitRolle(spieler, aktion));
+        return mitRechten(rechte().mitRolle(spieler, aktion));
     }
 
     public Plot mitRechten(PlotRechte neu) {
@@ -84,7 +94,7 @@ public record Plot(PlotId id, UUID besitzer, PlotRechte rechte, PlotProfil profi
         }
         var flaeche = new HashSet<>(zellen);
         flaeche.addAll(nachbar.zellen);
-        return new Plot(id, besitzer, rechte.vereinigtMit(nachbar.rechte), profil, flaeche);
+        return new Plot(id, besitzer, rechte().vereinigtMit(nachbar.rechte()), profil, flaeche);
     }
 
     public PlotId nordrand() {
@@ -110,6 +120,6 @@ public record Plot(PlotId id, UUID besitzer, PlotRechte rechte, PlotProfil profi
     }
 
     public enum RollenAktion {
-        TRUST, UNTRUST, ADD, UNADD, STORAGE, UNSTORE, DENY, UNDENY
+        TRUST, UNTRUST, ADD, UNADD, STORAGE, UNSTORE, DENY, UNDENY, MANAGER, UNMANAGER, GUEST, UNGUEST, LEAVE
     }
 }

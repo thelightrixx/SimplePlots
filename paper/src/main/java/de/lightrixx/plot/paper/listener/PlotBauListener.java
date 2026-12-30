@@ -93,7 +93,7 @@ public final class PlotBauListener implements Listener {
                 && anker.getCharges() < anker.getMaximumCharges())) {
             event.setUseInteractedBlock(Event.Result.DENY);
         }
-        if (!schutz.darfBenutzen(event.getPlayer(), block.getLocation())) {
+        if (!schutz.darfBenutzen(event.getPlayer(), block.getLocation(), "interact")) {
             if (!gastInteraktion(event)) {
                 event.setUseInteractedBlock(Event.Result.DENY);
             }
@@ -116,6 +116,7 @@ public final class PlotBauListener implements Listener {
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK) {
             return false;
         }
+        if (Tag.BEDS.isTagged(material)) return schutz.gast(spieler, block.getLocation(), "beds");
         if (Tag.DOORS.isTagged(material) || Tag.TRAPDOORS.isTagged(material) || Tag.FENCE_GATES.isTagged(material)) {
             return schutz.hatBesucherRecht(spieler, block, BesucherRecht.DOORS);
         }
@@ -183,7 +184,7 @@ public final class PlotBauListener implements Listener {
         if (ort == null) {
             return false;
         }
-        return schutz.darfBenutzen(spieler, ort) || switch (inventar.getType()) {
+        return schutz.darfBenutzen(spieler, ort, "container") || switch (inventar.getType()) {
             case CHEST, BARREL, SHULKER_BOX -> !(holder instanceof Entity) && schutz.darfLagerNutzen(spieler, ort);
             default -> false;
         };
@@ -194,7 +195,7 @@ public final class PlotBauListener implements Listener {
             return false;
         }
         Location ort = block.getBlock().getLocation();
-        return schutz.darfBenutzen(spieler, ort) || schutz.darfLagerNutzen(spieler, ort);
+        return schutz.darfBenutzen(spieler, ort, "container") || schutz.darfLagerNutzen(spieler, ort);
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
@@ -205,22 +206,53 @@ public final class PlotBauListener implements Listener {
         var item = event.getItem();
         if (!spieler.getUniqueId().equals(item.getThrower()) && !spieler.getUniqueId().equals(item.getOwner())
                 && schutz.beanspruchterPlot(item.getLocation())
-                .isPresent() && !schutz.darfBenutzen(spieler, item.getLocation())) {
+                .isPresent() && !schutz.darfBenutzen(spieler, item.getLocation(), "interact")
+                && !schutz.gast(spieler, item.getLocation(), "item-pickup")) {
             event.setCancelled(true);
         }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void entityBenutzen(PlayerInteractEntityEvent event) {
-        if (!schutz.darfBenutzen(event.getPlayer(), event.getRightClicked().getLocation())) {
+        Entity ziel = event.getRightClicked();
+        if (!schutz.darfBenutzen(event.getPlayer(), ziel.getLocation(), "interact")
+                && !gastEntity(event.getPlayer(), ziel)) {
             event.setCancelled(true);
         }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void fallenlassen(org.bukkit.event.player.PlayerDropItemEvent event) {
+        var ort = event.getItemDrop().getLocation();
+        if (schutz.beanspruchterPlot(ort).isPresent() && !schutz.darfBenutzen(event.getPlayer(), ort, "interact")
+                && !schutz.gast(event.getPlayer(), ort, "item-drop")) event.setCancelled(true);
+    }
+
+    private boolean gastEntity(Player spieler, Entity ziel) {
+        String regel = switch (ziel) {
+            case org.bukkit.entity.ItemFrame rahmen -> "itemframes";
+            case org.bukkit.entity.ArmorStand staender -> "armorstands";
+            case org.bukkit.entity.Animals tier -> "animals";
+            case org.bukkit.entity.Vehicle fahrzeug -> "vehicles";
+            default -> null;
+        };
+        return regel != null && schutz.gast(spieler, ziel.getLocation(), regel);
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void erzeugen(org.bukkit.event.entity.CreatureSpawnEvent event) {
+        var ort = event.getLocation();
+        if (!schutz.inPlotwelt(ort) || !event.getSpawnReason().name().matches("NATURAL|CHUNK_GEN|PATROL|REINFORCEMENTS")) return;
+        if (event.getEntity() instanceof org.bukkit.entity.Animals && !schutz.regel(ort, "animal-spawning")
+                || event.getEntity() instanceof org.bukkit.entity.Monster && !schutz.regel(ort, "mob-spawning"))
+            event.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void aufsitzen(EntityMountEvent event) {
         if (event.getEntity() instanceof Player spieler
-                && !schutz.darfBenutzen(spieler, event.getMount().getLocation())) {
+                && !schutz.darfBenutzen(spieler, event.getMount().getLocation(), "interact")
+                && !gastEntity(spieler, event.getMount())) {
             event.setCancelled(true);
         }
     }
@@ -276,14 +308,17 @@ public final class PlotBauListener implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void entityAngreifen(EntityDamageByEntityEvent event) {
         Entity quelle = event.getDamageSource().getCausingEntity();
-        if (angriffGesperrt(quelle == null ? event.getDamager() : quelle, event.getEntity().getLocation())) {
+        var ziel = event.getEntity();
+        if (angriffGesperrt(quelle == null ? event.getDamager() : quelle, ziel.getLocation())
+                || schadenGesperrt(quelle, ziel)) {
             event.setCancelled(true);
         }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void entityAnzuenden(EntityCombustByEntityEvent event) {
-        if (angriffGesperrt(event.getCombuster(), event.getEntity().getLocation())) {
+        if (angriffGesperrt(event.getCombuster(), event.getEntity().getLocation())
+                || schadenGesperrt(event.getCombuster(), event.getEntity())) {
             event.setCancelled(true);
         }
     }
@@ -292,7 +327,8 @@ public final class PlotBauListener implements Listener {
     public void trankWerfen(PotionSplashEvent event) {
         var quelle = event.getPotion().getShooter();
         for (var ziel : event.getAffectedEntities()) {
-            if (quelle != ziel && !schutz.darfProjektilNutzen(quelle, ziel.getLocation())) {
+            if (quelle != ziel && (!schutz.darfProjektilNutzen(quelle, ziel.getLocation())
+                || quelle instanceof Entity entity && schadenGesperrt(entity, ziel))) {
                 event.setIntensity(ziel, 0);
             }
         }
@@ -324,6 +360,16 @@ public final class PlotBauListener implements Listener {
                 || !schutz.darfBenutzen(event.getPlayer(), event.getCaught().getLocation()))) {
             event.setCancelled(true);
         }
+    }
+
+    private boolean schadenGesperrt(Entity quelle, Entity ziel) {
+        Location ort = ziel.getLocation();
+        if (!schutz.inPlotwelt(ort)) return false;
+        if (quelle instanceof Player) {
+            if (ziel instanceof Player) return !schutz.regel(ort, "pvp") || !schutz.selberClaim(quelle.getLocation(), ort);
+            if (ziel instanceof org.bukkit.entity.Animals) return !schutz.regel(ort, "animal-damage");
+        }
+        return quelle instanceof org.bukkit.entity.Mob && ziel instanceof Player && !schutz.regel(ort, "mob-damage");
     }
 
     private boolean angriffGesperrt(Entity quelle, Location ziel) {

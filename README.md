@@ -1,4 +1,4 @@
-# SimplePlots v0.11.1
+# SimplePlots v0.12.0
 
 SimplePlots ergänzt Paper um Plotwelten mit öffentlichen Wegen, Claims und Baurechten. Spieler bauen im Survival-Modus mit ihrem eigenen Inventar. Sie können Freunde einladen, Nachbarplots verbinden, Besuchspunkte setzen und an Bauwettbewerben teilnehmen.
 
@@ -37,6 +37,20 @@ Beim Update von v0.8.0-beta oder älter ist der Wechsel zu den neuen JAR-Dateina
 
 Schreibänderungen werden vor dem Ersetzen gegen die Lesegrenze von 64 MiB je YAML-Datei geprüft. Eine zu große Änderung lässt den bisherigen Stand und seine Sicherung erhalten.
 
+### Teams, Regeln und Flächen
+
+Öffne mit `/sp menu` dein Grundstück, die Umgebungskarte oder die Liste „Mitbauen“. `/sp check` erklärt deine Rechte am Standort. Mit `/sp invite Alex add 2h` lädst du Alex für zwei Stunden als Bauhelfer ein. `/sp flag` zeigt die 20 Plotregeln und Regelprofile. Über `/sp settings` wählst du zum Beispiel die Anzeige beim Betreten.
+
+Mit `/sp auto 2x2` prüfst du eine Fläche aus vier Zellen. `/sp merge north` oder `/sp merge all` zeigt die Folgen für deine benachbarten Grundstücke. Prüfe die Vorschau, bevor du bestätigst. Das Standardlimit von drei Zellen reicht für ein 2×2-Grundstück nicht aus. Über `simpleplots.limit.5` kannst du einem Rang fünf Zellen erlauben.
+
+### Grundstückssicherungen
+
+Vor dem Update die Plotwelten und den vollständigen Plugin-Ordner gemeinsam sichern. Beim Start ergänzt SimplePlots fehlende Einstellungen. Die bisherigen Rollen und Besucherfreigaben bleiben lesbar. Prüfe die neuen Berechtigungen und halte Platz für `sicherungen/` frei.
+
+Mit `/sp admin backup create 0;0` sicherst du das Grundstück, mit `/sp admin backup list 0;0` siehst du die verfügbaren Stände. `/sp admin backup restore 0;0 <Nummer>` zeigt die Bestätigung zum Einspielen. Prüfe vorher, ob Gegenstände oder Tiere inzwischen vom Plot entfernt wurden. Das Einspielen kann sonst Gegenstände verdoppeln. Eigentum, Regeln und Spielerinventare werden dabei nicht zurückgesetzt. `/sp admin restore` erzeugt weiterhin leeren Boden auf einer entfernten Fläche.
+
+Das [Handbuch](docs/index.html#/speicher/plotarchiv) erklärt die Speichergrenzen, die Wiederaufnahme nach einem Abbruch und die standardmäßig deaktivierten Besitzeraktionen.
+
 ## Betrieb und Updates
 
 <!-- COMMAND-MIGRATION -->
@@ -61,7 +75,7 @@ Direkt zu den [ersten Schritten](docs/index.html#/schnellstart), [Befehlen](docs
 
 ## Download und eigener Build
 
-Im [Release v0.11.1](https://github.com/thelightrixx/SimplePlots/releases/tag/v0.11.1) findest du die JARs und `SHA256SUMS.txt`. Prüfe den Hash der gewählten Datei vor der Installation.
+Im [Release v0.12.0](https://github.com/thelightrixx/SimplePlots/releases/tag/v0.12.0) findest du die JARs und `SHA256SUMS.txt`. Prüfe den Hash der gewählten Datei vor der Installation.
 
 <!-- SHARED:readme-build -->
 Zum Bauen brauchst du JDK 25 oder neuer und Python ab 3.10. Unter Windows führt `build_all_jars.bat nobump ci` alle Prüfungen aus und stellt die Ergebnisse in `dist/` bereit. Unter Linux und macOS kannst du mit Maven über `mvn clean verify` die Module bauen und testen. Ein Build erhöht keine Versionsnummer.

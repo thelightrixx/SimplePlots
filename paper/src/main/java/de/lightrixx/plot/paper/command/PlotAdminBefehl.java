@@ -18,7 +18,8 @@ import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unpa
 
 final class PlotAdminBefehl {
     static final List<String> UNTERBEFEHLE = List.of("info", "create", "grid", "limit", "gamemode", "reload", "diagnostics",
-            "update", "bypass", "list", "inspect", "visit", "claim", "unclaim", "setowner", "role", "profile", "censor", "uncensor", "remove", "restore", "setup");
+            "update", "bypass", "list", "inspect", "visit", "claim", "unclaim", "setowner", "role", "profile", "censor", "uncensor", "remove", "restore", "setup",
+            "menu", "reports", "history", "stats", "tasks", "backup");
     static final List<String> MODI = List.of("creative", "survival", "adventure", "spectator");
     private final PlotKonfiguration konfiguration;
     private final PlotWelt welt;
@@ -38,8 +39,8 @@ final class PlotAdminBefehl {
 
     void ausfuehren(CommandSender sender, String[] args) throws IOException {
         String aktion = args.length == 1 ? "info" : args[1].toLowerCase(Locale.ROOT);
-        String recht = berechtigung(aktion);
-        if (!sender.hasPermission(recht)) {
+
+        if (!erlaubt(sender, aktion)) {
             texte.senden(sender, "fehler.kein-recht");
             return;
         }
@@ -97,7 +98,7 @@ final class PlotAdminBefehl {
             texte.senden(sender, "admin.diagnose-hilfe");
         }
         if (UNTERBEFEHLE.stream().filter(aktion -> !List.of("info", "create", "grid", "limit", "gamemode", "reload", "diagnostics").contains(aktion))
-                .anyMatch(aktion -> sender.hasPermission(berechtigung(aktion)))) texte.senden(sender, "moderation.hilfe");
+                .anyMatch(aktion -> erlaubt(sender, aktion))) texte.senden(sender, "moderation.hilfe");
         if (sender.hasPermission("simpleplots.admin.censor")) texte.senden(sender, "moderation.ziel-hilfe");
         if (sender.hasPermission("simpleplots.admin.remove")) texte.senden(sender, "moderation.remove-hilfe");
         if (sender.hasPermission("simpleplots.admin.restore")) texte.senden(sender, "moderation.restore-hilfe");
@@ -105,7 +106,13 @@ final class PlotAdminBefehl {
     }
 
     static List<String> erlaubteUnterbefehle(CommandSender sender) {
-        return UNTERBEFEHLE.stream().filter(aktion -> sender.hasPermission(berechtigung(aktion))).toList();
+        return UNTERBEFEHLE.stream().filter(aktion -> erlaubt(sender, aktion)).toList();
+    }
+
+    static boolean erlaubt(CommandSender sender, String aktion) {
+        return sender.hasPermission(berechtigung(aktion)) || aktion.equals("bypass")
+                && List.of("build", "entry", "container", "interact").stream()
+                .anyMatch(key -> sender.hasPermission("simpleplots.admin.bypass." + key));
     }
 
     private static String berechtigung(String aktion) {
@@ -113,6 +120,8 @@ final class PlotAdminBefehl {
             case "reload" -> PlotBerechtigungen.RELOAD;
             case "diagnostics" -> PlotBerechtigungen.DIAGNOSE;
             case "update" -> "simpleplots.update";
+            case "tasks" -> "simpleplots.admin.stats";
+            case "menu", "reports", "history", "stats", "backup" -> "simpleplots.admin." + aktion;
             case "uncensor" -> "simpleplots.admin.censor";
             case "bypass", "list", "inspect", "visit", "claim", "unclaim", "setowner", "role", "profile", "censor", "remove", "restore", "setup" ->
                     "simpleplots.admin." + aktion;

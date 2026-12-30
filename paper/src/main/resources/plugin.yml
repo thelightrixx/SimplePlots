@@ -45,6 +45,11 @@ permissions:
       simpleplots.manage: true
       simpleplots.fly: true
       simpleplots.admin.update: true
+      simpleplots.admin.menu: true
+      simpleplots.admin.history: true
+      simpleplots.admin.reports: true
+      simpleplots.admin.backup: true
+      simpleplots.admin.stats: true
       simpleplots.admin.list: true
       simpleplots.admin.inspect: true
       simpleplots.admin.visit: true
@@ -76,6 +81,33 @@ permissions:
       simpleplots.update: true
   simpleplots.admin.bypass:
     description: Admin-Bypass für Baurechte und Banns schalten.
+    default: false
+  simpleplots.admin.menu:
+    description: Verwaltungsmenü öffnen.
+    default: op
+  simpleplots.admin.history:
+    description: Änderungsverlauf einsehen.
+    default: op
+  simpleplots.admin.reports:
+    description: Meldungen bearbeiten.
+    default: op
+  simpleplots.admin.backup:
+    description: Sicherungen erstellen, einspielen und löschen.
+    default: op
+  simpleplots.admin.stats:
+    description: Statistiken und laufende Aufgaben ansehen.
+    default: op
+  simpleplots.admin.bypass.build:
+    description: Auf fremden Grundstücken bauen.
+    default: false
+  simpleplots.admin.bypass.entry:
+    description: Zutrittssperren umgehen.
+    default: false
+  simpleplots.admin.bypass.container:
+    description: Behälter öffnen.
+    default: false
+  simpleplots.admin.bypass.interact:
+    description: Geschützte Blöcke und Objekte bedienen.
     default: false
   simpleplots.admin.list:
     description: Plots eines Besitzers auflisten.

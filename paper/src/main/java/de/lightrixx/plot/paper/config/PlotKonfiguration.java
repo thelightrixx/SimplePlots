@@ -220,6 +220,28 @@ public final class PlotKonfiguration {
                 optionen.put(id, wert instanceof List<?> liste ? List.copyOf(liste) : wert);
             }
         }
+        var regeln = de.lightrixx.plot.model.PlotOptionen.REGELN;
+        if (!regeln.containsAll((List<?>) optionen.get("protection.gesperrte-regeln")))
+            throw new IOException("Unbekannte gesperrte Regel.");
+        var profile = new java.util.TreeMap<String, Map<String, Boolean>>();
+        var schutz = dateien.get("protection");
+        var vorlagen = standard.get("protection").getConfigurationSection("profile");
+        var namen = new java.util.HashSet<>(vorlagen.getKeys(false));
+        if (schutz.isConfigurationSection("profile")) namen.addAll(schutz.getConfigurationSection("profile").getKeys(false));
+        for (String name : namen) {
+            var liste = schutz.get("profile." + name, vorlagen.get(name));
+            if (!name.matches("[a-z0-9_-]{1,32}") || !(liste instanceof List<?> werte))
+                throw new IOException("Ungültiges Regelprofil " + name);
+            var profil = new HashMap<String, Boolean>();
+            for (Object eintrag : werte) {
+                String[] paar = String.valueOf(eintrag).split("=", -1);
+                if (paar.length != 2 || !regeln.contains(paar[0]) || !List.of("true", "false").contains(paar[1])
+                        || profil.put(paar[0], Boolean.valueOf(paar[1])) != null)
+                    throw new IOException("Ungültige Regel im Profil " + name);
+            }
+            profile.put(name, Map.copyOf(profil));
+        }
+        optionen.put("protection.profile", Map.copyOf(profile));
         var buendel = new LinkedHashMap<String, List<String>>();
         var gruppen = dateien.get("general").getConfigurationSection("rang-buendel");
         if (gruppen != null) {
@@ -248,6 +270,9 @@ public final class PlotKonfiguration {
     private void pruefeWert(String key, Object wert) throws IOException {
         if (wert instanceof Integer zahl) {
             int maximum = switch (key) {
+                case "general.team.paket-limit" -> 64;
+                case "general.sicherung.staende" -> 100;
+                case "general.verwaltung.verlauf-limit" -> 50000;
                 case "general.profil.name-laenge" -> 32;
                 case "general.profil.beschreibung-laenge" -> 120;
                 case "world.erdschichten" -> 64;
@@ -311,6 +336,29 @@ public final class PlotKonfiguration {
     }
 
     public PlotRaster raster() { return werte.raster(); }
+    @SuppressWarnings("unchecked")
+    public Map<String, Map<String, Boolean>> profile() {
+        return (Map<String, Map<String, Boolean>>) werte.optionen().get("protection.profile");
+    }
+
+    public boolean gesperrt(String regel) {
+        return ((List<?>) werte.optionen().getOrDefault("protection.gesperrte-regeln", List.of())).contains(regel);
+    }
+
+    public boolean regel(de.lightrixx.plot.model.Plot plot, String name) {
+        String key = switch (name) {
+            case "growth" -> "protection.pflanzenwachstum";
+            case "leaf-decay" -> "protection.laubverfall";
+            case "fire-spread" -> "protection.feuerausbreitung";
+            default -> "protection.regeln." + name;
+        };
+        if (plot != null && !gesperrt(name)) {
+            var wert = plot.rechte().regeln().get(name);
+            if (wert != null) return wert;
+        }
+        return aktiv(key);
+    }
+
     public int claimLimit() { return werte.claimLimit(); }
     public Werte werte() { return werte; }
     public boolean aktiv(String key) { return werte.aktiv(key); }

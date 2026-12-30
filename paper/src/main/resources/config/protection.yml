@@ -11,3 +11,32 @@ zensur-zeitbudget-millis: 4
 pflanzenwachstum: true
 laubverfall: true
 feuerausbreitung: true
+
+# Schlüssel in gesperrte-regeln erzwingen den Weltstandard. Eine Regel je Eintrag.
+gesperrte-regeln: []
+regeln:
+  doors: false
+  switches: false
+  containers: false
+  beds: false
+  vehicles: false
+  animals: false
+  itemframes: false
+  armorstands: false
+  pvp: true
+  mob-damage: true
+  animal-damage: true
+  mob-spawning: true
+  animal-spawning: true
+  redstone: true
+  item-drop: true
+  item-pickup: false
+  entry: true
+# Profile setzen nur genannte Werte. Gesperrte Regeln bleiben unverändert.
+profile:
+  privat: ['entry=false', 'containers=false', 'doors=false', 'switches=false', 'pvp=false']
+  oeffentlich: ['entry=true', 'doors=true', 'switches=true', 'pvp=false']
+  ausstellung: ['entry=true', 'doors=false', 'switches=false', 'containers=false', 'itemframes=false', 'armorstands=false', 'animals=false', 'vehicles=false', 'beds=false', 'item-drop=false', 'item-pickup=false', 'pvp=false']
+  gemeinschaft: ['entry=false', 'pvp=false', 'animal-damage=false']
+  farm: ['growth=true', 'redstone=true', 'animal-spawning=true', 'fire-spread=false']
+  arena: ['entry=true', 'pvp=true', 'mob-spawning=false', 'animal-spawning=false']

@@ -73,6 +73,8 @@ public final class PlotZensur implements Listener {
         }
     }
 
+    public int laufend() { return arbeiten.size(); }
+
     public boolean beschaeftigt(PlotId id) {
         return arbeiten.containsKey(plots.finden(id).map(Plot::id).orElse(id));
     }
@@ -483,7 +485,7 @@ public final class PlotZensur implements Listener {
         }
     }
 
-    private static List<Entity> baum(Entity entity) {
+    static List<Entity> baum(Entity entity) {
         var liste = new ArrayList<Entity>();
         liste.add(entity);
         for (Entity passagier : entity.getPassengers()) liste.addAll(baum(passagier));

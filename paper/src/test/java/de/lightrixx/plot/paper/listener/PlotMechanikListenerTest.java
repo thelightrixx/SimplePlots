@@ -63,6 +63,7 @@ class PlotMechanikListenerTest {
     void vorbereiten() {
         var config = mock(de.lightrixx.plot.paper.config.PlotKonfiguration.class);
         when(config.aktiv(anyString())).thenReturn(true);
+        when(config.regel(org.mockito.ArgumentMatchers.any(), anyString())).thenCallRealMethod();
         when(welt.konfiguration()).thenReturn(config);
         when(plotwelt.getMinHeight()).thenReturn(-64);
         when(welt.istPlotWelt(any())).thenAnswer(aufruf -> aufruf.getArgument(0) == plotwelt);

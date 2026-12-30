@@ -22,7 +22,12 @@ public final class PlotKaeufer implements PlotKauf {
 
     @Override
     public KaufErgebnis abschliessen(Kaeufer kaeufer, PlotId plot, Speicherung speicherung) throws IOException {
-        BigDecimal preis = konfiguration.betrag("general.wirtschaft.preis");
+        return paket(kaeufer, plot, 1, speicherung);
+    }
+
+    @Override
+    public KaufErgebnis paket(Kaeufer kaeufer, PlotId plot, int anzahl, Speicherung speicherung) throws IOException {
+        BigDecimal preis = konfiguration.betrag("general.wirtschaft.preis").multiply(BigDecimal.valueOf(anzahl));
         if (!konfiguration.aktiv("general.wirtschaft.aktiv") || preis.signum() == 0) {
             speicherung.speichern();
             return KaufErgebnis.GEKAUFT;

@@ -5,6 +5,7 @@ import de.lightrixx.plot.model.PlotEntfernung;
 import de.lightrixx.plot.model.PlotId;
 import de.lightrixx.plot.model.PlotProfil;
 import de.lightrixx.plot.model.PlotRechte;
+import de.lightrixx.plot.model.PlotOptionen;
 import de.lightrixx.plot.storage.PlotSpeicher;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -168,6 +169,34 @@ public final class PlotYamlSpeicher implements PlotSpeicher {
             }
         }
         var rechte = new PlotRechte(trusted, spielerListe(plot, "bauhelfer"), spielerListe(plot, "lager"), gebannt, flags);
+        if (plot.contains("erweitert")) {
+            var extra = plot.getConfigurationSection("erweitert");
+            if (extra == null) throw new IllegalArgumentException("Erweiterte Daten fehlen.");
+            var regeln = new java.util.HashMap<String, Boolean>();
+            for (String wert : textListe(extra, "regeln")) {
+                var paar = wert.split("=", -1);
+                if (paar.length != 2 || !Set.of("true", "false").contains(paar[1])
+                        || regeln.put(paar[0], Boolean.valueOf(paar[1])) != null)
+                    throw new IllegalArgumentException("Ungültige Plotregel.");
+            }
+            var fristen = new java.util.HashMap<String, Long>();
+            for (String wert : textListe(extra, "fristen")) {
+                var paar = wert.split("=", -1);
+                if (paar.length != 2 || fristen.put(paar[0], Long.parseLong(paar[1])) != null)
+                    throw new IllegalArgumentException("Ungültige Frist.");
+            }
+            var ziele = new java.util.HashMap<String, PlotProfil.Besuchspunkt>();
+            for (String wert : textListe(extra, "ziele")) {
+                var ort = wert.split(",", -1);
+                if (ort.length != 5 || ziele.put(ort[0], new PlotProfil.Besuchspunkt(Integer.parseInt(ort[1]),
+                        Integer.parseInt(ort[2]), Integer.parseInt(ort[3]), Float.parseFloat(ort[4]))) != null)
+                    throw new IllegalArgumentException("Ungültiger Heimatpunkt.");
+            }
+            var optionen = new PlotOptionen(regeln, ziele, Set.copyOf(textListe(extra, "kisten")),
+                    extra.contains("kennung") ? YamlWerte.uuid(extra.getString("kennung")) : null);
+            rechte = new PlotRechte(trusted, rechte.bauhelfer(), rechte.lager(), gebannt, flags,
+                    spielerListe(extra, "verwalter"), spielerListe(extra, "gaeste"), fristen, optionen);
+        }
         var zellen = new HashSet<PlotId>();
         for (String zelle : textListe(plot, "zellen")) {
             if (!zellen.add(PlotId.lesen(zelle))) {
@@ -311,7 +340,7 @@ public final class PlotYamlSpeicher implements PlotSpeicher {
         return List.copyOf(ergebnis);
     }
 
-    private static YamlConfiguration plotsSchreiben(List<Plot> plots) {
+    public static YamlConfiguration plotsSchreiben(List<Plot> plots) {
         var yaml = new YamlConfiguration();
         yaml.set("format", FORMAT);
         var wurzel = yaml.createSection("plots");
@@ -319,11 +348,27 @@ public final class PlotYamlSpeicher implements PlotSpeicher {
             var sektion = wurzel.createSection(plot.id().toString());
             sektion.set("besitzer", plot.besitzer().toString());
             sektion.set("zensiert", plot.zensiert());
-            sektion.set("trusted", sortierteUuids(plot.rechte().trusted()));
-            sektion.set("gebannt", sortierteUuids(plot.rechte().gebannt()));
-            sektion.set("bauhelfer", sortierteUuids(plot.rechte().bauhelfer()));
-            sektion.set("lager", sortierteUuids(plot.rechte().lager()));
-            sektion.set("besucherrechte", plot.rechte().besucher().stream().map(Enum::name).sorted().toList());
+            var rechte = plot.rechte();
+            var optionen = rechte.optionen();
+            if (!optionen.equals(PlotOptionen.LEER) || !rechte.verwalter().isEmpty()
+                    || !rechte.gaeste().isEmpty() || !rechte.fristen().isEmpty()) {
+                var extra = sektion.createSection("erweitert");
+                extra.set("verwalter", sortierteUuids(rechte.verwalter()));
+                extra.set("gaeste", sortierteUuids(rechte.gaeste()));
+                extra.set("regeln", optionen.regeln().entrySet().stream().map(Object::toString).sorted().toList());
+                extra.set("fristen", rechte.fristen().entrySet().stream().map(Object::toString).sorted().toList());
+                extra.set("kisten", optionen.kisten().stream().sorted().toList());
+                extra.set("ziele", optionen.ziele().entrySet().stream().map(e -> {
+                    var punkt = e.getValue();
+                    return e.getKey() + "," + punkt.x() + "," + punkt.y() + "," + punkt.z() + "," + punkt.yaw();
+                }).sorted().toList());
+                if (optionen.sicherungsId() != null) extra.set("kennung", optionen.sicherungsId().toString());
+            }
+            sektion.set("trusted", sortierteUuids(rechte.trusted()));
+            sektion.set("gebannt", sortierteUuids(rechte.gebannt()));
+            sektion.set("bauhelfer", sortierteUuids(rechte.bauhelfer()));
+            sektion.set("lager", sortierteUuids(rechte.lager()));
+            sektion.set("besucherrechte", rechte.besucher().stream().map(Enum::name).sorted().toList());
             sektion.set("zellen", plot.zellen().stream().map(PlotId::toString).sorted().toList());
             profilSchreiben(sektion.createSection("profil"), plot.profil());
         }

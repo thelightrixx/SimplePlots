@@ -150,7 +150,7 @@ final class PlotModerationBefehl {
                         Player online = sender.getServer().getPlayer(ziel);
                         if (rolle == Plot.RollenAktion.DENY && online != null
                                 && welt.plotBei(online.getLocation()).filter(plot.id()::equals).isPresent()
-                                && plots.finden(id).filter(neu -> !PlotBerechtigungen.darfBetreten(online, neu)).isPresent()) {
+                                && plots.finden(id).filter(neu -> !PlotBerechtigungen.darfBetreten(online, neu, welt.konfiguration())).isPresent()) {
                             online.teleport(welt.wegVor(online.getWorld(), plot.id()));
                         }
                     }));

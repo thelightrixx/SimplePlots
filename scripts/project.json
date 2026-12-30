@@ -79,7 +79,7 @@
       },
       {
         "name": "claim",
-        "syntax": "claim",
+        "syntax": "claim [2x2] [confirm]",
         "description": "Den freien Plot am Standort beanspruchen.",
         "permissions": [
           "simpleplots.use",
@@ -87,14 +87,14 @@
         ],
         "playerOnly": true,
         "min": 0,
-        "max": 0,
+        "max": 3,
         "route": [
           "claim"
         ]
       },
       {
         "name": "auto",
-        "syntax": "auto",
+        "syntax": "auto [2x2] [confirm]",
         "description": "Einen freien Plot suchen und beanspruchen.",
         "permissions": [
           "simpleplots.use",
@@ -102,7 +102,7 @@
         ],
         "playerOnly": true,
         "min": 0,
-        "max": 0,
+        "max": 3,
         "route": [
           "auto"
         ]
@@ -208,22 +208,22 @@
       },
       {
         "name": "flag",
-        "syntax": "flag <doors|switches> <on|off>",
-        "description": "Besucherzugriffe auf Türen und Schalter steuern.",
+        "syntax": "flag [list|reset|preset|chest|Regel] [Wert]",
+        "description": "Plotregeln, Profile und Kistenfreigaben verwalten.",
         "permissions": [
           "simpleplots.use",
           "simpleplots.manage"
         ],
         "playerOnly": true,
-        "min": 2,
-        "max": 2,
+        "min": 0,
+        "max": 3,
         "route": [
           "flag"
         ]
       },
       {
         "name": "sethome",
-        "syntax": "sethome [off]",
+        "syntax": "sethome [visitor|member|owner] [off]",
         "description": "Den Ankunftspunkt des Plots setzen oder zurücksetzen.",
         "permissions": [
           "simpleplots.use",
@@ -231,14 +231,14 @@
         ],
         "playerOnly": true,
         "min": 0,
-        "max": 1,
+        "max": 2,
         "route": [
           "sethome"
         ]
       },
       {
         "name": "merge",
-        "syntax": "merge <Richtung> [confirm]",
+        "syntax": "merge <Plot-ID|north|south|east|west|all> [confirm]",
         "description": "Benachbarte eigene Plots nach Vorschau zusammenlegen.",
         "permissions": [
           "simpleplots.use",
@@ -358,7 +358,7 @@
       },
       {
         "name": "ban",
-        "syntax": "ban <Spieler>",
+        "syntax": "ban <Spieler> [Dauer]",
         "description": "Einen Spieler vom eigenen Plot ausschließen.",
         "permissions": [
           "simpleplots.use",
@@ -366,7 +366,7 @@
         ],
         "playerOnly": true,
         "min": 1,
-        "max": 1,
+        "max": 2,
         "route": [
           "ban"
         ]
@@ -388,7 +388,7 @@
       },
       {
         "name": "trust",
-        "syntax": "trust <Spieler>",
+        "syntax": "trust <Spieler> [Dauer]",
         "description": "Dauerhafte Baurechte vergeben.",
         "permissions": [
           "simpleplots.use",
@@ -396,7 +396,7 @@
         ],
         "playerOnly": true,
         "min": 1,
-        "max": 1,
+        "max": 2,
         "route": [
           "trust"
         ]
@@ -418,7 +418,7 @@
       },
       {
         "name": "deny",
-        "syntax": "deny <Spieler>",
+        "syntax": "deny <Spieler> [Dauer]",
         "description": "Einen Spieler vom Plot ausschließen.",
         "permissions": [
           "simpleplots.use",
@@ -426,7 +426,7 @@
         ],
         "playerOnly": true,
         "min": 1,
-        "max": 1,
+        "max": 2,
         "route": [
           "deny"
         ]
@@ -463,7 +463,7 @@
       },
       {
         "name": "add",
-        "syntax": "add <Spieler>",
+        "syntax": "add <Spieler> [Dauer]",
         "description": "Baurechte während der Anwesenheit des Besitzers vergeben.",
         "permissions": [
           "simpleplots.use",
@@ -471,7 +471,7 @@
         ],
         "playerOnly": true,
         "min": 1,
-        "max": 1,
+        "max": 2,
         "route": [
           "add"
         ]
@@ -493,7 +493,7 @@
       },
       {
         "name": "storage",
-        "syntax": "storage <Spieler>",
+        "syntax": "storage <Spieler> [Dauer]",
         "description": "Zugriff auf Behälter vergeben.",
         "permissions": [
           "simpleplots.use",
@@ -501,7 +501,7 @@
         ],
         "playerOnly": true,
         "min": 1,
-        "max": 1,
+        "max": 2,
         "route": [
           "storage"
         ]
@@ -657,6 +657,336 @@
         ]
       },
       {
+        "name": "manager",
+        "syntax": "manager <Spieler> [Dauer]",
+        "description": "Verwalter ernennen.",
+        "permissions": [
+          "simpleplots.use",
+          "simpleplots.manage"
+        ],
+        "playerOnly": true,
+        "min": 1,
+        "max": 2,
+        "route": [
+          "manager"
+        ]
+      },
+      {
+        "name": "unmanager",
+        "syntax": "unmanager <Spieler>",
+        "description": "Verwalter abberufen.",
+        "permissions": [
+          "simpleplots.use",
+          "simpleplots.manage"
+        ],
+        "playerOnly": true,
+        "min": 1,
+        "max": 1,
+        "route": [
+          "unmanager"
+        ]
+      },
+      {
+        "name": "guest",
+        "syntax": "guest <Spieler> [Dauer]",
+        "description": "Gast zum privaten Plot zulassen.",
+        "permissions": [
+          "simpleplots.use",
+          "simpleplots.manage"
+        ],
+        "playerOnly": true,
+        "min": 1,
+        "max": 2,
+        "route": [
+          "guest"
+        ]
+      },
+      {
+        "name": "unguest",
+        "syntax": "unguest <Spieler>",
+        "description": "Gastzugang entfernen.",
+        "permissions": [
+          "simpleplots.use",
+          "simpleplots.manage"
+        ],
+        "playerOnly": true,
+        "min": 1,
+        "max": 1,
+        "route": [
+          "unguest"
+        ]
+      },
+      {
+        "name": "invite",
+        "syntax": "invite <Spieler> [guest|add|trust|storage] [Dauer]",
+        "description": "Zum Mitbauen einladen.",
+        "permissions": [
+          "simpleplots.use",
+          "simpleplots.manage"
+        ],
+        "playerOnly": true,
+        "min": 1,
+        "max": 3,
+        "route": [
+          "invite"
+        ]
+      },
+      {
+        "name": "join",
+        "syntax": "join <Plot-ID>",
+        "description": "Einladung annehmen.",
+        "permissions": [
+          "simpleplots.use"
+        ],
+        "playerOnly": true,
+        "min": 1,
+        "max": 1,
+        "route": [
+          "join"
+        ]
+      },
+      {
+        "name": "leave",
+        "syntax": "leave",
+        "description": "Eigene Mitgliedschaften am Standort beenden.",
+        "permissions": [
+          "simpleplots.use"
+        ],
+        "playerOnly": true,
+        "min": 0,
+        "max": 0,
+        "route": [
+          "leave"
+        ]
+      },
+      {
+        "name": "members",
+        "syntax": "members [Seite]",
+        "description": "Mitglieder des Grundstücks anzeigen.",
+        "permissions": [
+          "simpleplots.use"
+        ],
+        "playerOnly": true,
+        "min": 0,
+        "max": 1,
+        "route": [
+          "members"
+        ]
+      },
+      {
+        "name": "member",
+        "syntax": "member <Spieler>",
+        "description": "Wirksame Rollen anzeigen.",
+        "permissions": [
+          "simpleplots.use"
+        ],
+        "playerOnly": true,
+        "min": 1,
+        "max": 1,
+        "route": [
+          "member"
+        ]
+      },
+      {
+        "name": "shared",
+        "syntax": "shared [Seite]",
+        "description": "Plots mit eigenen Rechten finden.",
+        "permissions": [
+          "simpleplots.use"
+        ],
+        "playerOnly": true,
+        "min": 0,
+        "max": 1,
+        "route": [
+          "shared"
+        ]
+      },
+      {
+        "name": "chat",
+        "syntax": "chat [on|off|team|Nachricht]",
+        "description": "Lokal oder im Team schreiben.",
+        "permissions": [
+          "simpleplots.use"
+        ],
+        "playerOnly": true,
+        "min": 0,
+        "max": 9999,
+        "route": [
+          "chat"
+        ]
+      },
+      {
+        "name": "settings",
+        "syntax": "settings [Option]",
+        "description": "Persönliche Einstellungen ändern.",
+        "permissions": [
+          "simpleplots.use"
+        ],
+        "playerOnly": true,
+        "min": 0,
+        "max": 1,
+        "route": [
+          "settings"
+        ]
+      },
+      {
+        "name": "check",
+        "syntax": "check",
+        "description": "Rechte am Standort erklären.",
+        "permissions": [
+          "simpleplots.use"
+        ],
+        "playerOnly": true,
+        "min": 0,
+        "max": 0,
+        "route": [
+          "check"
+        ]
+      },
+      {
+        "name": "middle",
+        "syntax": "middle",
+        "description": "Zur Plotmitte reisen.",
+        "permissions": [
+          "simpleplots.use"
+        ],
+        "playerOnly": true,
+        "min": 0,
+        "max": 0,
+        "route": [
+          "middle"
+        ]
+      },
+      {
+        "name": "corner",
+        "syntax": "corner [1-4]",
+        "description": "Zu einer Ecke der aktuellen Zelle reisen.",
+        "permissions": [
+          "simpleplots.use"
+        ],
+        "playerOnly": true,
+        "min": 0,
+        "max": 1,
+        "route": [
+          "corner"
+        ]
+      },
+      {
+        "name": "random",
+        "syntax": "random",
+        "description": "Zufälligen Galerieeintrag besuchen.",
+        "permissions": [
+          "simpleplots.use"
+        ],
+        "playerOnly": true,
+        "min": 0,
+        "max": 0,
+        "route": [
+          "random"
+        ]
+      },
+      {
+        "name": "nearby",
+        "syntax": "nearby",
+        "description": "Umgebung auf der Karte anzeigen.",
+        "permissions": [
+          "simpleplots.use"
+        ],
+        "playerOnly": true,
+        "min": 0,
+        "max": 0,
+        "route": [
+          "nearby"
+        ]
+      },
+      {
+        "name": "spawn",
+        "syntax": "spawn",
+        "description": "Zum Spawn der Plotwelt reisen.",
+        "permissions": [
+          "simpleplots.use"
+        ],
+        "playerOnly": true,
+        "min": 0,
+        "max": 0,
+        "route": [
+          "spawn"
+        ]
+      },
+      {
+        "name": "last",
+        "syntax": "last",
+        "description": "Zum letzten Grundstück zurückkehren.",
+        "permissions": [
+          "simpleplots.use"
+        ],
+        "playerOnly": true,
+        "min": 0,
+        "max": 0,
+        "route": [
+          "last"
+        ]
+      },
+      {
+        "name": "report",
+        "syntax": "report <Grund>",
+        "description": "Aktuelles Grundstück melden.",
+        "permissions": [
+          "simpleplots.use"
+        ],
+        "playerOnly": true,
+        "min": 1,
+        "max": 9999,
+        "route": [
+          "report"
+        ]
+      },
+      {
+        "name": "backup",
+        "syntax": "backup [list|create]",
+        "description": "Sicherungsstände anzeigen oder erstellen.",
+        "permissions": [
+          "simpleplots.use",
+          "simpleplots.manage"
+        ],
+        "playerOnly": true,
+        "min": 0,
+        "max": 1,
+        "route": [
+          "backup"
+        ]
+      },
+      {
+        "name": "clear",
+        "syntax": "clear [confirm]",
+        "description": "Grundstück nach Sicherung leeren.",
+        "permissions": [
+          "simpleplots.use",
+          "simpleplots.manage"
+        ],
+        "playerOnly": true,
+        "min": 0,
+        "max": 1,
+        "route": [
+          "clear"
+        ]
+      },
+      {
+        "name": "release",
+        "syntax": "release [confirm]",
+        "description": "Grundstück nach Sicherung zurückgeben.",
+        "permissions": [
+          "simpleplots.use",
+          "simpleplots.manage"
+        ],
+        "playerOnly": true,
+        "min": 0,
+        "max": 1,
+        "route": [
+          "release"
+        ]
+      },
+      {
         "name": "admin",
         "syntax": "admin [Unterbefehl] [Argumente]",
         "description": "Plots, Welt und Moderation mit den jeweiligen Einzelrechten verwalten.",
@@ -685,7 +1015,16 @@
           "simpleplots.admin.remove",
           "simpleplots.admin.restore",
           "simpleplots.admin.setup",
-          "simpleplots.admin.contest"
+          "simpleplots.admin.contest",
+          "simpleplots.admin.menu",
+          "simpleplots.admin.history",
+          "simpleplots.admin.reports",
+          "simpleplots.admin.backup",
+          "simpleplots.admin.stats",
+          "simpleplots.admin.bypass.build",
+          "simpleplots.admin.bypass.entry",
+          "simpleplots.admin.bypass.container",
+          "simpleplots.admin.bypass.interact"
         ]
       },
       {

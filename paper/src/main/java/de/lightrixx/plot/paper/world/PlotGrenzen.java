@@ -14,7 +14,7 @@ import org.bukkit.scheduler.BukkitTask;
 import java.util.*;
 
 public final class PlotGrenzen implements Listener {
-    private record Anzeige(UUID welt, Plot plot, PlotDienst dienst, PlotKonfiguration config, List<PlotUmriss.Kante> kanten, long ende) {}
+    private record Anzeige(UUID welt, Plot plot, PlotDienst dienst, PlotKonfiguration config, List<PlotUmriss.Kante> kanten, boolean vorschau, long ende) {}
     private final Plugin plugin;
     private final Map<UUID, Anzeige> anzeigen = new HashMap<>();
     private final BukkitTask takt;
@@ -24,10 +24,16 @@ public final class PlotGrenzen implements Listener {
         takt = plugin.getServer().getScheduler().runTaskTimer(plugin, this::zeichnen, 10, 10);
     }
     public boolean zeigen(Player player, Plot plot, PlotDienst dienst, PlotKonfiguration config, int sekunden) {
+        return anzeigen(player, plot, dienst, config, sekunden, false);
+    }
+    public void vorschau(Player player, Plot plot, PlotDienst dienst, PlotKonfiguration config) {
+        anzeigen(player, plot, dienst, config, config.zahl("general.navigation.grenzen-sekunden"), true);
+    }
+    private boolean anzeigen(Player player, Plot plot, PlotDienst dienst, PlotKonfiguration config, int sekunden, boolean vorschau) {
         if (sekunden < 1 || sekunden > config.zahl("general.navigation.grenzen-max-sekunden") || plot.zellen().size() > 10000) return false;
         if (!anzeigen.containsKey(player.getUniqueId()) && anzeigen.size() >= Math.min(64, config.zahl("general.navigation.grenzen-max-spieler"))) return false;
         anzeigen.put(player.getUniqueId(), new Anzeige(player.getWorld().getUID(), plot, dienst, config,
-                PlotUmriss.kanten(plot.zellen(), config.raster()), System.nanoTime() + sekunden * 1_000_000_000L));
+                PlotUmriss.kanten(plot.zellen(), config.raster()), vorschau, System.nanoTime() + sekunden * 1_000_000_000L));
         return true;
     }
     public void stoppen(Player player) { anzeigen.remove(player.getUniqueId()); }
@@ -37,7 +43,7 @@ public final class PlotGrenzen implements Listener {
             Player player = plugin.getServer().getPlayer(entry.getKey());
             if (player == null || !player.isOnline() || System.nanoTime() >= a.ende() || !player.getWorld().getUID().equals(a.welt())
                     || !player.hasPermission(PlotBerechtigungen.USE) || !player.hasPermission("simpleplots.border")
-                    || !a.dienst().finden(a.plot().id()).filter(a.plot()::equals).isPresent() || a.plot().zensiert()
+                    || !a.vorschau() && !a.dienst().finden(a.plot().id()).filter(a.plot()::equals).isPresent() || a.plot().zensiert()
                     || !PlotBerechtigungen.darfBetreten(player, a.plot())) { iterator.remove(); continue; }
             var location = player.getLocation();
             try {

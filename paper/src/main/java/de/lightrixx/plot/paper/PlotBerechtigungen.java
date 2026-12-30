@@ -26,7 +26,35 @@ public final class PlotBerechtigungen {
     }
 
     public static boolean darfBetreten(Player spieler, Plot plot) {
-        return bypassAktiv(spieler) || plot.darfBetreten(spieler.getUniqueId());
+        return bypassAktiv(spieler, "entry") || plot.darfBetreten(spieler.getUniqueId());
+    }
+
+    public static boolean darfBetreten(Player spieler, Plot plot, de.lightrixx.plot.paper.config.PlotKonfiguration config) {
+        java.util.UUID id = spieler.getUniqueId();
+        if (plot.zensiert() || bypassAktiv(spieler, "entry") || plot.besitzer().equals(id)) return true;
+        var rechte = plot.rechte();
+        if (rechte.gebannt().contains(id)) return false;
+        if (rechte.mitglied(id)) return true;
+        if (config == null || config.werte() == null) return plot.darfBetreten(id);
+        return config.regel(plot, "entry");
+    }
+
+    public static int limit(Player spieler, String bereich, int standard) {
+        String prefix = "simpleplots." + bereich + "limit.";
+        if (spieler.isPermissionSet(prefix + "unlimited") && spieler.hasPermission(prefix + "unlimited")) return Integer.MAX_VALUE;
+        int maximum = 0;
+        for (var recht : spieler.getEffectivePermissions()) {
+            String name = recht.getPermission();
+            if (!recht.getValue() || !name.startsWith(prefix)) continue;
+            String zahl = name.substring(prefix.length());
+            if (zahl.matches("[1-9][0-9]{0,8}")) maximum = Math.max(maximum, Integer.parseInt(zahl));
+        }
+        return maximum == 0 ? standard : maximum;
+    }
+
+    public static boolean bypassAktiv(Player spieler, String aktion) {
+        return bypassAktiv(spieler) || spieler != null && spieler.hasPermission("simpleplots.admin.bypass." + aktion)
+                && !spieler.getPersistentDataContainer().has(BYPASS_AUS);
     }
 
     public static boolean bypassAktiv(Player spieler) {

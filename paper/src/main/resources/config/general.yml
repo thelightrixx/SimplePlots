@@ -50,3 +50,22 @@ navigation:
   grenzen-max-spieler: 32
   grenzen-reichweite: 32
   grenzen-punktabstand: 4
+
+# Limits gelten pro Welt. Höhere oder niedrigere Ränge über simpleplots.<Bereich>.limit.<Zahl>.
+team:
+  mitglieder-limit: 32
+  chat: true
+  einladungen: true
+  merge-limit: 64
+  paket-limit: 16
+verwaltung:
+  meldungen: true
+  verlauf-limit: 2000
+  aufbewahrung-tage: 90
+sicherung:
+  staende: 3
+  speicher-mib: 2048
+  spieler-sichern: false
+  spieler-leeren: false
+  spieler-zurueckgeben: false
+  wartezeit-minuten: 1440

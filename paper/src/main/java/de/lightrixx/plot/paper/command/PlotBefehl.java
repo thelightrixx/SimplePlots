@@ -66,6 +66,18 @@ public final class PlotBefehl implements TabExecutor {
     private final PlotBetrieb betrieb;
     private final PlotNavigation navigation;
     private PlotFlug flug;
+    private de.lightrixx.plot.paper.world.PlotSicherung sicherung;
+    private PlotProtokoll protokoll;
+
+    public void verwaltung(de.lightrixx.plot.paper.world.PlotSicherung sicherung, PlotProtokoll protokoll) {
+        this.sicherung = sicherung;
+        this.protokoll = protokoll;
+    }
+
+    private PlotTeam team;
+    private PlotFlaechen flaechen;
+
+    public void team(PlotTeam team) { this.team = team; }
 
     public PlotBefehl(Server server, Logger log, PlotDienst plots, PlotWelt welt,
                       PlotKonfiguration konfiguration, PlotNachrichten texte, PlotMenue menue, WettbewerbDienst wettbewerbe,
@@ -88,7 +100,10 @@ public final class PlotBefehl implements TabExecutor {
         this.navigation = new PlotNavigation(plots, welt, konfiguration, texte, this::zumPlot, log);
     }
 
-    public void grenzen(de.lightrixx.plot.paper.world.PlotGrenzen grenzen) { navigation.grenzen(grenzen); }
+    public void grenzen(de.lightrixx.plot.paper.world.PlotGrenzen grenzen) {
+        navigation.grenzen(grenzen);
+        flaechen = new PlotFlaechen(plots, welt, auftraege, wettbewerbe, grenzen);
+    }
 
     public void funktionen(PlotFlug flug, PlotUpdater updater, PlotZensur zensur) {
         this.flug = flug;
@@ -112,7 +127,12 @@ public final class PlotBefehl implements TabExecutor {
         }
         String aktion = args.length == 0 ? "help" : args[0].toLowerCase(Locale.ROOT);
         if (aktion.equals("unmerge")) aktion = "unlink";
+        if (args.length > 0) {
+            args = args.clone();
+            args[0] = aktion;
+        }
         try {
+            if (sicherung != null && erweiterungen(sender, aktion, args)) return true;
             if (aktion.equals("help")) {
                 hilfe(sender);
             } else if (aktion.equals("version") && args.length == 1) {
@@ -133,7 +153,79 @@ public final class PlotBefehl implements TabExecutor {
         return true;
     }
 
+    private boolean erweiterungen(CommandSender sender, String aktion, String[] args) throws IOException {
+        boolean verwaltung = aktion.equals("admin") && args.length > 1;
+        String sub = verwaltung ? args[1].toLowerCase(Locale.ROOT) : "";
+        if (verwaltung && List.of("menu", "reports", "history", "stats", "tasks", "backup", "remove").contains(sub)) {
+            if (!PlotAdminBefehl.erlaubt(sender, sub)) {
+                texte.senden(sender, "fehler.kein-recht");
+                return true;
+            }
+            switch (sub) {
+                case "menu" -> {
+                    if (sender instanceof Player p) menue.admin(p);
+                    else texte.senden(sender, "fehler.nur-spieler");
+                }
+                case "reports" -> protokoll.anzeigen(sender, null, args, auftraege);
+                case "history" -> {
+                    try {
+                        var id = args.length >= 3 && !args[2].equals("~") ? PlotId.lesen(args[2])
+                                : sender instanceof Player p ? welt.plotBei(p.getLocation()).orElse(null) : null;
+                        if (id == null) texte.senden(sender, "fehler.plot-id");
+                        else protokoll.anzeigen(sender, id, args, auftraege);
+                    } catch (IllegalArgumentException ex) { texte.senden(sender, "fehler.plot-id"); }
+                }
+                case "stats", "tasks" -> {
+                    sender.sendMessage(net.kyori.adventure.text.Component.text(sicherung.status()));
+                    if (sub.equals("stats")) {
+                        betrieb.diagnose(sender);
+                        auftraege.ausfuehren(sender, "Speicherstatistik", sicherung::groesse, bytes ->
+                                sender.sendMessage(net.kyori.adventure.text.Component.text("Sicherungen · " + bytes + " Bytes")));
+                    }
+                }
+                default -> {
+                    args[1] = sub;
+                    sicherung.befehl(sender, args);
+                }
+            }
+            return true;
+        }
+        if (sub.equals("diagnostics") && PlotAdminBefehl.erlaubt(sender, sub)) sender.sendMessage(net.kyori.adventure.text.Component.text(sicherung.status()));
+        if (sicherung.laeuft() && !List.of("diagnostics", "info", "list", "inspect", "visit").contains(sub)
+                && !List.of("help", "menu", "check", "list", "info", "visit", "back", "version", "home",
+                        "chat", "world", "border", "settings", "shared", "bookmark", "nearby").contains(aktion)) {
+            sender.sendMessage(net.kyori.adventure.text.Component.text("Weltauftrag läuft. " + sicherung.status()));
+            return true;
+        }
+        if (sender instanceof Player s && aktion.equals("report")) {
+            var plot = welt.plotBei(s.getLocation()).flatMap(plots::finden).filter(t -> !t.zensiert());
+            if (plot.isPresent()) protokoll.melden(s, plot.get(), String.join(" ", Arrays.copyOfRange(args, 1, args.length)), auftraege);
+            else texte.senden(s, "fehler.kein-plot");
+            return true;
+        }
+        if (sender instanceof Player && List.of("backup", "clear", "release").contains(aktion)) {
+            sicherung.befehl(sender, args);
+            return true;
+        }
+        return false;
+    }
+
     private void spielerbefehl(Player spieler, String aktion, String[] args) throws IOException {
+        if (flaechen != null && (aktion.equals("merge") || args.length > 1 && List.of("auto", "claim").contains(aktion))) {
+            flaechen.befehl(spieler, args);
+            return;
+        }
+        if (team != null && (ROLLENBEFEHLE.contains(aktion) && !aktion.equals("kick")
+                || List.of("member", "members", "manager", "unmanager", "guest", "unguest", "join", "invite", "leave",
+                "chat", "shared", "flag", "settings", "check").contains(aktion))) {
+            if (args.length < 2 && (ROLLENBEFEHLE.contains(aktion)
+                    || List.of("member", "manager", "unmanager", "guest", "unguest", "join", "invite").contains(aktion))) {
+                texte.senden(spieler, "fehler.syntax", unparsed("command", aktion));
+                return;
+            }
+            team.befehl(spieler, args, this::spielerId);
+            return;
+        }
         if (OHNE_ARGUMENTE.contains(aktion) && args.length != 1) {
             texte.senden(spieler, "fehler.syntax", unparsed("command", aktion));
             return;
@@ -142,6 +234,8 @@ public final class PlotBefehl implements TabExecutor {
             case "bookmark", "border" -> navigation.ausfuehren(spieler, aktion, args);
             case "fly" -> flug.befehl(spieler, args);
             case "transfer", "accept", "decline" -> uebertragung.ausfuehren(spieler, aktion, args);
+            case "nearby" -> menue.karte(spieler);
+            case "spawn", "middle", "corner", "random", "last" -> navigation.reisen(spieler, args);
             case "world" -> {
                 if (plotModus(spieler)) {
                     teleport(spieler, welt.spawn(welt.ladenOderErstellen()), "teleport.welt");
@@ -236,7 +330,7 @@ public final class PlotBefehl implements TabExecutor {
         if (!auto && id.isEmpty()) {
             return;
         }
-        int limit = konfiguration.claimLimit();
+        int limit = PlotBerechtigungen.limit(spieler, "", konfiguration.claimLimit());
         UUID besitzer = spieler.getUniqueId();
         var kaeufer = new PlotKauf.Kaeufer(besitzer, spieler.getName());
         auftraege.ausfuehren(spieler, "/simpleplots " + (auto ? "auto" : "claim"), () -> {
@@ -307,12 +401,16 @@ public final class PlotBefehl implements TabExecutor {
     }
 
     private void zumPlot(Player spieler, Plot plot) throws IOException {
-        if (!PlotBerechtigungen.darfBetreten(spieler, plot)) {
+        if (!PlotBerechtigungen.darfBetreten(spieler, plot, welt.konfiguration())) {
             texte.senden(spieler, "zugang.gebannt");
         } else if (plotModus(spieler)) {
             World zielWelt = welt.ladenOderErstellen();
+            var ziele = plot.rechte().optionen().ziele();
+            String rolle = plot.besitzer().equals(spieler.getUniqueId()) ? "owner" :
+                    plot.rechte().mitglied(spieler.getUniqueId()) ? "member" : "visitor";
+            var punktWahl = Optional.ofNullable(ziele.get(rolle)).or(plot.profil()::besuchspunkt);
             var besuchspunkt = plot.zensiert() ? Optional.<Location>empty()
-                    : plot.profil().besuchspunkt().flatMap(punkt -> welt.besuchspunkt(zielWelt, plot.id(), punkt));
+                    : punktWahl.flatMap(punkt -> welt.besuchspunkt(zielWelt, plot.id(), punkt));
             teleport(spieler, besuchspunkt.orElseGet(() -> welt.wegVor(zielWelt, plot.id())),
                     besuchspunkt.isPresent() ? "teleport.besuchspunkt" : "teleport.vor-plot");
         }
@@ -506,7 +604,16 @@ public final class PlotBefehl implements TabExecutor {
         if (args.length == 1) {
             return passende(unterbefehle(sender), aktion);
         }
+        if (args.length == 2 && sender instanceof Player) {
+            if (aktion.equals("settings")) return passende(de.lightrixx.plot.paper.PlotEinstellungen.SCHALTER, args[1]);
+            if (aktion.equals("chat")) return passende(List.of("on", "off", "team"), args[1]);
+            if (aktion.equals("backup")) return passende(List.of("list", "create"), args[1]);
+            if (List.of("claim", "auto").contains(aktion)) return passende(List.of("1x2", "2x1", "2x2", "3x2"), args[1]);
+            if (List.of("clear", "release").contains(aktion)) return passende(List.of("confirm"), args[1]);
+        }
         if (aktion.equals("admin") && PlotAdminBefehl.erlaubteUnterbefehle(sender).contains(args[1].toLowerCase(Locale.ROOT))) {
+            if (args.length == 3 && args[1].equals("backup")) return passende(List.of("list", "create", "delete", "restore", "resume"), args[2]);
+            if (args.length == 3 && args[1].equals("reports")) return passende(List.of("take", "close", "comment"), args[2]);
             if (args.length == 3 && List.of("censor", "uncensor", "remove", "restore", "inspect", "visit", "claim", "unclaim", "setowner", "role", "profile")
                     .contains(args[1].toLowerCase(Locale.ROOT))) {
                 var ids = new ArrayList<String>();
@@ -537,7 +644,8 @@ public final class PlotBefehl implements TabExecutor {
             }
             if (sender.hasPermission(MANAGE)) {
                 if (aktion.equals("flag")) {
-                    return passende(List.of("on", "off"), args[2]);
+                    if (args[1].equals("preset")) return passende(konfiguration.profile().keySet(), args[2]);
+                    return passende(List.of("on", "off", "default"), args[2]);
                 }
                 if (aktion.equals("profile") && args[1].equalsIgnoreCase("category")) {
                     return passende(kategorien("off"), args[2]);
@@ -584,8 +692,10 @@ public final class PlotBefehl implements TabExecutor {
             }
             var vorschlaege = switch (aktion) {
                 case "profile" -> List.of("name", "description", "category");
-                case "sethome" -> List.of("off");
-                case "flag" -> List.of("doors", "switches");
+                case "sethome" -> List.of("off", "visitor", "member", "owner");
+                case "merge" -> List.of("north", "south", "east", "west", "all");
+                case "flag" -> java.util.stream.Stream.concat(de.lightrixx.plot.model.PlotOptionen.REGELN.stream(),
+                        java.util.stream.Stream.of("list", "reset", "preset", "chest")).toList();
                 case "unlink", "unmerge" -> List.of("confirm");
                 default -> List.<String>of();
             };
@@ -593,10 +703,13 @@ public final class PlotBefehl implements TabExecutor {
                 return passende(vorschlaege, args[1]);
             }
         }
+        if (sender instanceof Player spieler && sender.hasPermission(MANAGE)
+                && List.of("member", "guest", "unguest", "manager", "unmanager", "invite").contains(aktion))
+            return passende(spielerVorschlaege(spieler, aktion), args[1]);
         if (sender instanceof Player spieler && (aktion.equals("visit")
                 || (ROLLENBEFEHLE.contains(aktion) && sender.hasPermission(MANAGE)))) {
             if (aktion.equals("visit") && args[1].startsWith("#")) {
-                var namen = plots.galerie(plot -> PlotBerechtigungen.darfBetreten(spieler, plot)).stream()
+                var namen = plots.galerie(plot -> PlotBerechtigungen.darfBetreten(spieler, plot, welt.konfiguration())).stream()
                         .map(plot -> "#" + plot.profil().name()).toList();
                 return passende(namen, args[1]);
             }

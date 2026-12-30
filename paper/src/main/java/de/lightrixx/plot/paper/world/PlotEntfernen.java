@@ -179,7 +179,7 @@ public final class PlotEntfernen implements Listener {
         }, () -> { if (!abgeschlossen[0]) { beenden(arbeit); texte.senden(arbeit.sender, "entfernen.fehler"); } });
     }
 
-    private Material standardMaterial(World plotwelt, int x, int y, int z) {
+    Material standardMaterial(World plotwelt, int x, int y, int z) {
         var config = welt.konfiguration();
         if (y == plotwelt.getMinHeight()) return Material.BEDROCK;
         if (y < PlotGenerator.BODEN_Y - config.zahl("world.erdschichten")) return config.material("world.material.untergrund");
@@ -245,6 +245,8 @@ public final class PlotEntfernen implements Listener {
             }
         });
     }
+
+    public int laufend() { return arbeiten.size(); }
 
     public void beenden() { for (var arbeit : List.copyOf(arbeiten.values())) beenden(arbeit); }
     private void beenden(Arbeit arbeit) { arbeiten.remove(arbeit.eintrag.id()); ticketFreigeben(arbeit); }

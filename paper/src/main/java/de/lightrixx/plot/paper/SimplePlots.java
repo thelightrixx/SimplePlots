@@ -40,6 +40,7 @@ import java.util.List;
 public final class SimplePlots extends JavaPlugin {
     private static final String ALTER_PLUGINNAME = "PlotSystem";
     private PlotAuftraege auftraege;
+    private final List<de.lightrixx.plot.paper.world.PlotSicherung> sicherungen = new ArrayList<>();
     private final List<PlotMenue> menues = new ArrayList<>();
     private final List<PlotFlug> fluege = new ArrayList<>();
     private final List<PlotEntfernen> entfernungen = new ArrayList<>();
@@ -110,6 +111,16 @@ public final class SimplePlots extends JavaPlugin {
                         auftraege, betrieb, wirtschaft);
                 befehl.funktionen(flug, updater, zensur, entfernen);
                 befehl.grenzen(grenzen);
+                var team = new de.lightrixx.plot.paper.command.PlotTeam(this, plots, welt, wettbewerbe, auftraege, menue);
+                befehl.team(team);
+                var protokoll = new de.lightrixx.plot.paper.command.PlotProtokoll(config, getSLF4JLogger());
+                plots.protokoll(protokoll::geaendert);
+                var sicherung = new de.lightrixx.plot.paper.world.PlotSicherung(this, welt, plots, wettbewerbe,
+                        auftraege, protokoll, entfernen, zensur);
+                sicherungen.add(sicherung);
+                pluginManager.registerEvents(sicherung, this);
+                befehl.verwaltung(sicherung, protokoll);
+                pluginManager.registerEvents(team, this);
                 var familienBefehl = de.lightrixx.plot.paper.command.FamilienBefehle.verbinden(befehl, befehl,
                         (sender, key, werte) -> texte.senden(sender, key, werte.entrySet().stream()
                                 .map(e -> net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed(e.getKey(), e.getValue()))
@@ -127,6 +138,7 @@ public final class SimplePlots extends JavaPlugin {
                 zutritte.get(index).anderePlotwelten(anderePlotwelt);
                 eintrag.getValue().welt().vorhandeneWeltLaden();
                 zensuren.get(index).fortsetzen(); entfernungen.get(index).fortsetzen();
+                sicherungen.get(index).fortsetzen();
             }
             updater.planen(true);
             var befehl = new PlotWeltenBefehl(kontexte, () -> konfiguration.text("general.welten.standard"), texte);
@@ -149,6 +161,7 @@ public final class SimplePlots extends JavaPlugin {
     public void onDisable() {
         if (grenzen != null) grenzen.beenden();
         fluege.forEach(PlotFlug::beenden);
+        sicherungen.forEach(s -> s.beenden());
         entfernungen.forEach(PlotEntfernen::beenden);
         if (updater != null) updater.beenden();
         menues.forEach(PlotMenue::schliessen);

@@ -34,6 +34,31 @@ class PlotBefehlTest {
             mock(PlotKonfiguration.class), texte, menue, mock(WettbewerbDienst.class), auftraege, betrieb,
             mock(Wirtschaft.class));
 
+    @Test void teamBefehleOhneZielAendernNichts() {
+        var spieler = mock(Player.class);
+        rechte(spieler, PlotBerechtigungen.USE, PlotBerechtigungen.MANAGE);
+        var team = mock(PlotTeam.class);
+        befehl.team(team);
+        for (String aktion : List.of("trust", "guest", "join", "invite", "member", "manager")) {
+            befehl.onCommand(spieler, null, "sp", new String[]{aktion});
+        }
+        verifyNoInteractions(team, auftraege);
+        verify(texte, times(6)).senden(eq(spieler), eq("fehler.syntax"),
+                any(net.kyori.adventure.text.minimessage.tag.resolver.TagResolver.class));
+    }
+
+    @Test void verwaltungBehaeltBeiGrossschreibungDasRichtigeZielUndPrueftDiagnoserecht() throws IOException {
+        var sender = mock(CommandSender.class);
+        rechte(sender, PlotBerechtigungen.USE, "simpleplots.admin.remove");
+        var sicherung = mock(de.lightrixx.plot.paper.world.PlotSicherung.class);
+        befehl.verwaltung(sicherung, mock(PlotProtokoll.class));
+        befehl.onCommand(sender, null, "sp", new String[]{"ADMIN", "Remove", "3;4"});
+        verify(sicherung).befehl(sender, new String[]{"admin", "remove", "3;4"});
+        befehl.onCommand(sender, null, "sp", new String[]{"admin", "diagnostics"});
+        verify(sicherung, never()).status();
+        verify(betrieb, never()).diagnose(sender);
+    }
+
     @Test void gemeinsameVerwaltungsbefehleFunktionierenMitEinzelrechtenOhneSpielrecht() {
         var sender = mock(CommandSender.class);
         rechte(sender, PlotBerechtigungen.RELOAD, PlotBerechtigungen.DIAGNOSE);

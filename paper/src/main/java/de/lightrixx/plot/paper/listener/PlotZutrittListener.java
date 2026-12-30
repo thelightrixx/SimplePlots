@@ -3,6 +3,7 @@ package de.lightrixx.plot.paper.listener;
 import com.destroystokyo.paper.event.player.PlayerPostRespawnEvent;
 import de.lightrixx.plot.model.PlotId;
 import de.lightrixx.plot.paper.PlotBerechtigungen;
+import de.lightrixx.plot.paper.PlotEinstellungen;
 import de.lightrixx.plot.paper.config.PlotNachrichten;
 import de.lightrixx.plot.paper.world.PlotWelt;
 import de.lightrixx.plot.service.PlotDienst;
@@ -173,6 +174,10 @@ public final class PlotZutrittListener implements Listener {
 
     private void plotWechselAnzeigen(Player spieler, Location von, Location ziel) {
         var id = welt.plotBei(ziel);
+        var vorher = welt.plotBei(von);
+        if (!id.equals(vorher)) vorher.flatMap(plots::finden).filter(t -> !t.zensiert()).ifPresent(t ->
+                spieler.getPersistentDataContainer().set(new org.bukkit.NamespacedKey("simpleplots", "zuletzt_" + welt.konfiguration().weltname()),
+                        org.bukkit.persistence.PersistentDataType.STRING, t.id().toString()));
         if (id.isPresent() && !id.equals(welt.plotBei(von))) {
             plotAnzeigen(spieler, id.get());
         } else if (id.isEmpty()) {
@@ -181,7 +186,8 @@ public final class PlotZutrittListener implements Listener {
     }
 
     private void anzeigeLeeren(Player spieler, Location von) {
-        if (welt.plotBei(von).isPresent() && "actionbar".equals(welt.konfiguration().text("general.betreten.anzeige"))) {
+        if (welt.plotBei(von).isPresent() && ("actionbar".equals(welt.konfiguration().text("general.betreten.anzeige"))
+                || PlotEinstellungen.wert(spieler, "anzeige").equals("actionbar"))) {
             spieler.sendActionBar(Component.empty());
         }
     }
@@ -202,9 +208,15 @@ public final class PlotZutrittListener implements Listener {
             anzeigen(spieler, "betreten.frei-titel", "betreten.frei-untertitel", zeiten, plotId);
             return;
         }
-        if (!PlotBerechtigungen.darfBetreten(spieler, plot)) {
+        if (!PlotBerechtigungen.darfBetreten(spieler, plot, welt.konfiguration())) {
             return;
         }
+        var eigentuemer = spieler.getServer().getPlayer(plot.besitzer());
+        if (eigentuemer != null && eigentuemer != spieler && eigentuemer.canSee(spieler)
+                && PlotEinstellungen.wert(eigentuemer, "besucher").equals("an"))
+            eigentuemer.sendMessage(Component.text(spieler.getName() + " besucht " + plot.id()));
+        if (spieler.hasPermission("simpleplots.border") && PlotEinstellungen.wert(spieler, "grenzen").equals("an"))
+            spieler.performCommand("simpleplots:simpleplots border");
         var profil = plot.profil();
         String besitzer = Objects.requireNonNullElse(spieler.getServer().getOfflinePlayer(plot.besitzer()).getName(),
                 plot.besitzer().toString());
@@ -220,7 +232,9 @@ public final class PlotZutrittListener implements Listener {
     private void anzeigen(Player spieler, String titel, String untertitel, Title.Times zeiten, TagResolver... platzhalter) {
         var oben = texte.komponente(titel, platzhalter);
         var unten = texte.komponente(untertitel, platzhalter);
-        if ("title".equals(welt.konfiguration().text("general.betreten.anzeige"))) {
+        String anzeige = titel.startsWith("zensur.") ? "standard" : PlotEinstellungen.wert(spieler, "anzeige");
+        if ("aus".equals(anzeige)) return;
+        if ("title".equals(anzeige) || "standard".equals(anzeige) && "title".equals(welt.konfiguration().text("general.betreten.anzeige"))) {
             spieler.showTitle(Title.title(oben, unten, zeiten));
         } else {
             spieler.sendActionBar(oben.append(texte.komponente("betreten.trenner")).append(unten));
@@ -235,6 +249,6 @@ public final class PlotZutrittListener implements Listener {
 
     private Optional<PlotId> bannAmOrt(Player spieler, Location ort) {
         return welt.plotBei(ort).flatMap(plots::finden)
-                .filter(plot -> !PlotBerechtigungen.darfBetreten(spieler, plot)).map(plot -> plot.id());
+                .filter(plot -> !PlotBerechtigungen.darfBetreten(spieler, plot, welt.konfiguration())).map(plot -> plot.id());
     }
 }

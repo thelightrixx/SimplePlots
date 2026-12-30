@@ -20,7 +20,12 @@ import java.util.function.Consumer;
 
 /** Bukkit-Zugriffe bleiben in Vorbereitung und Rückmeldung auf dem Serverthread. */
 public final class PlotAuftraege {
+    private static final ThreadLocal<String> KONTEXT = new ThreadLocal<>();
     private final SpeicherAuftraege speicher;
+
+    static String kontext() {
+        return java.util.Objects.requireNonNullElse(KONTEXT.get(), "System");
+    }
     private final Executor serverthread;
     private final BooleanSupplier aktiv;
     private final Logger log;
@@ -56,7 +61,11 @@ public final class PlotAuftraege {
             abgeschlossen.run();
             return;
         }
-        speicher.einreichen(auftrag).whenComplete((wert, fehler) -> {
+        speicher.<T>einreichen(() -> {
+            KONTEXT.set(name + " · " + kontext);
+            try { return auftrag.ausfuehren(); }
+            finally { KONTEXT.remove(); }
+        }).whenComplete((wert, fehler) -> {
             if (fehler != null && !(fehler instanceof RejectedExecutionException)) {
                 log.error("{} für {} fehlgeschlagen.", kontext, name, fehler);
             }

@@ -15,6 +15,10 @@ public interface PlotKauf {
      */
     KaufErgebnis abschliessen(Kaeufer kaeufer, PlotId plot, Speicherung speicherung) throws IOException;
 
+    default KaufErgebnis paket(Kaeufer kaeufer, PlotId plot, int anzahl, Speicherung speichern) throws IOException {
+        return abschliessen(kaeufer, plot, speichern);
+    }
+
     static PlotKauf kostenlos() {
         return (kaeufer, plot, speicherung) -> {
             speicherung.speichern();
